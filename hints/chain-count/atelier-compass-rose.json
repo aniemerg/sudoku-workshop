@@ -1,0 +1,11 @@
+{
+ "rule": "docs/contradiction-length.md",
+ "by": "claude-opus-5-5",
+ "hintsSha256": "e56d27496587cadc7b4883c0a73a86ad8bc5d1cfbed220448a703c01d54af75d",
+ "steps": [],
+ "limit": 5,
+ "max": 0,
+ "nested": false,
+ "failing": [],
+ "passes": true
+}

@@ -1,0 +1,1874 @@
+{
+ "harness": "play_steps-2",
+ "puzzleId": "atelier-compass-rose",
+ "tester": "claude-sonnet",
+ "hintMode": "route",
+ "idleLimit": 2,
+ "idleTurns": 0,
+ "public": {
+  "rules": [
+   "Normal Sudoku rules apply: place 1\u20139 once in every row, column and 3\u00d73 box.",
+   "Four arrows leave the central circle. The digit in the circle equals the sum of the digits along each arrow.",
+   "Along each of the four diagonal whisper lines, neighbouring digits differ by at least 5.",
+   "Digits in each dashed cage are different and sum to its printed total.",
+   "Color follows whole cages and adds no rule; the gold north marker is decoration only."
+  ],
+  "grid": [
+   ".........",
+   ".........",
+   ".........",
+   ".........",
+   ".........",
+   ".........",
+   ".........",
+   ".........",
+   "........."
+  ],
+  "constraints": [
+   {
+    "id": "needle-north",
+    "type": "arrow",
+    "bulb": "r5c5",
+    "cells": [
+     "r4c5",
+     "r3c5"
+    ]
+   },
+   {
+    "id": "needle-east",
+    "type": "arrow",
+    "bulb": "r5c5",
+    "cells": [
+     "r5c6",
+     "r5c7"
+    ]
+   },
+   {
+    "id": "needle-south",
+    "type": "arrow",
+    "bulb": "r5c5",
+    "cells": [
+     "r6c5",
+     "r7c5"
+    ]
+   },
+   {
+    "id": "needle-west",
+    "type": "arrow",
+    "bulb": "r5c5",
+    "cells": [
+     "r5c4",
+     "r5c3"
+    ]
+   },
+   {
+    "id": "ray-ne",
+    "type": "whisper",
+    "cells": [
+     "r4c6",
+     "r3c7",
+     "r2c8",
+     "r1c9"
+    ]
+   },
+   {
+    "id": "ray-se",
+    "type": "whisper",
+    "cells": [
+     "r6c6",
+     "r7c7",
+     "r8c8",
+     "r9c9"
+    ]
+   },
+   {
+    "id": "ray-sw",
+    "type": "whisper",
+    "cells": [
+     "r6c4",
+     "r7c3",
+     "r8c2",
+     "r9c1"
+    ]
+   },
+   {
+    "id": "ray-nw",
+    "type": "whisper",
+    "cells": [
+     "r4c4",
+     "r3c3",
+     "r2c2",
+     "r1c1"
+    ]
+   },
+   {
+    "id": "mark-north",
+    "type": "killer",
+    "cells": [
+     "r1c5",
+     "r2c5"
+    ],
+    "sum": 17
+   },
+   {
+    "id": "blade-north",
+    "type": "killer",
+    "cells": [
+     "r1c4",
+     "r2c4"
+    ],
+    "sum": 6
+   },
+   {
+    "id": "tip-north",
+    "type": "killer",
+    "cells": [
+     "r1c3",
+     "r2c3"
+    ],
+    "sum": 9
+   },
+   {
+    "id": "mark-east",
+    "type": "killer",
+    "cells": [
+     "r5c8",
+     "r5c9"
+    ],
+    "sum": 16
+   },
+   {
+    "id": "blade-east",
+    "type": "killer",
+    "cells": [
+     "r4c9",
+     "r4c8"
+    ],
+    "sum": 5
+   },
+   {
+    "id": "tip-east",
+    "type": "killer",
+    "cells": [
+     "r3c9",
+     "r3c8"
+    ],
+    "sum": 10
+   },
+   {
+    "id": "mark-south",
+    "type": "killer",
+    "cells": [
+     "r8c5",
+     "r9c5"
+    ],
+    "sum": 13
+   },
+   {
+    "id": "blade-south",
+    "type": "killer",
+    "cells": [
+     "r9c6",
+     "r8c6"
+    ],
+    "sum": 6
+   },
+   {
+    "id": "tip-south",
+    "type": "killer",
+    "cells": [
+     "r9c7",
+     "r8c7"
+    ],
+    "sum": 13
+   },
+   {
+    "id": "mark-west",
+    "type": "killer",
+    "cells": [
+     "r5c1",
+     "r5c2"
+    ],
+    "sum": 14
+   },
+   {
+    "id": "blade-west",
+    "type": "killer",
+    "cells": [
+     "r6c1",
+     "r6c2"
+    ],
+    "sum": 4
+   },
+   {
+    "id": "tip-west",
+    "type": "killer",
+    "cells": [
+     "r7c1",
+     "r7c2"
+    ],
+    "sum": 7
+   }
+  ]
+ },
+ "full": {
+  "schemaVersion": 1,
+  "id": "atelier-compass-rose",
+  "title": "Compass Rose",
+  "author": "Sudoku Workshop",
+  "kind": "draft",
+  "grid": [
+   ".........",
+   ".........",
+   ".........",
+   ".........",
+   ".........",
+   ".........",
+   ".........",
+   ".........",
+   "........."
+  ],
+  "constraints": [
+   {
+    "id": "needle-north",
+    "type": "arrow",
+    "bulb": "r5c5",
+    "cells": [
+     "r4c5",
+     "r3c5"
+    ]
+   },
+   {
+    "id": "needle-east",
+    "type": "arrow",
+    "bulb": "r5c5",
+    "cells": [
+     "r5c6",
+     "r5c7"
+    ]
+   },
+   {
+    "id": "needle-south",
+    "type": "arrow",
+    "bulb": "r5c5",
+    "cells": [
+     "r6c5",
+     "r7c5"
+    ]
+   },
+   {
+    "id": "needle-west",
+    "type": "arrow",
+    "bulb": "r5c5",
+    "cells": [
+     "r5c4",
+     "r5c3"
+    ]
+   },
+   {
+    "id": "ray-ne",
+    "type": "whisper",
+    "cells": [
+     "r4c6",
+     "r3c7",
+     "r2c8",
+     "r1c9"
+    ]
+   },
+   {
+    "id": "ray-se",
+    "type": "whisper",
+    "cells": [
+     "r6c6",
+     "r7c7",
+     "r8c8",
+     "r9c9"
+    ]
+   },
+   {
+    "id": "ray-sw",
+    "type": "whisper",
+    "cells": [
+     "r6c4",
+     "r7c3",
+     "r8c2",
+     "r9c1"
+    ]
+   },
+   {
+    "id": "ray-nw",
+    "type": "whisper",
+    "cells": [
+     "r4c4",
+     "r3c3",
+     "r2c2",
+     "r1c1"
+    ]
+   },
+   {
+    "id": "mark-north",
+    "type": "killer",
+    "cells": [
+     "r1c5",
+     "r2c5"
+    ],
+    "sum": 17
+   },
+   {
+    "id": "blade-north",
+    "type": "killer",
+    "cells": [
+     "r1c4",
+     "r2c4"
+    ],
+    "sum": 6
+   },
+   {
+    "id": "tip-north",
+    "type": "killer",
+    "cells": [
+     "r1c3",
+     "r2c3"
+    ],
+    "sum": 9
+   },
+   {
+    "id": "mark-east",
+    "type": "killer",
+    "cells": [
+     "r5c8",
+     "r5c9"
+    ],
+    "sum": 16
+   },
+   {
+    "id": "blade-east",
+    "type": "killer",
+    "cells": [
+     "r4c9",
+     "r4c8"
+    ],
+    "sum": 5
+   },
+   {
+    "id": "tip-east",
+    "type": "killer",
+    "cells": [
+     "r3c9",
+     "r3c8"
+    ],
+    "sum": 10
+   },
+   {
+    "id": "mark-south",
+    "type": "killer",
+    "cells": [
+     "r8c5",
+     "r9c5"
+    ],
+    "sum": 13
+   },
+   {
+    "id": "blade-south",
+    "type": "killer",
+    "cells": [
+     "r9c6",
+     "r8c6"
+    ],
+    "sum": 6
+   },
+   {
+    "id": "tip-south",
+    "type": "killer",
+    "cells": [
+     "r9c7",
+     "r8c7"
+    ],
+    "sum": 13
+   },
+   {
+    "id": "mark-west",
+    "type": "killer",
+    "cells": [
+     "r5c1",
+     "r5c2"
+    ],
+    "sum": 14
+   },
+   {
+    "id": "blade-west",
+    "type": "killer",
+    "cells": [
+     "r6c1",
+     "r6c2"
+    ],
+    "sum": 4
+   },
+   {
+    "id": "tip-west",
+    "type": "killer",
+    "cells": [
+     "r7c1",
+     "r7c2"
+    ],
+    "sum": 7
+   }
+  ],
+  "rules": [
+   "Normal Sudoku rules apply: place 1\u20139 once in every row, column and 3\u00d73 box.",
+   "Four arrows leave the central circle. The digit in the circle equals the sum of the digits along each arrow.",
+   "Along each of the four diagonal whisper lines, neighbouring digits differ by at least 5.",
+   "Digits in each dashed cage are different and sum to its printed total.",
+   "Color follows whole cages and adds no rule; the gold north marker is decoration only."
+  ],
+  "appearance": {
+   "byClue": {
+    "needle-north": {
+     "color": "#B0533A"
+    },
+    "needle-east": {
+     "color": "#B0533A"
+    },
+    "needle-south": {
+     "color": "#B0533A"
+    },
+    "needle-west": {
+     "color": "#B0533A"
+    },
+    "ray-ne": {
+     "color": "#3B7F78"
+    },
+    "ray-se": {
+     "color": "#3B7F78"
+    },
+    "ray-sw": {
+     "color": "#3B7F78"
+    },
+    "ray-nw": {
+     "color": "#3B7F78"
+    },
+    "mark-north": {
+     "color": "#2E3940"
+    },
+    "blade-north": {
+     "color": "#2E3940"
+    },
+    "tip-north": {
+     "color": "#2E3940"
+    },
+    "mark-east": {
+     "color": "#2E3940"
+    },
+    "blade-east": {
+     "color": "#2E3940"
+    },
+    "tip-east": {
+     "color": "#2E3940"
+    },
+    "mark-south": {
+     "color": "#2E3940"
+    },
+    "blade-south": {
+     "color": "#2E3940"
+    },
+    "tip-south": {
+     "color": "#2E3940"
+    },
+    "mark-west": {
+     "color": "#2E3940"
+    },
+    "blade-west": {
+     "color": "#2E3940"
+    },
+    "tip-west": {
+     "color": "#2E3940"
+    }
+   },
+   "cellColors": {
+    "r1c5": "#E8C062",
+    "r2c5": "#E8C062",
+    "r1c4": "#C7D9B7",
+    "r2c4": "#C7D9B7",
+    "r1c3": "#F1E6CC",
+    "r2c3": "#F1E6CC",
+    "r5c8": "#A9C4D8",
+    "r5c9": "#A9C4D8",
+    "r4c9": "#C7D9B7",
+    "r4c8": "#C7D9B7",
+    "r3c9": "#F1E6CC",
+    "r3c8": "#F1E6CC",
+    "r8c5": "#A9C4D8",
+    "r9c5": "#A9C4D8",
+    "r9c6": "#C7D9B7",
+    "r8c6": "#C7D9B7",
+    "r9c7": "#F1E6CC",
+    "r8c7": "#F1E6CC",
+    "r5c1": "#A9C4D8",
+    "r5c2": "#A9C4D8",
+    "r6c1": "#C7D9B7",
+    "r6c2": "#C7D9B7",
+    "r7c1": "#F1E6CC",
+    "r7c2": "#F1E6CC"
+   }
+  },
+  "provenance": {
+   "origin": "Original compass-rose composition made for this workshop: a fixed central bulb with four cardinal needles, four diagonal whisper rays and an anticlockwise pinwheel of domino cages. Totals were read from a seeded Z3 witness with the bulb fixed at 5 and the north marker at 17 so that the rule of 45 on column 5 opens the puzzle; no previous puzzle or answer reused.",
+   "generator": "work/compass-rose/search.py (scratch builder, not committed; work/ is gitignored)",
+   "constructionSeed": 21
+  },
+  "design": {
+   "collection": "atelier",
+   "stage": "playable-draft",
+   "motif": "A compass rose: four rust needles point out from a central circle to four cardinal markers (north in gold), four teal rays run to the corners, and a pinwheel of domino blades trails anticlockwise from each marker around the edge.",
+   "featuredRules": [
+    "arrow",
+    "whisper",
+    "killer"
+   ],
+   "constructionPolicy": {
+    "id": "zero-givens-v1",
+    "maximumGivens": 0
+   },
+   "difficultyTarget": {
+    "range": [
+     3,
+     5
+    ],
+    "status": "unassessed-target",
+    "audience": "Solvers comfortable with arrows, whispers and the rule of 45."
+   },
+   "compositionContract": {
+    "identity": "One shared central circle sending four short arrows north, east, south and west, crossed by four diagonal whisper rays reaching the corners, with four three-domino arms, each trailing anticlockwise from its cardinal marker.",
+    "clueRoles": "Column 5 reads marker, needle, circle, needle, marker: the rule of 45 on it fixes the circle (north 17 plus south 13 equals 45 minus three times the circle). The needles then split 1-4 and the markers 6-9; the box-5 corners are high, so the whisper rays alternate low and high out to the corners. The blade and tip dominos then place those alternating digits around the edge.",
+    "emptySpace": "32 cells carry no ink: the four triangles between each whisper ray and the next blade, and most of the middle ring of boxes 2, 4, 6 and 8.",
+    "admissibleRepairs": "Fresh totals on the fixed dominos; moving a blade or tip domino within its own arm while keeping the 4-fold pinwheel; extending a marker cage only if the column-5 rule-of-45 opening survives. No given digits, single-cell cages or scattered dots.",
+    "cages": {
+     "requireSums": true
+    },
+    "budgetExceptions": {
+     "cageLabels": {
+      "limit": 12,
+      "reason": "Four repeated pinwheel arms of three side-by-side dominos (marker, blade, tip) form one pinwheel; each label is a two-cell total, and 32 cells stay ink-free."
+     },
+     "pathStrokes": {
+      "limit": 8,
+      "reason": "A compass rose needs four short cardinal needles and four diagonal rays; the needles are two-cell arrows sharing one circle."
+     },
+     "tripleJunctionCells": {
+      "limit": 1,
+      "reason": "The single central circle is the shared bulb of all four cardinal needles; it is the centre of the rose."
+     }
+    }
+   }
+  }
+ },
+ "solution": {
+  "r1c1": 2,
+  "r1c2": 8,
+  "r1c3": 6,
+  "r1c4": 5,
+  "r1c5": 9,
+  "r1c6": 3,
+  "r1c7": 7,
+  "r1c8": 1,
+  "r1c9": 4,
+  "r2c1": 4,
+  "r2c2": 7,
+  "r2c3": 3,
+  "r2c4": 1,
+  "r2c5": 8,
+  "r2c6": 2,
+  "r2c7": 6,
+  "r2c8": 9,
+  "r2c9": 5,
+  "r3c1": 9,
+  "r3c2": 5,
+  "r3c3": 1,
+  "r3c4": 7,
+  "r3c5": 4,
+  "r3c6": 6,
+  "r3c7": 3,
+  "r3c8": 2,
+  "r3c9": 8,
+  "r4c1": 7,
+  "r4c2": 4,
+  "r4c3": 9,
+  "r4c4": 6,
+  "r4c5": 1,
+  "r4c6": 8,
+  "r4c7": 5,
+  "r4c8": 3,
+  "r4c9": 2,
+  "r5c1": 8,
+  "r5c2": 6,
+  "r5c3": 2,
+  "r5c4": 3,
+  "r5c5": 5,
+  "r5c6": 4,
+  "r5c7": 1,
+  "r5c8": 7,
+  "r5c9": 9,
+  "r6c1": 1,
+  "r6c2": 3,
+  "r6c3": 5,
+  "r6c4": 9,
+  "r6c5": 2,
+  "r6c6": 7,
+  "r6c7": 8,
+  "r6c8": 4,
+  "r6c9": 6,
+  "r7c1": 6,
+  "r7c2": 1,
+  "r7c3": 4,
+  "r7c4": 8,
+  "r7c5": 3,
+  "r7c6": 9,
+  "r7c7": 2,
+  "r7c8": 5,
+  "r7c9": 7,
+  "r8c1": 5,
+  "r8c2": 9,
+  "r8c3": 7,
+  "r8c4": 2,
+  "r8c5": 6,
+  "r8c6": 1,
+  "r8c7": 4,
+  "r8c8": 8,
+  "r8c9": 3,
+  "r9c1": 3,
+  "r9c2": 2,
+  "r9c3": 8,
+  "r9c4": 4,
+  "r9c5": 7,
+  "r9c6": 5,
+  "r9c7": 9,
+  "r9c8": 6,
+  "r9c9": 1
+ },
+ "board": {
+  "r5c5": 5,
+  "r5c3": 2,
+  "r5c4": 3,
+  "r5c6": 4,
+  "r5c7": 1,
+  "r6c5": 2,
+  "r7c5": 3,
+  "r4c5": 1,
+  "r3c5": 4,
+  "r3c4": 7,
+  "r3c6": 6,
+  "r6c6": 7,
+  "r7c7": 2,
+  "r7c3": 4,
+  "r6c4": 9,
+  "r7c4": 8,
+  "r4c4": 6,
+  "r7c6": 9,
+  "r4c6": 8,
+  "r3c3": 1,
+  "r6c3": 5,
+  "r3c7": 3,
+  "r4c7": 5,
+  "r8c2": 9,
+  "r4c3": 9,
+  "r3c2": 5,
+  "r3c1": 9,
+  "r8c1": 5,
+  "r1c1": 2,
+  "r9c1": 3,
+  "r9c2": 2,
+  "r6c1": 1,
+  "r6c2": 3,
+  "r7c1": 6,
+  "r7c2": 1,
+  "r5c2": 6,
+  "r5c1": 8,
+  "r9c4": 4,
+  "r8c4": 2,
+  "r8c6": 1,
+  "r9c6": 5,
+  "r9c9": 1,
+  "r8c7": 4,
+  "r9c7": 9,
+  "r8c9": 3,
+  "r8c8": 8,
+  "r9c8": 6,
+  "r9c5": 7,
+  "r8c5": 6,
+  "r9c3": 8,
+  "r8c3": 7,
+  "r3c8": 2,
+  "r3c9": 8,
+  "r2c8": 9,
+  "r5c8": 7,
+  "r5c9": 9,
+  "r4c8": 3,
+  "r4c9": 2,
+  "r7c8": 5,
+  "r7c9": 7,
+  "r6c8": 4,
+  "r6c9": 6,
+  "r6c7": 8,
+  "r1c8": 1,
+  "r1c9": 4,
+  "r2c9": 5,
+  "r1c4": 5,
+  "r2c4": 1,
+  "r2c5": 8,
+  "r1c5": 9,
+  "r1c6": 3,
+  "r2c6": 2,
+  "r1c3": 6,
+  "r2c3": 3,
+  "r1c7": 7,
+  "r2c7": 6,
+  "r1c2": 8,
+  "r2c2": 7,
+  "r2c1": 4,
+  "r4c1": 7,
+  "r4c2": 4
+ },
+ "givens": 0,
+ "steps": [
+  {
+   "cells": {
+    "r5c5": 5
+   },
+   "reason": "Row 5 holds the circle C, the two arrow pairs r5c3+r5c4=C and r5c6+r5c7=C, plus the cages r5c1+r5c2=14 and r5c8+r5c9=16. So row sum 45 = 3C+30 and C=5. 16 can only be 7+9. 14 cannot use 5 (circle in row) so it is 6+8.",
+   "marks": {
+    "centre": {
+     "r5c1": [
+      6,
+      8
+     ],
+     "r5c2": [
+      6,
+      8
+     ],
+     "r5c8": [
+      7,
+      9
+     ],
+     "r5c9": [
+      7,
+      9
+     ]
+    }
+   },
+   "propagationForced": {
+    "r5c5": true
+   },
+   "n": 1,
+   "filledBefore": 0,
+   "afterReveal": false,
+   "markErrors": [],
+   "hadMarks": {}
+  },
+  {
+   "cells": {},
+   "reason": "Arrow pairs sum to 5 so every arrow cell is 1-4 (pairs 1+4 or 2+3). Cage r6c1+r6c2=4 is 1+3. r6c5 sees 1,3 in row 6 so it is 2 or 4 and r7c5 is 3 or 1. r5c3 sees 1,3 in box 4 so it is 2 or 4, and r5c4 is 3 or 1.",
+   "marks": {
+    "centre": {
+     "r6c1": [
+      1,
+      3
+     ],
+     "r6c2": [
+      1,
+      3
+     ],
+     "r6c5": [
+      2,
+      4
+     ],
+     "r5c3": [
+      2,
+      4
+     ],
+     "r7c5": [
+      1,
+      3
+     ],
+     "r5c4": [
+      1,
+      3
+     ]
+    }
+   },
+   "propagationForced": {},
+   "n": 2,
+   "filledBefore": 1,
+   "afterReveal": false,
+   "markErrors": [],
+   "hadMarks": {}
+  },
+  {
+   "cells": {
+    "r5c3": 2,
+    "r5c4": 3,
+    "r5c6": 4,
+    "r5c7": 1
+   },
+   "reason": "Whisper cells never hold 5 and alternate low (1-4) and high (6-9). Column 5 and column 4/6 count: if cages r1c4+r2c4 and r8c6+r9c6 were 2+4, then r5c6 (2 or 4 by the same box/row argument below) clashes with 2,4 in column 6. Detail: row 6 needs four lows 1-4, with 1,3 in c1-c2, r6c5 in {2,4}, c3/c4/c6 high, so the 4th low is in box 6 c7-9; box 6 lows are r4c8,r4c9 (a pair), r5c7 and that 4th low, so r5c7 and the 4th low are the other pair, giving r5c7=3 (pair 2,3) or r5c7=1 (pair 1,4). Case r5c7=3 forces r5c6=2 and the box-8/box-2 column 4/6 argument forces both 6-cages to be 2+4, but r5c6=2 sits in column 6 with the 2+4 cage: contradiction. So r5c7=1, r5c6=4, then r5c3,r5c4 are 2,3 and r5c3 is 2 or 4 so r5c3=2, r5c4=3.",
+   "propagationForced": {
+    "r5c3": false,
+    "r5c4": false,
+    "r5c6": false,
+    "r5c7": false
+   },
+   "n": 3,
+   "filledBefore": 1,
+   "afterReveal": false,
+   "markErrors": [],
+   "hadMarks": {
+    "r5c3": {
+     "centre": [
+      2,
+      4
+     ],
+     "corner": null,
+     "colour": null
+    },
+    "r5c4": {
+     "centre": [
+      1,
+      3
+     ],
+     "corner": null,
+     "colour": null
+    }
+   }
+  },
+  {
+   "cells": {
+    "r6c5": 2,
+    "r7c5": 3,
+    "r4c5": 1,
+    "r3c5": 4
+   },
+   "reason": "Box 5 has r5c4=3 and r5c6=4, so r4c5 and r6c5 are 1 and 2 in some order; r6c5 is 2 or 4 so r6c5=2, r4c5=1. Arrows: r7c5=5-2=3, r3c5=5-1=4.",
+   "propagationForced": {
+    "r6c5": true,
+    "r7c5": true,
+    "r4c5": true,
+    "r3c5": true
+   },
+   "n": 4,
+   "filledBefore": 5,
+   "afterReveal": false,
+   "markErrors": [],
+   "hadMarks": {
+    "r6c5": {
+     "centre": [
+      2
+     ],
+     "corner": null,
+     "colour": null
+    },
+    "r7c5": {
+     "centre": [
+      1,
+      3
+     ],
+     "corner": null,
+     "colour": null
+    }
+   }
+  },
+  {
+   "cells": {},
+   "reason": "Column 6 has r5c6=4 so cage r8c6+r9c6=6 is 1+5. Row 7 already has lows r7c3, r7c5=3, r7c7 (whisper low cells) and its cage r7c1+r7c2=7 must contribute a low, so r7c4 and r7c6 cannot be 1-4; box 8 then has 3,{1,5},{6,7} and the left digits 2,4,8,9 put 8,9 in r7c4,r7c6 and 2,4 in r8c4,r9c4. Column 4 then has 2,4 low, so cage r1c4+r2c4=6 is 1+5. Row 4 has 1, so cage r4c8+r4c9=5 is 2+3.",
+   "marks": {
+    "centre": {
+     "r8c6": [
+      1,
+      5
+     ],
+     "r9c6": [
+      1,
+      5
+     ],
+     "r1c4": [
+      1,
+      5
+     ],
+     "r2c4": [
+      1,
+      5
+     ],
+     "r7c4": [
+      8,
+      9
+     ],
+     "r7c6": [
+      8,
+      9
+     ],
+     "r8c4": [
+      2,
+      4
+     ],
+     "r9c4": [
+      2,
+      4
+     ],
+     "r4c8": [
+      2,
+      3
+     ],
+     "r4c9": [
+      2,
+      3
+     ]
+    }
+   },
+   "propagationForced": {},
+   "n": 5,
+   "filledBefore": 9,
+   "afterReveal": false,
+   "markErrors": [],
+   "hadMarks": {}
+  },
+  {
+   "cells": {
+    "r3c4": 7,
+    "r3c6": 6
+   },
+   "reason": "Box 2 holds 8,9 (r1c5,r2c5), 1,5 (r1c4,r2c4) and r3c5=4, so r3c4,r3c6 are 6 and 7 (the only whisper-free highs left, r3 cells there are not 1-4 because row 3 lows are used). Box 5 corners are 6,7,8,9; a 6 on a whisper needs a neighbour of 1. r4c6's neighbour r3c7 is 2 or 3 (col 7 has 1, row 3 has 4) and r6c6's neighbour r7c7 is 2 or 4 (row 7 has 3, col 7 has 1), so neither corner on column 6 can be 6. So the corner 6 is in column 4 (r4c4 or r6c4), hence r3c4 is not 6, r3c4=7, r3c6=6.",
+   "propagationForced": {
+    "r3c4": true,
+    "r3c6": true
+   },
+   "n": 6,
+   "filledBefore": 9,
+   "afterReveal": false,
+   "markErrors": [],
+   "hadMarks": {}
+  },
+  {
+   "cells": {
+    "r6c6": 7
+   },
+   "reason": "Column 6 has 6 at r3c6, r7c6 is 8 or 9, so the 7 of column 6 is in r4c6 or r6c6. Suppose r4c6=7: its whisper neighbour r3c7 must be 2 (needs <=2, and 3 would be too close), so r3c7=2, so column 7 has 1,2 and r7c7 (2 or 4) is 4. Then whisper r6c6-r7c7 needs r6c6=9 and r7c7-r8c8 needs r8c8=9. Cage r3c8+r3c9=10 has r3c7=2 in the row so it is 1+9, and column 8 already has 9 at r8c8 so r3c9=9; then column 9 has 9 so r5c9=7 and r5c8=9, but column 8 already has 9 at r8c8. Contradiction. So r4c6 is not 7 and r6c6=7.",
+   "hypothesis": "r4c6=7 (the other place for the column 6 seven) and it dies in about four moves.",
+   "propagationForced": {
+    "r6c6": true
+   },
+   "n": 7,
+   "filledBefore": 11,
+   "afterReveal": false,
+   "markErrors": [],
+   "hadMarks": {}
+  },
+  {
+   "cells": {
+    "r7c7": 2,
+    "r7c3": 4,
+    "r6c4": 9
+   },
+   "reason": "Whisper r6c6=7 to r7c7 needs r7c7 <=2, and column 7 has 1 at r5c7, so r7c7=2. Row 7 needs a 1-4 digits 1,2,3,4 once each: r7c5=3, r7c7=2, and r7c3 is a whisper low that cannot be 2 (column 3 has r5c3=2) or 3, so r7c3 is 1 or 4; the cage r7c1+r7c2=7 holds the other low and cannot be 2+5 or 3+4, so it is 1+6 and r7c3=4. Whisper r7c3=4 to r6c4 needs r6c4=9.",
+   "propagationForced": {
+    "r7c7": true,
+    "r7c3": true,
+    "r6c4": true
+   },
+   "n": 8,
+   "filledBefore": 12,
+   "afterReveal": false,
+   "markErrors": [],
+   "hadMarks": {}
+  },
+  {
+   "cells": {
+    "r7c4": 8,
+    "r4c4": 6,
+    "r7c6": 9,
+    "r4c6": 8
+   },
+   "reason": "Column 4: r3c4=7 and r6c4=9, and r4c4,r7c4 must be 6 and 8 (box 5 corner and box 8 cell are the 6-9 digits left); r7c4 is 8 or 9 so r7c4=8, r4c4=6. Then r7c6 is 8 or 9 and row 7 has 8, so r7c6=9, and box 5 corners 6,7,9 used so r4c6=8.",
+   "propagationForced": {
+    "r7c4": true,
+    "r4c4": true,
+    "r7c6": true,
+    "r4c6": true
+   },
+   "n": 9,
+   "filledBefore": 15,
+   "afterReveal": false,
+   "markErrors": [],
+   "hadMarks": {
+    "r7c4": {
+     "centre": [
+      8
+     ],
+     "corner": null,
+     "colour": null
+    },
+    "r7c6": {
+     "centre": [
+      8,
+      9
+     ],
+     "corner": null,
+     "colour": null
+    }
+   }
+  },
+  {
+   "cells": {
+    "r3c3": 1,
+    "r6c3": 5,
+    "r3c7": 3
+   },
+   "reason": "Whisper r4c4=6 to r3c3 needs r3c3=1. Row 6 has 1,2,3(c1/c2 are 1,3),7,9 so r6c3 in box 4 (5,7,9 left for r4c3,r6c3 and one of r4c1/r4c2) cannot be 7 or 9 (row 6 has both), so r6c3=5. Cage r3c8+r3c9=10 cannot be 1+9 (1 in row 3) nor 4+6 or 3+7 (4,6,7 in row 3 already) so it is 2+8; then r3c7, a whisper low, is 3 since 1,2,4 are taken in row 3.",
+   "propagationForced": {
+    "r3c3": true,
+    "r6c3": true,
+    "r3c7": true
+   },
+   "n": 10,
+   "filledBefore": 19,
+   "afterReveal": false,
+   "markErrors": [],
+   "hadMarks": {}
+  },
+  {
+   "cells": {
+    "r4c7": 5
+   },
+   "reason": "Row 4 holds 6,1,8 and cage r4c8+r4c9 = 2+3, so r4c1,r4c2,r4c3,r4c7 have 4,5,7,9; box 6 already has 7 and 9 in r5c8/r5c9, so r4c7 is 4 or 5; row 4 low digit 4 must be in r4c1/r4c2 (box 4 has 5 at r6c3, r4c7 then cannot be 4 because r6 needs a 4 in c7-c9 of box 6 but box 6 has one 4 only: the 4 of box 6 is in r6c7-c9 as row 6 needs its fourth low there). So r4c7=5.",
+   "propagationForced": {
+    "r4c7": true
+   },
+   "n": 11,
+   "filledBefore": 22,
+   "afterReveal": false,
+   "markErrors": [],
+   "hadMarks": {}
+  },
+  {
+   "cells": {
+    "r8c2": 9,
+    "r4c3": 9
+   },
+   "reason": "Whisper r7c3=4 to r8c2 needs r8c2=9 (only digit 5 or more away from 4). Column 3 then: 1,2,4,5 placed, cage r1c3+r2c3 is 3+6 (the low missing is 3), so r4c3,r8c3,r9c3 are 7,8,9; box 7 already has 9 at r8c2 so r8c3,r9c3 are not 9, hence r4c3=9.",
+   "propagationForced": {
+    "r8c2": true,
+    "r4c3": true
+   },
+   "n": 12,
+   "filledBefore": 23,
+   "afterReveal": false,
+   "markErrors": [],
+   "hadMarks": {}
+  },
+  {
+   "cells": {
+    "r3c2": 5,
+    "r3c1": 9,
+    "r8c1": 5
+   },
+   "reason": "Row 3 has r3c1,r3c2 = 5,9 (rest of row is 7,4,6,1,3 and cage 2+8). Column 2 has 9 at r8c2, so r3c2=5 and r3c1=9. Box 7: r7c3=4, r7c1/r7c2 = 1,6, r8c2=9, r8c3,r9c3 = 7,8, so 2,3,5 go in r8c1,r9c1,r9c2; r9c1 is a whisper low (2 or 3), and column 2 has 5 at r3c2 so r9c2 is not 5, so r8c1=5.",
+   "propagationForced": {
+    "r3c2": true,
+    "r3c1": true,
+    "r8c1": true
+   },
+   "n": 13,
+   "filledBefore": 25,
+   "afterReveal": false,
+   "markErrors": [],
+   "hadMarks": {}
+  },
+  {
+   "cells": {
+    "r1c1": 2,
+    "r9c1": 3,
+    "r9c2": 2
+   },
+   "reason": "Box 1 already has 9,5,1 and cage 3+6 in r1c3/r2c3, so r1c1,r1c2,r2c1,r2c2 are 2,4,7,8. Whisper r1c1 is a low (1-4) so 2 or 4, and r2c2 (whisper next to r3c3=1, so 6+) is 7 or 8; r2c2-r1c1>=5 rules out r1c1=4, so r1c1=2. Box 7 then needs 2,3 in r9c1,r9c2 (r8c1=5, rest known); column 1 has 2 so r9c1=3, r9c2=2.",
+   "propagationForced": {
+    "r1c1": true,
+    "r9c1": true,
+    "r9c2": true
+   },
+   "n": 14,
+   "filledBefore": 28,
+   "afterReveal": false,
+   "markErrors": [],
+   "hadMarks": {}
+  },
+  {
+   "cells": {
+    "r6c1": 1,
+    "r6c2": 3,
+    "r7c1": 6,
+    "r7c2": 1
+   },
+   "reason": "Column 1 has 3 at r9c1, so r6c1=1 and r6c2=3 (cage 4). Then column 1 has 1, so r7c1+r7c2=7 as 6+1 gives r7c1=6, r7c2=1 (r7c2 cannot be 6 because... r7c1 sees 1 in column 1 so it is 6).",
+   "propagationForced": {
+    "r6c1": true,
+    "r6c2": true,
+    "r7c1": true,
+    "r7c2": true
+   },
+   "n": 15,
+   "filledBefore": 31,
+   "afterReveal": false,
+   "markErrors": [],
+   "hadMarks": {
+    "r6c1": {
+     "centre": [
+      1
+     ],
+     "corner": null,
+     "colour": null
+    },
+    "r6c2": {
+     "centre": [
+      1,
+      3
+     ],
+     "corner": null,
+     "colour": null
+    }
+   }
+  },
+  {
+   "cells": {
+    "r5c1": 8,
+    "r9c4": 4,
+    "r8c4": 2,
+    "r8c6": 1
+   },
+   "reason": "r5c1+r5c2=14 with r5c2=6 gives r5c1=8. Cage r8c4,r9c4 is 2+4 and row 9 has 2 at r9c2, so r9c4=4, r8c4=2. Cage r8c6,r9c6 is 1+5 and row 8 has 5 at r8c1, so r8c6=1 (r9c6=5).",
+   "propagationForced": {
+    "r5c1": true,
+    "r9c4": true,
+    "r8c4": true,
+    "r8c6": true
+   },
+   "n": 16,
+   "filledBefore": 36,
+   "afterReveal": false,
+   "markErrors": [],
+   "hadMarks": {
+    "r5c1": {
+     "centre": [
+      8
+     ],
+     "corner": null,
+     "colour": null
+    },
+    "r9c4": {
+     "centre": [
+      4
+     ],
+     "corner": null,
+     "colour": null
+    },
+    "r8c4": {
+     "centre": [
+      2,
+      4
+     ],
+     "corner": null,
+     "colour": null
+    },
+    "r8c6": {
+     "centre": [
+      1
+     ],
+     "corner": null,
+     "colour": null
+    }
+   }
+  },
+  {
+   "cells": {
+    "r9c6": 5,
+    "r9c9": 1,
+    "r8c7": 4,
+    "r9c7": 9
+   },
+   "reason": "r9c6=5 (cage 1+5, r8c6=1). Row 9 has 3,2,4,5 so whisper low r9c9 is 1. Row 8 needs 3,4,6,7,8 in r8c3,r8c5,r8c7,r8c8,r8c9: r8c3 in {7,8}, r8c5 in {6,7}, r8c8 in {7,8} (whisper to 2, high) and cage r8c7+r9c7=13 is 4+9 (r9c7 cannot be 4 since row 9 has 4, 6+7 would put a 7 or 6... ) so r8c7 takes 4: 4 and 3 can only go to r8c7 and r8c9, 4 cannot be in r8c9 because cage requires r8c7 in {4,6,7} and 3 has no other home; thus r8c9=3 and r8c7=4, r9c7=9.",
+   "propagationForced": {
+    "r9c6": true,
+    "r9c9": true,
+    "r8c7": true,
+    "r9c7": true
+   },
+   "n": 17,
+   "filledBefore": 40,
+   "afterReveal": false,
+   "markErrors": [],
+   "hadMarks": {
+    "r9c6": {
+     "centre": [
+      5
+     ],
+     "corner": null,
+     "colour": null
+    }
+   }
+  },
+  {
+   "cells": {
+    "r8c9": 3,
+    "r8c8": 8,
+    "r9c8": 6,
+    "r9c5": 7
+   },
+   "reason": "Row 8 needs a 3 and its only home is r8c9. Box 9 then has 4,3,2,1,9 and r7c8,r7c9 = 5,7 (row 7), so r8c8,r9c8 are 6,8; whisper r7c7=2 to r8c8 needs 7+, so r8c8=8, r9c8=6. Row 9 then has 6 so r9c5=7 (cage r8c5+r9c5=6+7).",
+   "propagationForced": {
+    "r8c9": true,
+    "r8c8": true,
+    "r9c8": true,
+    "r9c5": true
+   },
+   "n": 18,
+   "filledBefore": 44,
+   "afterReveal": false,
+   "markErrors": [],
+   "hadMarks": {}
+  },
+  {
+   "cells": {
+    "r3c8": 2,
+    "r3c9": 8,
+    "r2c8": 9,
+    "r5c8": 7
+   },
+   "reason": "Cage r3c8+r3c9 is 2+8 and column 8 has 8 at r8c8, so r3c8=2, r3c9=8. Whisper r3c7=3 to r2c8 needs 8 or 9, and 8 is in column 8, so r2c8=9. Then r5c8 cannot be 9, so r5c8=7 (r5c9=9).",
+   "propagationForced": {
+    "r3c8": true,
+    "r3c9": true,
+    "r2c8": true,
+    "r5c8": true
+   },
+   "n": 19,
+   "filledBefore": 51,
+   "afterReveal": false,
+   "markErrors": [],
+   "hadMarks": {
+    "r5c8": {
+     "centre": [
+      7,
+      9
+     ],
+     "corner": null,
+     "colour": null
+    }
+   }
+  },
+  {
+   "cells": {
+    "r6c8": 4,
+    "r6c9": 6,
+    "r6c7": 8
+   },
+   "reason": "Row 6 needs 4,6,8 in c7-c9. Column 8 already has 6 and 8 so r6c8=4; column 9 has 8 (r3c9) so r6c9=6; then r6c7=8.",
+   "propagationForced": {
+    "r6c8": true,
+    "r6c9": true,
+    "r6c7": true
+   },
+   "n": 20,
+   "filledBefore": 60,
+   "afterReveal": false,
+   "markErrors": [],
+   "hadMarks": {}
+  },
+  {
+   "cells": {
+    "r1c8": 1,
+    "r1c9": 4,
+    "r2c9": 5,
+    "r1c4": 5
+   },
+   "reason": "Column 8 is missing only 1 so r1c8=1. Whisper r2c8=9 to r1c9 needs r1c9<=4; box 3 then needs 4,5,6,7 in r1c9,r2c9,r1c7,r2c7 with column 7 holding 1-5,8,9 so r1c7,r2c7 are 6,7; so r1c9=4, r2c9=5. Row 1 has 1, so cage r1c4+r2c4=6 gives r1c4=5, r2c4=1.",
+   "propagationForced": {
+    "r1c8": true,
+    "r1c9": true,
+    "r2c9": true,
+    "r1c4": true
+   },
+   "n": 21,
+   "filledBefore": 63,
+   "afterReveal": false,
+   "markErrors": [],
+   "hadMarks": {
+    "r1c4": {
+     "centre": [
+      1,
+      5
+     ],
+     "corner": null,
+     "colour": null
+    }
+   }
+  },
+  {
+   "cells": {
+    "r2c4": 1,
+    "r2c5": 8,
+    "r1c5": 9,
+    "r1c6": 3
+   },
+   "reason": "r2c4=1 from cage 1+5 with r1c4=5. Cage r1c5+r2c5=17 is 8+9 and row 2 has 9 at r2c8, so r2c5=8, r1c5=9. Box 2 then needs 2,3 in r1c6,r2c6 and row 1 has 2, so r1c6=3.",
+   "propagationForced": {
+    "r2c4": true,
+    "r2c5": true,
+    "r1c5": true,
+    "r1c6": true
+   },
+   "n": 22,
+   "filledBefore": 67,
+   "afterReveal": false,
+   "markErrors": [],
+   "hadMarks": {
+    "r2c4": {
+     "centre": [
+      1
+     ],
+     "corner": null,
+     "colour": null
+    }
+   }
+  },
+  {
+   "cells": {
+    "r2c6": 2,
+    "r1c3": 6,
+    "r2c3": 3,
+    "r1c7": 7
+   },
+   "reason": "r2c6=2 completes box 2. Cage r1c3+r2c3=9 is 3+6 and row 1 has 3 at r1c6, so r1c3=6, r2c3=3. Row 1 needs 6 or 7 at r1c7 (column 7 has 6? r1c7,r2c7 are 6,7) and row 1 has 6, so r1c7=7.",
+   "propagationForced": {
+    "r2c6": true,
+    "r1c3": true,
+    "r2c3": true,
+    "r1c7": true
+   },
+   "n": 23,
+   "filledBefore": 71,
+   "afterReveal": false,
+   "markErrors": [],
+   "hadMarks": {}
+  },
+  {
+   "cells": {
+    "r2c2": 7,
+    "r2c1": 4,
+    "r4c1": 7,
+    "r4c2": 4
+   },
+   "reason": "Row 2 is missing 4 and 7 in r2c1,r2c2; r2c2 is a whisper high next to r1c1=2 needing >=7, and r1c2=8 is in column 2 so r2c2=7, r2c1=4. Column 1 then forces r4c1=7 and box 4 gives r4c2=4.",
+   "propagationForced": {
+    "r2c2": true,
+    "r2c1": true,
+    "r4c1": true,
+    "r4c2": true
+   },
+   "n": 24,
+   "filledBefore": 77,
+   "afterReveal": false,
+   "markErrors": [],
+   "hadMarks": {}
+  }
+ ],
+ "fills": 11,
+ "reveals": 0,
+ "wrong": 0,
+ "log": [
+  {
+   "t": 1796315240.15,
+   "kind": "init",
+   "filled": 0
+  },
+  {
+   "t": 1796315253.48,
+   "kind": "show",
+   "filled": 0
+  },
+  {
+   "t": 1796315406.03,
+   "kind": "step",
+   "filled": 1,
+   "n": 1,
+   "cells": {
+    "r5c5": 5
+   }
+  },
+  {
+   "t": 1796315410.44,
+   "kind": "step",
+   "filled": 1,
+   "n": 2,
+   "cells": {}
+  },
+  {
+   "t": 1796315416.69,
+   "kind": "step",
+   "filled": 5,
+   "n": 3,
+   "cells": {
+    "r5c3": 2,
+    "r5c4": 3,
+    "r5c6": 4,
+    "r5c7": 1
+   }
+  },
+  {
+   "t": 1796315418.82,
+   "kind": "step",
+   "filled": 9,
+   "n": 4,
+   "cells": {
+    "r6c5": 2,
+    "r7c5": 3,
+    "r4c5": 1,
+    "r3c5": 4
+   }
+  },
+  {
+   "t": 1796315428.06,
+   "kind": "step",
+   "filled": 9,
+   "n": 5,
+   "cells": {}
+  },
+  {
+   "t": 1796315467.69,
+   "kind": "step",
+   "filled": 11,
+   "n": 6,
+   "cells": {
+    "r3c4": 7,
+    "r3c6": 6
+   }
+  },
+  {
+   "t": 1796315494.15,
+   "kind": "step",
+   "filled": 12,
+   "n": 7,
+   "cells": {
+    "r6c6": 7
+   }
+  },
+  {
+   "t": 1796315498.44,
+   "kind": "step",
+   "filled": 15,
+   "n": 8,
+   "cells": {
+    "r7c7": 2,
+    "r7c3": 4,
+    "r6c4": 9
+   }
+  },
+  {
+   "t": 1796315503.02,
+   "kind": "step",
+   "filled": 19,
+   "n": 9,
+   "cells": {
+    "r7c4": 8,
+    "r4c4": 6,
+    "r7c6": 9,
+    "r4c6": 8
+   }
+  },
+  {
+   "t": 1796315504.73,
+   "kind": "show",
+   "filled": 19
+  },
+  {
+   "t": 1796315514.89,
+   "kind": "step",
+   "filled": 22,
+   "n": 10,
+   "cells": {
+    "r3c3": 1,
+    "r6c3": 5,
+    "r3c7": 3
+   }
+  },
+  {
+   "t": 1796315525.76,
+   "kind": "step",
+   "filled": 23,
+   "n": 11,
+   "cells": {
+    "r4c7": 5
+   }
+  },
+  {
+   "t": 1796315537.33,
+   "kind": "step",
+   "filled": 25,
+   "n": 12,
+   "cells": {
+    "r8c2": 9,
+    "r4c3": 9
+   }
+  },
+  {
+   "t": 1796315541.75,
+   "kind": "step",
+   "filled": 28,
+   "n": 13,
+   "cells": {
+    "r3c2": 5,
+    "r3c1": 9,
+    "r8c1": 5
+   }
+  },
+  {
+   "t": 1796315550.09,
+   "kind": "step",
+   "filled": 31,
+   "n": 14,
+   "cells": {
+    "r1c1": 2,
+    "r9c1": 3,
+    "r9c2": 2
+   }
+  },
+  {
+   "t": 1796315552.72,
+   "kind": "step",
+   "filled": 35,
+   "n": 15,
+   "cells": {
+    "r6c1": 1,
+    "r6c2": 3,
+    "r7c1": 6,
+    "r7c2": 1
+   }
+  },
+  {
+   "t": 1796315556.49,
+   "kind": "fill",
+   "filled": 36,
+   "cells": {
+    "r5c2": 6
+   }
+  },
+  {
+   "t": 1796315556.85,
+   "kind": "show",
+   "filled": 36
+  },
+  {
+   "t": 1796315563.59,
+   "kind": "step",
+   "filled": 40,
+   "n": 16,
+   "cells": {
+    "r5c1": 8,
+    "r9c4": 4,
+    "r8c4": 2,
+    "r8c6": 1
+   }
+  },
+  {
+   "t": 1796315571.99,
+   "kind": "step",
+   "filled": 44,
+   "n": 17,
+   "cells": {
+    "r9c6": 5,
+    "r9c9": 1,
+    "r8c7": 4,
+    "r9c7": 9
+   }
+  },
+  {
+   "t": 1796315576.56,
+   "kind": "step",
+   "filled": 48,
+   "n": 18,
+   "cells": {
+    "r8c9": 3,
+    "r8c8": 8,
+    "r9c8": 6,
+    "r9c5": 7
+   }
+  },
+  {
+   "t": 1796315579.26,
+   "kind": "fill",
+   "filled": 51,
+   "cells": {
+    "r8c5": 6,
+    "r9c3": 8,
+    "r8c3": 7
+   }
+  },
+  {
+   "t": 1796315583.2,
+   "kind": "step",
+   "filled": 55,
+   "n": 19,
+   "cells": {
+    "r3c8": 2,
+    "r3c9": 8,
+    "r2c8": 9,
+    "r5c8": 7
+   }
+  },
+  {
+   "t": 1796315584.79,
+   "kind": "fill",
+   "filled": 60,
+   "cells": {
+    "r5c9": 9,
+    "r4c8": 3,
+    "r4c9": 2,
+    "r7c8": 5,
+    "r7c9": 7
+   }
+  },
+  {
+   "t": 1796315586.31,
+   "kind": "show",
+   "filled": 60
+  },
+  {
+   "t": 1796315589.44,
+   "kind": "step",
+   "filled": 63,
+   "n": 20,
+   "cells": {
+    "r6c8": 4,
+    "r6c9": 6,
+    "r6c7": 8
+   }
+  },
+  {
+   "t": 1796315595.12,
+   "kind": "step",
+   "filled": 67,
+   "n": 21,
+   "cells": {
+    "r1c8": 1,
+    "r1c9": 4,
+    "r2c9": 5,
+    "r1c4": 5
+   }
+  },
+  {
+   "t": 1796315600.23,
+   "kind": "step",
+   "filled": 71,
+   "n": 22,
+   "cells": {
+    "r2c4": 1,
+    "r2c5": 8,
+    "r1c5": 9,
+    "r1c6": 3
+   }
+  },
+  {
+   "t": 1796315604.02,
+   "kind": "step",
+   "filled": 75,
+   "n": 23,
+   "cells": {
+    "r2c6": 2,
+    "r1c3": 6,
+    "r2c3": 3,
+    "r1c7": 7
+   }
+  },
+  {
+   "t": 1796315605.49,
+   "kind": "fill",
+   "filled": 77,
+   "cells": {
+    "r2c7": 6,
+    "r1c2": 8
+   }
+  },
+  {
+   "t": 1796315607.8,
+   "kind": "step",
+   "filled": 81,
+   "n": 24,
+   "cells": {
+    "r2c2": 7,
+    "r2c1": 4,
+    "r4c1": 7,
+    "r4c2": 4
+   }
+  },
+  {
+   "t": 1796315612.23,
+   "kind": "finish",
+   "filled": 81
+  }
+ ],
+ "marks": {
+  "centre": {},
+  "corner": {},
+  "colour": {},
+  "key": {}
+ },
+ "assessment": {
+  "difficulty": 7,
+  "scale": "1-10; 1-2 trivial, 3-4 approachable, 5-6 moderate, 7-8 challenging, 9-10 expert",
+  "difficultyReasons": "Opening is easy (row 5 sum gives circle 5, arrows give 1-4 pairs). But the break-in needs a global lows/highs counting argument (every row/column/box holds 1-4 once, whisper cells are never 5) and a chained case argument to fix r5c3..r5c7; then one 4-move contradiction (r4c6=7). After that it is straightforward.",
+  "tedium": 3,
+  "enjoyment": 4,
+  "hardestPoint": "Step 3: fixing r5c7=1 and r5c6=4 needs row 6 low-digit counting, box 6 low pairing, and a column 6 clash on the 2+4 cage; a human must hold several counting arguments at once.",
+  "unusedOrConfusing": "Step 3 and step 11 reasons were written loosely (the step 3 argument is compressed and step 11 text is clumsy), though each digit was proved. I also made one typo'd command with a misspelled run folder name that printed nothing.",
+  "hintMode": "route",
+  "filledAtFinish": 81,
+  "type": "model-self-report"
+ },
+ "review": {
+  "steps": {
+   "1": {
+    "n": 1,
+    "verdict": "sound",
+    "issue": ""
+   },
+   "2": {
+    "n": 2,
+    "verdict": "sound",
+    "issue": ""
+   },
+   "3": {
+    "n": 3,
+    "verdict": "gap",
+    "issue": "The recorded argument is muddled: it says r5c6 is 2 or 4 (unproved; it can be any of 1-4 at this point), claims a 'box-8/box-2 column 4/6 argument' forces both 6-cages to be 2+4 without showing it, and asserts r6c3 is high with no reason. The digits are right but the written reasoning does not prove them.",
+    "reason": "Facts on the real board: every arrow pair sums to 5, so r4c5,r5c4,r5c6,r6c5 are box 5's four lows and its corners r4c4,r4c6,r6c4,r6c6 are 6-9; whisper digits alternate low (1-4) and high (6-9), so r3c3, r7c3, r3c7, r7c7 are low. Column 3 has lows r3c3, r5c3, r7c3, and cage r1c3+r2c3=9 (1+8, 2+7, 3+6 or 4+5) holds exactly one low, so r6c3 is not low. Row 6 has 1,3 in r6c1/r6c2 and r6c5 in {2,4}; its fourth low (the other of 2/4) must be in r6c7-r6c9. Box 6 lows are then r4c8,r4c9 (cage 5, both low), r5c7 and that row-6 low; since r4c8+r4c9=5, r5c7 plus the row-6 low also sum to 5. Case split, 4 moves: suppose r6c5=4. Then r7c5=1 (1); the row-6 low is 2, so r5c7=3 (2); r5c6=2 (3); column 6 now has 2, so cage r8c6+r9c6=6 is 1+5 (4), putting a 1 in box 8 beside r7c5=1. Contradiction, so r6c5=2, the row-6 low is 4, r5c7=1, r5c6=4, and row 5's pair r5c3+r5c4 is 2+3 with r5c3 in {2,4}: r5c3=2, r5c4=3."
+   },
+   "4": {
+    "n": 4,
+    "verdict": "sound",
+    "issue": ""
+   },
+   "5": {
+    "n": 5,
+    "verdict": "sound",
+    "issue": ""
+   },
+   "6": {
+    "n": 6,
+    "verdict": "sound",
+    "issue": ""
+   },
+   "7": {
+    "n": 7,
+    "verdict": "gap",
+    "issue": "Valid proof by contradiction but uncounted and padded: r6c6=9 is not needed and the chain as written runs to 6 moves. A tightened version fits the five-move limit; no direct argument found.",
+    "reason": "Facts on the real board: box 5's 7 is in r4c6 or r6c6 (column 4 has 7 at r3c4); r3c7 is 2 or 3 and r7c7 is 2 or 4; cage r3c8+r3c9=10 is 1+9 or 2+8 (row 3 has 4,6,7); cage r5c8+r5c9 is 7+9. Case split, 5 moves: suppose r4c6=7. Its whisper neighbour r3c7=2 (1); column 7 now has 1,2 so r7c7=4 (2); whisper r7c7=4 to r8c8 gives r8c8=9 (3); column 8 has 9 so r5c9=9 (4); now 9 is in column 8 and column 9, so cage r3c8+r3c9 cannot be 1+9 and must be 2+8 (5), clashing with r3c7=2 in row 3. So r4c6 is not 7 and r6c6=7."
+   },
+   "8": {
+    "n": 8,
+    "verdict": "sound",
+    "issue": ""
+   },
+   "9": {
+    "n": 9,
+    "verdict": "sound",
+    "issue": ""
+   },
+   "10": {
+    "n": 10,
+    "verdict": "gap",
+    "issue": "For r6c3 the reason silently drops 4 from box 4's missing digits; the exclusion of 4 (column 3 has r7c3=4) is never stated.",
+    "reason": "Whisper r4c4=6 to r3c3 needs r3c3=1. Box 4 is missing 4,5,7,9; r6c3 cannot be 4 (column 3 has r7c3=4) nor 7 or 9 (row 6 has r6c6=7, r6c4=9), so r6c3=5. Cage r3c8+r3c9=10 cannot be 1+9, 3+7 or 4+6 (row 3 has 1,4,6,7), so it is 2+8; whisper low r3c7 then cannot be 1,2 or 4, so r3c7=3."
+   },
+   "11": {
+    "n": 11,
+    "verdict": "gap",
+    "issue": "The exclusion of 4 from r4c7 is buried in a confused parenthesis (mentions box 4 having 5 at r6c3, which is irrelevant); the actual reason is not stated cleanly.",
+    "reason": "Row 4 has 6,1,8 and cage r4c8+r4c9=2+3, so r4c7 is 4,5,7 or 9; box 6 has 7 and 9 in r5c8/r5c9, so r4c7 is 4 or 5. Row 6 cells r6c1-r6c6 are 1/3,1/3,5,9,2,7, so row 6's 4 lies in r6c7-r6c9, which is box 6; hence r4c7 is not 4 and r4c7=5."
+   },
+   "12": {
+    "n": 12,
+    "verdict": "sound",
+    "issue": ""
+   },
+   "13": {
+    "n": 13,
+    "verdict": "sound",
+    "issue": ""
+   },
+   "14": {
+    "n": 14,
+    "verdict": "sound",
+    "issue": ""
+   },
+   "15": {
+    "n": 15,
+    "verdict": "sound",
+    "issue": ""
+   },
+   "16": {
+    "n": 16,
+    "verdict": "sound",
+    "issue": ""
+   },
+   "17": {
+    "n": 17,
+    "verdict": "gap",
+    "issue": "The argument for r8c7=4 and r9c7=9 is garbled (an unfinished '6+7 would put a 7 or 6...' clause and a circular remark about the cage); r9c6 and r9c9 are fine.",
+    "reason": "Cage r8c6+r9c6 is 1+5 with r8c6=1, so r9c6=5. Row 9 has 3,2,4,5, so whisper low r9c9=1. Row 8 is missing 3,4,6,7,8: r8c3 is 7 or 8 (column 3 has 1,2,4,5,9 and cage 3+6), r8c5 is 6 or 7 (cage 6+7), and r8c8 is a whisper high, so 3 and 4 can only go in r8c7 and r8c9. Cage r8c7+r9c7=13 cannot have r8c7=3 (would need 10), so r8c7=4 and r9c7=9."
+   },
+   "18": {
+    "n": 18,
+    "verdict": "sound",
+    "issue": ""
+   },
+   "19": {
+    "n": 19,
+    "verdict": "sound",
+    "issue": ""
+   },
+   "20": {
+    "n": 20,
+    "verdict": "sound",
+    "issue": ""
+   },
+   "21": {
+    "n": 21,
+    "verdict": "sound",
+    "issue": ""
+   },
+   "22": {
+    "n": 22,
+    "verdict": "sound",
+    "issue": ""
+   },
+   "23": {
+    "n": 23,
+    "verdict": "sound",
+    "issue": ""
+   },
+   "24": {
+    "n": 24,
+    "verdict": "sound",
+    "issue": ""
+   }
+  },
+  "reveals": {},
+  "final": {
+   "difficulty": 6,
+   "difficultyReasons": "The row-5 sum trick that fixes the circle at 5 is a clean entry. The hard part is step 3: it needs low/high parity counting across whispers, column 3, row 6 and box 6, then a short case split (4 moves). Step 7 is a second case split at the five-move limit. The rest is steady cage, whisper and single logic.",
+   "techniques": "row sum (45 rule) on arrows and cages; whisper low/high alternation; low-digit counting in rows, columns and boxes; cage combinations; short case splits (4 and 5 moves); hidden and naked singles",
+   "readiness": "ready",
+   "readinessReasons": "All 24 steps reviewed with no reveals and no wrong entries. Five steps (3, 7, 10, 11, 17) had loose or incomplete written reasons and now carry corrected arguments. The two suppositions (step 3: 4 moves, step 7: 5 moves) are within the five-move rule, and no step needs long trial and error.",
+   "hintMode": "route",
+   "mechanicalSteps": [],
+   "reviewer": "unnamed editor",
+   "type": "model-editorial-review",
+   "at": "2026-12-03T16:37:19Z"
+  }
+ }
+}

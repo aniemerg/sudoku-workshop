@@ -1,0 +1,158 @@
+{
+ "id": "atelier-compass-rose",
+ "kind": "opening-hints",
+ "schemaVersion": 1,
+ "title": "Compass Rose",
+ "items": [
+  "Row 5 holds the circle, both arrow pairs (each equal to the circle), the 14-cage r5c1+r5c2 and the 16-cage r5c8+r5c9. So the row sums to 3 times the circle plus 30, which must be 45. The circle r5c5 is 5. The 16-cage must be 7 and 9, and the 14-cage cannot use 5, so it is 6 and 8.",
+  "Every arrow pair sums to 5, so r4c5, r3c5, r5c6, r5c7, r6c5, r7c5, r5c4 and r5c3 are all 1 to 4. In box 5 those low cells fill the places beside the 5, so the corners r4c4, r4c6, r6c4 and r6c6 are 6 to 9. A whisper cannot hold 5, so it alternates low and high, and r3c3 and r7c3 are low.",
+  "The 4-cage r6c1+r6c2 is 1 and 3, so r6c5 is 2 or 4, and row 6 needs the other of 2 and 4 too. Not in r6c4 or r6c6 (high). Not in r6c3: column 3 has lows at r3c3, r5c3, r7c3, and the 9-cage r1c3+r2c3 (1+8, 2+7, 3+6 or 4+5) holds one more. So it is in r6c7, r6c8 or r6c9, in box 6.",
+  "Box 6 holds 1 to 4 once each: two in the 5-cage r4c8+r4c9 (1+4 or 2+3), one at r5c7, and the row 6 digit above. So r5c7 plus that digit is 10 minus 5, which is 5. That digit is 2 or 4, so r5c7 is 3 or 1. Also r5c3 shares box 4 with 1 and 3, so it is 2 or 4, and r5c4 is 1 or 3.",
+  "Now r5c4 and r5c7 are 1 and 3 in some order, so r5c3 and r5c6 are 2 and 4. Column 6 then has 2 or 4 at r5c6, so the 6-cage r8c6+r9c6 cannot be 2+4 and is 1+5. That puts a 1 in box 8, so r7c5 is 3, and r6c5 is 2. Then r5c6 is 4, r5c3 is 2, r5c4 is 3, r5c7 is 1, r4c5 is 1 and r3c5 is 4."
+ ],
+ "claims": [
+  {
+   "cell": "r5c5",
+   "value": 5
+  },
+  {
+   "cell": "r5c8",
+   "candidates": [
+    7,
+    9
+   ]
+  },
+  {
+   "cell": "r5c9",
+   "candidates": [
+    7,
+    9
+   ]
+  },
+  {
+   "cell": "r5c1",
+   "candidates": [
+    6,
+    8
+   ]
+  },
+  {
+   "cell": "r5c2",
+   "candidates": [
+    6,
+    8
+   ]
+  },
+  {
+   "cell": "r6c1",
+   "candidates": [
+    1,
+    3
+   ]
+  },
+  {
+   "cell": "r6c2",
+   "candidates": [
+    1,
+    3
+   ]
+  },
+  {
+   "cell": "r5c7",
+   "candidates": [
+    1,
+    3
+   ]
+  },
+  {
+   "cell": "r5c3",
+   "candidates": [
+    2,
+    4
+   ]
+  },
+  {
+   "cell": "r5c4",
+   "candidates": [
+    1,
+    3
+   ]
+  },
+  {
+   "cell": "r5c6",
+   "candidates": [
+    2,
+    4
+   ]
+  },
+  {
+   "cell": "r7c5",
+   "value": 3
+  },
+  {
+   "cell": "r6c5",
+   "value": 2
+  },
+  {
+   "cell": "r5c6",
+   "value": 4
+  },
+  {
+   "cell": "r5c3",
+   "value": 2
+  },
+  {
+   "cell": "r5c4",
+   "value": 3
+  },
+  {
+   "cell": "r5c7",
+   "value": 1
+  },
+  {
+   "cell": "r4c5",
+   "value": 1
+  },
+  {
+   "cell": "r3c5",
+   "value": 4
+  }
+ ],
+ "claimsChecked": true,
+ "placedDigits": 9,
+ "sourceRun": "playtest/runs/atelier-compass-rose-solve",
+ "designSha256": "e3376613788c2f17be264b006445ff4feb82d6e56d1b2399a1f4f47c0f670518",
+ "author": "Claude Sonnet 5.5",
+ "writtenAt": "2026-12-03T16:39:25Z",
+ "provenance": "Agent-written from an agent-reviewed blind solve. Stated cell facts are checked against the proved unique solution; the reasoning is checked by a separate agent review, recorded under review.",
+ "review": {
+  "verdict": "sound",
+  "hintNotes": [
+   "Checked: row 5 is c1-c2 cage 14, arrow pair c3+c4, circle c5, arrow pair c6+c7, cage 16 at c8-c9, so 30 + 3x = 45 and x = 5. The 16-cage two-cell options are only 7+9. The 14-cage options 5+9 and 6+8; 5+9 is out because the circle 5 is in the row, so 6+8. All true and complete.",
+   "Checked: each arrow pair sums to 5 so must be 1+4 or 2+3, all cells 1-4. In box 5 the four orthogonal neighbours r4c5 r5c4 r5c6 r6c5 are lows, so they take 1-4 and the corners take 6-9. A whisper cell always has a neighbour, so 5 is impossible and lows and highs alternate; r3c3 follows r4c4 and r7c3 follows r6c4. Sound. Could say explicitly that the four box 5 lows must be exactly 1-4 because they are four distinct cells.",
+   "Checked: the 4-cage can only be 1+3. r6c5 is low and not 1 or 3, so 2 or 4. Column 3 count is right: r3c3 r5c3 r7c3 are low and every 9-cage pair contains exactly one digit 1-4, giving four lows, so r6c3 cannot be 1-4. r6c4 and r6c6 are high from hint 2. So the other of 2 and 4 is in r6c7-c9. Sound.",
+   "Checked: box 6 has r5c8 r5c9 as 7 and 9, the 5-cage gives two lows, r5c7 is low, and the row 6 digit from hint 3 is low; four distinct low cells must hold exactly 1-4 summing to 10, so r5c7 + d = 5 and r5c7 is 3 or 1. r5c3 sees 1 and 3 in r6c1-c2 in box 4, so 2 or 4, and r5c4 = 5 minus that. All valid, no supposition.",
+   "Checked: r5c4 and r5c7 both in 1 or 3 in one row, so one each, and their partners r5c3 r5c6 are 2 and 4. The 6-cage is 1+5 or 2+4; 2+4 would clash with r5c6 in column 6, so 1+5 and a 1 sits in box 8, which contains r7c5. r7c5 is 1 or 3 because r6c5 is 2 or 4 (hint 3); not 1, so 3 and r6c5 = 2. Then r5c6 = 4 (box 5, 2 used), r5c3 = 2, r5c4 = 3, r5c7 = 1, r4c5 = 1 as the last box 5 low, r3c5 = 4. All correct; weakest hint for density, as it leaves the solver to supply r7c5 in 1 or 3 and why r5c6 = 4, but both are one-line consequences of stated facts."
+  ],
+  "summary": "All five hints are true, follow from the rules and earlier hints, and use no suppositions. Hint 5 is dense and leaves two small reasons implicit but has no real gap.",
+  "reviewer": "claude-opus-5-5",
+  "type": "agent-review",
+  "at": "2026-12-03T16:40:12Z"
+ },
+ "reviewHistory": [
+  {
+   "verdict": "sound",
+   "hintNotes": [
+    "Checked: row 5 is c1-c2 cage 14, arrow pair c3+c4, circle c5, arrow pair c6+c7, cage 16 at c8-c9, so 30 + 3x = 45 and x = 5. The 16-cage two-cell options are only 7+9. The 14-cage options 5+9 and 6+8; 5+9 is out because the circle 5 is in the row, so 6+8. All true and complete.",
+    "Checked: each arrow pair sums to 5 so must be 1+4 or 2+3, all cells 1-4. In box 5 the four orthogonal neighbours r4c5 r5c4 r5c6 r6c5 are lows, so they take 1-4 and the corners take 6-9. A whisper cell always has a neighbour, so 5 is impossible and lows and highs alternate; r3c3 follows r4c4 and r7c3 follows r6c4. Sound. Could say explicitly that the four box 5 lows must be exactly 1-4 because they are four distinct cells.",
+    "Checked: the 4-cage can only be 1+3. r6c5 is low and not 1 or 3, so 2 or 4. Column 3 count is right: r3c3 r5c3 r7c3 are low and every 9-cage pair contains exactly one digit 1-4, giving four lows, so r6c3 cannot be 1-4. r6c4 and r6c6 are high from hint 2. So the other of 2 and 4 is in r6c7-c9. Sound.",
+    "Checked: box 6 has r5c8 r5c9 as 7 and 9, the 5-cage gives two lows, r5c7 is low, and the row 6 digit from hint 3 is low; four distinct low cells must hold exactly 1-4 summing to 10, so r5c7 + d = 5 and r5c7 is 3 or 1. r5c3 sees 1 and 3 in r6c1-c2 in box 4, so 2 or 4, and r5c4 = 5 minus that. All valid, no supposition.",
+    "Checked: r5c4 and r5c7 both in 1 or 3 in one row, so one each, and their partners r5c3 r5c6 are 2 and 4. The 6-cage is 1+5 or 2+4; 2+4 would clash with r5c6 in column 6, so 1+5 and a 1 sits in box 8, which contains r7c5. r7c5 is 1 or 3 because r6c5 is 2 or 4 (hint 3); not 1, so 3 and r6c5 = 2. Then r5c6 = 4 (box 5, 2 used), r5c3 = 2, r5c4 = 3, r5c7 = 1, r4c5 = 1 as the last box 5 low, r3c5 = 4. All correct; weakest hint for density, as it leaves the solver to supply r7c5 in 1 or 3 and why r5c6 = 4, but both are one-line consequences of stated facts."
+   ],
+   "summary": "All five hints are true, follow from the rules and earlier hints, and use no suppositions. Hint 5 is dense and leaves two small reasons implicit but has no real gap.",
+   "reviewer": "claude-opus-5-5",
+   "type": "agent-review",
+   "at": "2026-12-03T16:40:12Z"
+  }
+ ]
+}

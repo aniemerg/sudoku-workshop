@@ -1,0 +1,351 @@
+{
+  "schemaVersion": 1,
+  "id": "atelier-compass-rose",
+  "title": "Compass Rose",
+  "author": "Sudoku Workshop",
+  "kind": "draft",
+  "grid": [
+    ".........",
+    ".........",
+    ".........",
+    ".........",
+    ".........",
+    ".........",
+    ".........",
+    ".........",
+    "........."
+  ],
+  "constraints": [
+    {
+      "id": "needle-north",
+      "type": "arrow",
+      "bulb": "r5c5",
+      "cells": [
+        "r4c5",
+        "r3c5"
+      ]
+    },
+    {
+      "id": "needle-east",
+      "type": "arrow",
+      "bulb": "r5c5",
+      "cells": [
+        "r5c6",
+        "r5c7"
+      ]
+    },
+    {
+      "id": "needle-south",
+      "type": "arrow",
+      "bulb": "r5c5",
+      "cells": [
+        "r6c5",
+        "r7c5"
+      ]
+    },
+    {
+      "id": "needle-west",
+      "type": "arrow",
+      "bulb": "r5c5",
+      "cells": [
+        "r5c4",
+        "r5c3"
+      ]
+    },
+    {
+      "id": "ray-ne",
+      "type": "whisper",
+      "cells": [
+        "r4c6",
+        "r3c7",
+        "r2c8",
+        "r1c9"
+      ]
+    },
+    {
+      "id": "ray-se",
+      "type": "whisper",
+      "cells": [
+        "r6c6",
+        "r7c7",
+        "r8c8",
+        "r9c9"
+      ]
+    },
+    {
+      "id": "ray-sw",
+      "type": "whisper",
+      "cells": [
+        "r6c4",
+        "r7c3",
+        "r8c2",
+        "r9c1"
+      ]
+    },
+    {
+      "id": "ray-nw",
+      "type": "whisper",
+      "cells": [
+        "r4c4",
+        "r3c3",
+        "r2c2",
+        "r1c1"
+      ]
+    },
+    {
+      "id": "mark-north",
+      "type": "killer",
+      "cells": [
+        "r1c5",
+        "r2c5"
+      ],
+      "sum": 17
+    },
+    {
+      "id": "blade-north",
+      "type": "killer",
+      "cells": [
+        "r1c4",
+        "r2c4"
+      ],
+      "sum": 6
+    },
+    {
+      "id": "tip-north",
+      "type": "killer",
+      "cells": [
+        "r1c3",
+        "r2c3"
+      ],
+      "sum": 9
+    },
+    {
+      "id": "mark-east",
+      "type": "killer",
+      "cells": [
+        "r5c8",
+        "r5c9"
+      ],
+      "sum": 16
+    },
+    {
+      "id": "blade-east",
+      "type": "killer",
+      "cells": [
+        "r4c9",
+        "r4c8"
+      ],
+      "sum": 5
+    },
+    {
+      "id": "tip-east",
+      "type": "killer",
+      "cells": [
+        "r3c9",
+        "r3c8"
+      ],
+      "sum": 10
+    },
+    {
+      "id": "mark-south",
+      "type": "killer",
+      "cells": [
+        "r8c5",
+        "r9c5"
+      ],
+      "sum": 13
+    },
+    {
+      "id": "blade-south",
+      "type": "killer",
+      "cells": [
+        "r9c6",
+        "r8c6"
+      ],
+      "sum": 6
+    },
+    {
+      "id": "tip-south",
+      "type": "killer",
+      "cells": [
+        "r9c7",
+        "r8c7"
+      ],
+      "sum": 13
+    },
+    {
+      "id": "mark-west",
+      "type": "killer",
+      "cells": [
+        "r5c1",
+        "r5c2"
+      ],
+      "sum": 14
+    },
+    {
+      "id": "blade-west",
+      "type": "killer",
+      "cells": [
+        "r6c1",
+        "r6c2"
+      ],
+      "sum": 4
+    },
+    {
+      "id": "tip-west",
+      "type": "killer",
+      "cells": [
+        "r7c1",
+        "r7c2"
+      ],
+      "sum": 7
+    }
+  ],
+  "rules": [
+    "Normal Sudoku rules apply: place 1–9 once in every row, column and 3×3 box.",
+    "Four arrows leave the central circle. The digit in the circle equals the sum of the digits along each arrow.",
+    "Along each of the four diagonal whisper lines, neighbouring digits differ by at least 5.",
+    "Digits in each dashed cage are different and sum to its printed total.",
+    "Color follows whole cages and adds no rule; the gold north marker is decoration only."
+  ],
+  "appearance": {
+    "byClue": {
+      "needle-north": {
+        "color": "#B0533A"
+      },
+      "needle-east": {
+        "color": "#B0533A"
+      },
+      "needle-south": {
+        "color": "#B0533A"
+      },
+      "needle-west": {
+        "color": "#B0533A"
+      },
+      "ray-ne": {
+        "color": "#3B7F78"
+      },
+      "ray-se": {
+        "color": "#3B7F78"
+      },
+      "ray-sw": {
+        "color": "#3B7F78"
+      },
+      "ray-nw": {
+        "color": "#3B7F78"
+      },
+      "mark-north": {
+        "color": "#2E3940"
+      },
+      "blade-north": {
+        "color": "#2E3940"
+      },
+      "tip-north": {
+        "color": "#2E3940"
+      },
+      "mark-east": {
+        "color": "#2E3940"
+      },
+      "blade-east": {
+        "color": "#2E3940"
+      },
+      "tip-east": {
+        "color": "#2E3940"
+      },
+      "mark-south": {
+        "color": "#2E3940"
+      },
+      "blade-south": {
+        "color": "#2E3940"
+      },
+      "tip-south": {
+        "color": "#2E3940"
+      },
+      "mark-west": {
+        "color": "#2E3940"
+      },
+      "blade-west": {
+        "color": "#2E3940"
+      },
+      "tip-west": {
+        "color": "#2E3940"
+      }
+    },
+    "cellColors": {
+      "r1c5": "#E8C062",
+      "r2c5": "#E8C062",
+      "r1c4": "#C7D9B7",
+      "r2c4": "#C7D9B7",
+      "r1c3": "#F1E6CC",
+      "r2c3": "#F1E6CC",
+      "r5c8": "#A9C4D8",
+      "r5c9": "#A9C4D8",
+      "r4c9": "#C7D9B7",
+      "r4c8": "#C7D9B7",
+      "r3c9": "#F1E6CC",
+      "r3c8": "#F1E6CC",
+      "r8c5": "#A9C4D8",
+      "r9c5": "#A9C4D8",
+      "r9c6": "#C7D9B7",
+      "r8c6": "#C7D9B7",
+      "r9c7": "#F1E6CC",
+      "r8c7": "#F1E6CC",
+      "r5c1": "#A9C4D8",
+      "r5c2": "#A9C4D8",
+      "r6c1": "#C7D9B7",
+      "r6c2": "#C7D9B7",
+      "r7c1": "#F1E6CC",
+      "r7c2": "#F1E6CC"
+    }
+  },
+  "provenance": {
+    "origin": "Original compass-rose composition made for this workshop: a fixed central bulb with four cardinal needles, four diagonal whisper rays and an anticlockwise pinwheel of domino cages. Totals were read from a seeded Z3 witness with the bulb fixed at 5 and the north marker at 17 so that the rule of 45 on column 5 opens the puzzle; no previous puzzle or answer reused.",
+    "generator": "work/compass-rose/search.py (scratch builder, not committed; work/ is gitignored)",
+    "constructionSeed": 21
+  },
+  "design": {
+    "collection": "atelier",
+    "stage": "playable-draft",
+    "motif": "A compass rose: four rust needles point out from a central circle to four cardinal markers (north in gold), four teal rays run to the corners, and a pinwheel of domino blades trails anticlockwise from each marker around the edge.",
+    "featuredRules": [
+      "arrow",
+      "whisper",
+      "killer"
+    ],
+    "constructionPolicy": {
+      "id": "zero-givens-v1",
+      "maximumGivens": 0
+    },
+    "difficultyTarget": {
+      "range": [
+        3,
+        5
+      ],
+      "status": "unassessed-target",
+      "audience": "Solvers comfortable with arrows, whispers and the rule of 45."
+    },
+    "compositionContract": {
+      "identity": "One shared central circle sending four short arrows north, east, south and west, crossed by four diagonal whisper rays reaching the corners, with four three-domino arms, each trailing anticlockwise from its cardinal marker.",
+      "clueRoles": "Column 5 reads marker, needle, circle, needle, marker: the rule of 45 on it fixes the circle (north 17 plus south 13 equals 45 minus three times the circle). The needles then split 1-4 and the markers 6-9; the box-5 corners are high, so the whisper rays alternate low and high out to the corners. The blade and tip dominos then place those alternating digits around the edge.",
+      "emptySpace": "32 cells carry no ink: the four triangles between each whisper ray and the next blade, and most of the middle ring of boxes 2, 4, 6 and 8.",
+      "admissibleRepairs": "Fresh totals on the fixed dominos; moving a blade or tip domino within its own arm while keeping the 4-fold pinwheel; extending a marker cage only if the column-5 rule-of-45 opening survives. No given digits, single-cell cages or scattered dots.",
+      "cages": {
+        "requireSums": true
+      },
+      "budgetExceptions": {
+        "cageLabels": {
+          "limit": 12,
+          "reason": "Four repeated pinwheel arms of three side-by-side dominos (marker, blade, tip) form one pinwheel; each label is a two-cell total, and 32 cells stay ink-free."
+        },
+        "pathStrokes": {
+          "limit": 8,
+          "reason": "A compass rose needs four short cardinal needles and four diagonal rays; the needles are two-cell arrows sharing one circle."
+        },
+        "tripleJunctionCells": {
+          "limit": 1,
+          "reason": "The single central circle is the shared bulb of all four cardinal needles; it is the centre of the rose."
+        }
+      }
+    }
+  }
+}

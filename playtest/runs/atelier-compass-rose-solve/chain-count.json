@@ -1,0 +1,23 @@
+{
+ "rule": "docs/contradiction-length.md",
+ "by": "claude-opus-5-5",
+ "steps": [
+  {
+   "step": 3,
+   "moves": 4,
+   "nested": false,
+   "options": 1
+  },
+  {
+   "step": 7,
+   "moves": 5,
+   "nested": false,
+   "options": 1
+  }
+ ],
+ "limit": 5,
+ "max": 5,
+ "nested": false,
+ "failing": [],
+ "passes": true
+}

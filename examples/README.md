@@ -1,6 +1,6 @@
 # The example puzzles, stage by stage
 
-Four finished puzzles and one superseded original. Every file named here is in the
+Five finished puzzles and one superseded original. Every file named here is in the
 repository; open them as you read. Nothing in this folder is needed to run the
 pipeline.
 
@@ -11,9 +11,11 @@ pipeline.
 | Copper Vine · Upper Bud | `atelier-easy-copper-vine-upper-bud` | 3/10 | 19 steps, 42 fills, 0 reveals, 0 wrong | 1 move |
 | Amber Snail | `path-garden-amber-snail` | 4/10 | 18 steps, 38 fills, 0 reveals, 0 wrong | none |
 | Pebble Brook | `path-garden-pebble-brook` | 6/10 | 25 steps, 39 fills, 0 reveals, 0 wrong | 1 move |
+| Compass Rose | `atelier-compass-rose` | 6/10 | 24 steps, 11 fills, 0 reveals, 0 wrong | 5 moves |
 
-The solver, the editor, the hint author and the hint reviewer were separate runs of
-the same model, each in its own context; the files record its name. The two solver
+For the first five rows, the solver, the editor, the hint author and the hint reviewer
+were separate runs of the same model, each in its own context; the files record its
+name. Compass Rose used different models for different jobs and is described below. The two solver
 ratings that differ from the editor's are Amber Snail (solver 3, editor 4) and Pebble
 Brook (solver 4, editor 6). The editor's number is the one the tracker uses.
 
@@ -100,6 +102,40 @@ here for range.
   the hard discovery. Step 19 is the one supposition: assume r3c7 is 8, one digit is
   forced, and a box has nowhere left for its 8. One move, well inside the five-move
   rule.
+
+## Compass Rose: a cold start
+
+This one was not made by the project's author. A fresh agent was given this repository
+and one sentence, "Make a new puzzle and take it to play ready", and nothing else.
+
+- **Construct and verify** (Claude Opus). Four drafts. The first three had several
+  solutions or no foothold; the fourth added a second ring of two-cell cages and came
+  out unique. Its builders were scratch and are not included, which the design file's
+  `provenance` says.
+- **Blind solve** (Claude Sonnet, fresh context). Complete, no reveals, no wrong
+  entries. It rated the puzzle 7 and said two of its written reasons were loose.
+- **Edit** (Claude Opus, fresh context). All 24 steps had correct digits; five had
+  weak reasons, which the editor replaced. Two case splits, of 4 and 5 moves. The
+  second was 6 moves as the solver wrote it; the editor removed an unneeded move, and
+  found no direct argument. Difficulty 6.
+- **Hints** (Claude Sonnet). The author found a direct argument for the step the
+  editor had left as a 4-move case split, so the five hints contain no supposition.
+- **Hint review** (Claude Opus, fresh context). Sound; hint 5 named as the weakest.
+
+What it shows:
+
+- **The target was missed and the pipeline said so.** The constructor aimed for 3 to 5
+  and its own restricted screen filled all 81 cells. The blind solver said 7 and the
+  editor 6. The screen is a construction aid; only the reviewed solve rates a puzzle.
+- **It passes the five-move rule with nothing to spare.** A sixth move at step 7 would
+  have sent it to refinement.
+- **Later stages can improve on earlier ones.** The hint author's direct argument is
+  better than the editor's case split. The route on file still records the split.
+- **The intended opening was not the one found.** The constructor planned a sum down
+  column 5; the solver used the same sum along row 5. Both fix the circle at 5.
+
+The run also turned up eight places where this repository's instructions or tools
+were unclear. Those have since been fixed.
 
 ## About the builders
 

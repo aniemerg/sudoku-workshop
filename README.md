@@ -53,7 +53,7 @@ stands. Nothing is marked done by hand.
 [docs/process.md](docs/process.md) explains the policies behind them, and
 [docs/design.md](docs/design.md) what makes a design good.
 
-## Four finished puzzles
+## Five finished puzzles
 
 | Puzzle | Rules | Difficulty | What it shows |
 | --- | --- | --- | --- |
@@ -61,10 +61,11 @@ stands. Nothing is marked done by hand.
 | **Copper Vine · Upper Bud** | thermometers, cages, black dots, an even square | 3/10 | A repair. The original Copper Vine solved cleanly at 4/10 but one step was awkward; [one small clue](examples/refine_copper_vine_upper_bud.py) aimed at that step made a new edition. Both are here. |
 | **Amber Snail** | thermometer, cages, black dots, V and X | 4/10 | One 44-cage wrapped around a thermometer opens the puzzle. |
 | **Pebble Brook** | region-sum line, thermometer, cages | 6/10 | Twelve clues. A harder puzzle that still passes the five-move rule. |
+| **Compass Rose** | arrows, whispers, cages | 6/10 | Made from a cold start: an agent given only this repository and the request above. It aimed for 3 to 5 and the blind solve said otherwise. |
 
 None has a given digit. [examples/README.md](examples/README.md) follows each one
-through every stage, file by file. They come from a private collection of 150 made
-this way.
+through every stage, file by file. The first four come from a private collection of
+150 made this way.
 
 ## Look at them and play
 

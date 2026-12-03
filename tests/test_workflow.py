@@ -44,7 +44,7 @@ class WorkflowTests(unittest.TestCase):
         self.cli('scripts/play_ready.py', '--verify', '10', '--seconds', '30')
         rows = self.tracker()
         self.assertEqual(sorted(pid for pid, row in rows.items() if row['playReady']),
-                         ['atelier-easy-copper-vine-upper-bud', 'atelier-easy-sundial',
+                         ['atelier-compass-rose', 'atelier-easy-copper-vine-upper-bud', 'atelier-easy-sundial',
                           'path-garden-amber-snail', 'path-garden-pebble-brook'])
         self.assertEqual(rows['atelier-easy-copper-vine']['status'], 'superseded')
         self.assertEqual(rows['atelier-easy-copper-vine']['lifecycle']['nextActions'], [])

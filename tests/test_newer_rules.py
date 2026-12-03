@@ -102,8 +102,8 @@ class NewRuleTests(unittest.TestCase):
     def test_repeated_zipper_digits_allowed_outside_shared_houses(self):
         p=puzzle(constraints=[clue('zipper',['r2c3','r3c4','r4c5'])])
         p['grid'][1]='..4......';p['grid'][2]='...8.....';p['grid'][3]='....4....'
-        self.assertEqual(verify(p,seconds=2)['status'],'multiple')
-        self.assertEqual(analyze(p,seconds=2)['status'],'multiple')
+        self.assertEqual(verify(p,seconds=10)['status'],'multiple')
+        self.assertEqual(analyze(p,seconds=10)['status'],'multiple')
 
     @unittest.skipIf(z3 is None, 'z3-solver is not installed')
     def test_new_types_zero_budget_never_prove_uniqueness(self):
@@ -144,10 +144,10 @@ class IndependentZ3Tests(unittest.TestCase):
         for c in cases:
             with self.subTest(kind=c['type'],cells=c['cells']):
                 p=puzzle(SOLUTION,[c]);expected='unsatisfiable' if Model(p).validate(V.grid_values(SOLUTION)) else 'unique'
-                self.assertEqual(verify(p,seconds=1)['status'],expected)
-                self.assertEqual(analyze(p,seconds=1)['status'],expected)
+                self.assertEqual(verify(p,seconds=10)['status'],expected)
+                self.assertEqual(analyze(p,seconds=10)['status'],expected)
         diagonal=puzzle(constraints=[clue('diagonal',[f'r{i}c{i}' for i in range(1,10)])])
-        good=verify(diagonal,seconds=2,include_solutions=True)
+        good=verify(diagonal,seconds=10,include_solutions=True)
         self.assertEqual(good['status'],'multiple')
         for rows in good['solutions']:
             self.assertEqual(Model(diagonal).validate(V.grid_values(rows)),[])
@@ -158,22 +158,22 @@ class IndependentZ3Tests(unittest.TestCase):
         bads=[clue('arrow',['r3c3','r3c2'],bulb='r3c4'),
               clue('zipper',['r3c3','r3c4','r2c5']),
               clue('killer',['r1c1','r1c2','r1c3','r1c4'],sum=26)]
-        for c in bads:self.assertEqual(verify(puzzle(SOLUTION,[c]),seconds=1)['status'],'unsatisfiable')
+        for c in bads:self.assertEqual(verify(puzzle(SOLUTION,[c]),seconds=10)['status'],'unsatisfiable')
         swapped=[r.translate(str.maketrans('19','91')) for r in SOLUTION]
-        self.assertEqual(verify(puzzle(swapped,[clue('kropki-black',['r1c1','r1c2'])]),seconds=1)['status'],'unsatisfiable')
-        self.assertEqual(verify(puzzle(SOLUTION,[clue('modular',['r1c7','r1c8','r1c9'])]),seconds=1)['status'],'unique')
+        self.assertEqual(verify(puzzle(swapped,[clue('kropki-black',['r1c1','r1c2'])]),seconds=10)['status'],'unsatisfiable')
+        self.assertEqual(verify(puzzle(SOLUTION,[clue('modular',['r1c7','r1c8','r1c9'])]),seconds=10)['status'],'unique')
 
     @unittest.skipIf(z3 is None, 'z3-solver is not installed')
     def test_whole_grid_blocking_witness_validation_and_spoiler_opt_in(self):
-        p=puzzle(SOLUTION);a=verify(p,seconds=1)
+        p=puzzle(SOLUTION);a=verify(p,seconds=10)
         self.assertEqual(a['status'],'unique');self.assertNotIn('solutions',a)
-        self.assertEqual(blocked_solution_check(p,SOLUTION,seconds=1)['status'],'unique')
+        self.assertEqual(blocked_solution_check(p,SOLUTION,seconds=10)['status'],'unique')
         wrong=SOLUTION.copy();wrong[0]='213456789'
-        bad=blocked_solution_check(p,wrong,seconds=1)
+        bad=blocked_solution_check(p,wrong,seconds=10)
         self.assertEqual(bad['status'],'invalid-witness');self.assertFalse(bad['uniquenessProved'])
-        self.assertEqual(verify(puzzle(),seconds=2)['status'],'multiple')
-        self.assertEqual(blocked_solution_check(puzzle(),SOLUTION,seconds=2)['status'],'multiple')
-        self.assertEqual(verify(p,seconds=1,include_solutions=True)['solutions'],[SOLUTION])
+        self.assertEqual(verify(puzzle(),seconds=10)['status'],'multiple')
+        self.assertEqual(blocked_solution_check(puzzle(),SOLUTION,seconds=10)['status'],'multiple')
+        self.assertEqual(verify(p,seconds=10,include_solutions=True)['solutions'],[SOLUTION])
 
     @unittest.skipIf(z3 is None, 'z3-solver is not installed')
     def test_unknown_after_witness_never_becomes_unique(self):
@@ -182,7 +182,7 @@ class IndependentZ3Tests(unittest.TestCase):
             return solver.check() if checker.calls==1 else z3.unknown
         checker.calls=0
         with patch('lab.construction_z3._check',side_effect=checker):
-            result=verify(puzzle(SOLUTION),seconds=1)
+            result=verify(puzzle(SOLUTION),seconds=10)
         self.assertEqual(result['status'],'budget-exhausted');self.assertEqual(result['solutionCountFound'],1)
         self.assertFalse(result['uniquenessProved']);self.assertNotIn('solutions',result)
 

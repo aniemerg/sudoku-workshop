@@ -1,4 +1,11 @@
 {
+ "atelier-compass-rose": {
+  "engineVersion": "workshop-csp-4",
+  "exhausted": true,
+  "seconds": 20,
+  "sha": "e3376613788c2f17be264b006445ff4feb82d6e56d1b2399a1f4f47c0f670518",
+  "status": "unique"
+ },
  "atelier-easy-copper-vine": {
   "engineVersion": "workshop-csp-4",
   "exhausted": true,

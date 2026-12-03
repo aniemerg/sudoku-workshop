@@ -1,8 +1,8 @@
 {
  "definition": "docs/play-ready.md",
  "summary": {
-  "designs": 5,
-  "play ready": 4,
+  "designs": 6,
+  "play ready": 5,
   "in progress": 0,
   "blocked": 0,
   "not started": 0,
@@ -16,7 +16,7 @@
    "edit": 0,
    "refine": 0,
    "hints": 0,
-   "play-ready": 4,
+   "play-ready": 5,
    "set-aside": 1
   },
   "checkedRuleTypes": [
@@ -69,6 +69,38 @@
    "reviewedRun": "playtest/runs/path-garden-amber-snail-solve",
    "longestSupposition": 0,
    "difficulty": 4,
+   "done": 8,
+   "playReady": true,
+   "status": "play ready",
+   "lifecycle": {
+    "stage": "play-ready",
+    "nextActions": []
+   }
+  },
+  {
+   "id": "atelier-compass-rose",
+   "title": "Compass Rose",
+   "designSha256": "e3376613788c2f17be264b006445ff4feb82d6e56d1b2399a1f4f47c0f670518",
+   "givens": 0,
+   "ruleTypes": [
+    "arrow",
+    "killer",
+    "whisper"
+   ],
+   "req": {
+    "puzzle": "yes",
+    "unique": "yes",
+    "solution": "yes",
+    "renders": "yes",
+    "solve": "yes",
+    "clean": "yes",
+    "difficulty": "yes",
+    "hints": "yes"
+   },
+   "notes": {},
+   "reviewedRun": "playtest/runs/atelier-compass-rose-solve",
+   "longestSupposition": 5,
+   "difficulty": 6,
    "done": 8,
    "playReady": true,
    "status": "play ready",
