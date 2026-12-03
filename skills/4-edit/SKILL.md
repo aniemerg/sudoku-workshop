@@ -15,9 +15,9 @@ you, the constructor.
 
 ## Steps
 
-1. **Start a fresh subagent** with the brief below. Give it the run name and, if you
-   have them, neutral pointers such as "the solver flagged step 14". Do not give it
-   your intended route.
+1. **Start a fresh subagent** with the brief below. Give it the run name, the model
+   name to record as reviewer and, if you have them, neutral pointers such as "the
+   solver flagged step 14". Do not give it your intended route.
 2. **When it returns,** refresh the tracker:
 
    ```sh

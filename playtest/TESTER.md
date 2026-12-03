@@ -98,7 +98,7 @@ if you needed reveals because you missed something a careful human would see, sa
 difficultyReasons. Use "unusedOrConfusing" to disclose anything irregular, such as a digit
 you entered without a full argument.
 
-FINAL REPLY to the operator, at most 6 lines: puzzle id, filled/81, steps, reveals, wrong
-placements, difficulty/tedium/enjoyment, the hardest point, whether any step needed a long
-case split (which), and whether finish succeeded. Say plainly if you broke or could not
-follow any hard rule.
+FINAL REPLY to the operator: use the format your brief asks for. If it gives none, at most
+6 lines: puzzle id, filled/81, steps, reveals, wrong placements, difficulty/tedium/enjoyment,
+the hardest point, whether any step needed a long case split (which), and whether finish
+succeeded. Whatever the format, say plainly if you broke or could not follow any hard rule.

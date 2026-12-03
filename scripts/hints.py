@@ -65,7 +65,8 @@ WHAT THE FIVE HINTS ARE
    cage or line), usually without placing a digit yet. Placements normally begin by hint 2 or 3.
  - By the end of hint 5 the solver should have a real foothold: several placed digits and the
    key idea of the puzzle in hand. Hint 5 may end by pointing at what to do next.
- - Each hint is one paragraph of roughly 25 to 65 words. Plain, direct sentences. Name cells as
+ - Each hint is one paragraph of roughly 25 to 65 words; the tool refuses fewer than 18 or more
+   than 80. Plain, direct sentences. Name cells as
    rNcM, cages by their total ("the 17-cage"), boxes by number, lines and arrows by where they
    are. An occasional question ("Could it be 6?") followed by its answer is welcome.
  - Each hint gives the reasoning, not just the result: which clue, which cells, why the other
@@ -79,6 +80,8 @@ ACCURACY
    steps a second model has already checked. You may reorder or merge those steps, but every
    statement you print must be true of the puzzle and must follow from the printed puzzle plus
    your earlier hints. Do not rely on a digit your hints have not established.
+ - A claim's cell must appear in a hint by its rNcM name. "The circle" or "the two cells in
+   column 3" names nothing: write r5c5. The tool rejects a claim about a cell no hint names.
  - List in "claims" every cell fact your hints state: {"cell","value"} for a placed digit,
    {"cell","candidates":[..]} for "is one of", {"cell","notValue"} for "is not". The tool checks
    each against the unique solution and rejects the hints if one is false. At least three
@@ -86,8 +89,8 @@ ACCURACY
  - Do not read project files or run code. Use only the commands above.
 
 """ + EXAMPLES + """
-FINAL REPLY, at most 4 lines: puzzle id, whether write succeeded, how many digits the five hints
-place, and anything you were unsure of.
+FINAL REPLY: use the format your brief asks for. If it gives none, at most 4 lines: puzzle id,
+whether write succeeded, how many digits the five hints place, and anything you were unsure of.
 """
 REVIEW_GUIDE = """HINT REVIEWER GUIDE
 
@@ -131,8 +134,12 @@ inside the supposition is one move, including the clashing one and excluding the
 and facts already true on the board. After recording your verdict, record the counts in one
 more command. List every hint (1-5) that supposes anything; use "steps":[] when none does:
   python3 scripts/chain_count.py record-hints ID '{"by":"your model name","steps":[{"step":4,"moves":1,"nested":false,"options":1}]}'
+"step" is the hint number. "nested" is true only when a second "if" inside the supposition is
+followed for two or more moves. "options" is how many alternatives each need two or more moves
+to kill; use 1 for an ordinary supposition or a list of cases that each die at once.
 
-FINAL REPLY, at most 4 lines: puzzle id, verdict, the weakest hint and why, whether review succeeded.
+FINAL REPLY: use the format your brief asks for. If it gives none, at most 4 lines: puzzle id,
+verdict, the weakest hint and why, whether review succeeded.
 """
 
 
@@ -277,7 +284,8 @@ def review(pid):
                         "at": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime())}
     record.setdefault("reviewHistory", []).append(record["review"])
     path.write_text(json.dumps(record, indent=1) + "\n")
-    print(f"Review recorded for {pid}: {data['verdict']}.")
+    print(f"Review recorded for {pid}: {data['verdict']}, by {record['review']['reviewer']}, with {len(notes)} notes "
+          f"({', '.join(str(len(n.split())) for n in notes)} words). Now record the supposition counts (see the guide).")
 
 
 def main(argv):

@@ -19,7 +19,9 @@ python3 serve.py            # http://127.0.0.1:4186
 1. **The tracker row is all ✓.** `tracker/play-ready.md`. If any mark is not ✓, the
    Next column and the note say what is missing. Do not edit the tracker files; they
    are generated.
-2. **Look at it.** In the gallery, open the puzzle. Does the picture read as its
+2. **Look at it.** In the gallery, open the puzzle. The Renders tick only covers rule
+   types, so look hardest at anything arranged in a way the examples are not: shared
+   circles, lines that overlap, marks inside bulbs. Does the picture read as its
    title at card size? Read the rules as a stranger would: does each sentence match a
    clue you can see, and is any visible clue unexplained? Reveal the hints one at a
    time against the board. Step through the recorded solve.

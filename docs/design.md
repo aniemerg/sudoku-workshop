@@ -90,13 +90,24 @@ it. Defaults: at most 3 conceptual rule families, 4 long strokes, 6 path strokes
 2 thermometers, 3 renbans, 12 small marks, 6 cage labels, 2 cells where paths meet,
 no crossings or overlapping segments, no given digits, and at least 24 empty cells.
 A flag is a question, not a verdict. When the motif needs more of something, declare
-it with a reason:
+it with a reason, inside the composition contract:
 
 ```json
-"budgetExceptions": {"cageLabels": {"limit": 16, "reason": "Eight two-cell inner rays and eight three-cell outer petals form one repeated radial composition."}}
+"design": {
+  "compositionContract": {
+    "budgetExceptions": {
+      "cageLabels": {"limit": 16, "reason": "Eight two-cell inner rays and eight three-cell outer petals form one repeated radial composition."}
+    }
+  }
+}
 ```
 
-A reason must describe the composition. "Needed for uniqueness" is not a reason.
+The keys are the metric names preflight prints (`cageLabels`, `pathStrokes`,
+`longStrokes`, `thermometers`, `renbans`, `conceptualFamilies`, `smallMarks`,
+`junctionCells`, `tripleJunctionCells`, `properCrossings`, `overlappingSegments`,
+`minimumEmptyCells`). An unknown key is an error. A block placed directly under
+`design` is ignored, and preflight warns about it. A reason must describe the
+composition. "Needed for uniqueness" is not a reason.
 
 ### Colour
 

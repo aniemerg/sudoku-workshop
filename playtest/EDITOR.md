@@ -33,12 +33,14 @@ review-reveal JSON:
 
 review-finish JSON:
   {"difficulty": 1-10, "difficultyReasons": "...", "techniques": "...",
-   "readiness": "ready|needs-work|not-suitable", "readinessReasons": "..."}
+   "readiness": "ready|needs-work|not-suitable", "readinessReasons": "...",
+   "reviewer": "your model name"}
   Review every step that carries necessary reasoning, including pencil-mark deductions.
   A sound step needs only its n and verdict. The tool can exempt a placement-only
   cleanup step when replay independently proves all its placements are ordinary row,
   column or box singles; variant-clue propagation is never such an exemption. The
-  final review names these mechanical steps. No per-step rewrite is expected.
+  route listing marks those steps PLAIN SINGLES ONLY, and review-finish lists the ones
+  it accepted without a verdict. No per-step rewrite is expected.
 
 HOW TO REVIEW
 - Check EVERY recorded step and revealed digit against the board BEFORE it, by hand. Check
@@ -61,7 +63,12 @@ HOW TO REVIEW
   so state them before "suppose". At most 5 moves is acceptable. 6 or more, a second guess
   followed for two or more moves inside the supposition, or more than 3 options that each
   need two or more moves, is long trial and error and the readiness must be needs-work.
-  Write the count in the corrected step ("Case split, N moves").
+  A supposition whose written argument is sound and already as short as you can make it
+  keeps the verdict "sound": its count goes in the chain_count command below, not in a
+  correction. Mark it "gap" only when you replace the argument, for example to remove an
+  unneeded move, and then write the count in the correction ("Case split, N moves").
+  When a cage is narrowed to a pair and placing that pair is the clash, that is the
+  stepping-stone case above: count the placement, not the note.
 - Judge every needed deduction, including spots where the solver stalled. Any unproved
   necessary digit or unresolved gap must receive needs-work, not ready.
 - Difficulty is your own 1-10 estimate of discovering the route (1-2 trivial, 3-4
@@ -76,5 +83,6 @@ Do not read other files, do not run other programs or write scripts or scratch f
 not look for the solution. If a command is denied or fails in a way you cannot fix, stop and
 report; do not work around it.
 
-FINAL REPLY, four lines: the readiness you recorded; how many steps you corrected or
-flagged; whether any step needs long trial and error (which); your difficulty estimate.
+FINAL REPLY: use the format your brief asks for. If it gives none, four lines: the
+readiness you recorded; how many steps you corrected or flagged; whether any step needs
+long trial and error (which); your difficulty estimate.

@@ -10,6 +10,14 @@ If the user says only "make a puzzle" or "make some puzzles", start at
 `skills/1-construct/SKILL.md` and carry each puzzle through the stages below without
 asking for permission at each one. Report what the tracker says at the end.
 
+## Before you construct anything
+
+Stages 3, 4 and 7 each need a fresh, isolated agent context. Check now that you can
+start one (a subagent, or a separate session you can launch and read back from). If
+you cannot, say so before you begin: you can still construct and verify a puzzle,
+but it will stop at "record-solve" until someone with that ability carries it on.
+Tell the user that is what they will get, and let them decide.
+
 ## Where to look first
 
 ```sh

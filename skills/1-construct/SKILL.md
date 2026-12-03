@@ -41,6 +41,11 @@ and the twenty clue types). Look at one example design and its builder:
 
    Turn each open `nonrepeat` cage into a `killer` with the witness's sum. Try several
    seeds; different witnesses give different totals and very different solves.
+
+   **A seed is not a recipe.** The grid Z3 returns for a seed changes with the Z3
+   version, and changes from run to run when a timeout is involved. Save every
+   candidate worth a second look to a file under `work/` the moment you have it, and
+   build the design file from that saved candidate. Do not expect to regenerate it.
 7. **Screen for the route you intended.** For an easy target (2 to 4), run a
    restricted-repertoire screen like `elementary()` in the example builders: only
    Sudoku singles, simple line bounds, cages with at most two unknowns and extreme
@@ -60,10 +65,17 @@ and the twenty clue types). Look at one example design and its builder:
     ```
 
     Preflight must end `OK · unique`. Fix every ERROR. Read every warning: answer a
-    composition flag by changing the drawing or by declaring a `budgetExceptions`
-    entry whose reason describes the composition. Then look at the rendering. Can you
+    composition flag by changing the drawing or by declaring an entry in
+    `design.compositionContract.budgetExceptions` whose reason describes the
+    composition (`docs/design.md` lists the keys). Then look at the rendering. Can you
     name the subject at thumbnail size? Are any two marks on top of each other? Is
     there room for pencil marks?
+
+    The tracker's Renders tick only says each rule *type* has been looked at once. An
+    arrangement nobody has drawn before (several arrows sharing one circle, two lines
+    along the same cells, a mark inside a bulb) still needs eyes. If you cannot view
+    the picture yourself, say so in your report and name the arrangement, so the user
+    knows what to look at.
 
 ## The design file's `design` block
 
@@ -79,8 +91,11 @@ and the twenty clue types). Look at one example design and its builder:
 }
 ```
 
-`provenance.origin` says in a sentence where the design came from. If a script built
-it, record `provenance.generator` and `provenance.constructionSeed`.
+`provenance.origin` says in a sentence where the design came from and how its numbers
+were chosen. `work/` is not committed, so a builder left there cannot be cited. If the
+builder is worth keeping, save it as `examples/build_<name>.py` and record that path in
+`provenance.generator` with `provenance.constructionSeed`. Otherwise leave `generator`
+out and let `origin` carry the method.
 
 ## Do not
 

@@ -26,6 +26,13 @@ def verdict(steps):
     return {"limit": LIMIT, "max": max([s["moves"] for s in steps], default=0), "nested": any(s.get("nested") for s in steps),
             "failing": [s["step"] for s in bad], "passes": not bad}
 
+def describe(what, unit, out):
+    listed = "; ".join(f"{unit} {s['step']}: {s['moves']} moves" + (", nested" if s.get("nested") else "")
+                       + (f", {s['options']} options" if s.get("options", 1) > 1 else "") for s in out["steps"]) or "no suppositions"
+    verdict = "PASSES" if out["passes"] else f"FAILS at {unit}s {out['failing']}"
+    return (f"Recorded for {what}: {listed}. Longest {out['max']}; limit {LIMIT} moves, no nested guess, "
+            f"at most {MAX_OPTIONS} multi-move options. {verdict}.")
+
 def main(argv):
     if argv[:1] == ["record"]:
         run = Path(argv[1]); run = run if run.is_absolute() or run.exists() else ROOT / run
@@ -35,7 +42,7 @@ def main(argv):
             if not isinstance(s.get("step"), int) or not isinstance(s.get("moves"), int): raise SystemExit(f"bad step entry: {s}")
         out = {"rule": "docs/contradiction-length.md", "by": data.get("by", ""), "steps": steps, **verdict(steps)}
         (run / "chain-count.json").write_text(json.dumps(out, indent=1) + "\n")
-        print("recorded", run.name, "passes" if out["passes"] else f"FAILS at steps {out['failing']}", "max", out["max"])
+        print(describe("run " + run.name, "step", out))
     elif argv[:1] == ["record-hints"]:
         hp = ROOT / "hints" / f"{argv[1]}.json"
         if not hp.exists(): raise SystemExit(f"{argv[1]}: no saved hints")
@@ -46,7 +53,7 @@ def main(argv):
         out = {"rule": "docs/contradiction-length.md", "by": data.get("by", ""), "hintsSha256": hashlib.sha256(hp.read_bytes()).hexdigest(), "steps": steps, **verdict(steps)}
         d = ROOT / "hints/chain-count"; d.mkdir(parents=True, exist_ok=True)
         (d / f"{argv[1]}.json").write_text(json.dumps(out, indent=1) + "\n")
-        print("recorded hints", argv[1], "passes" if out["passes"] else f"FAILS at hints {out['failing']}", "max", out["max"])
+        print(describe("hints for " + argv[1], "hint", out))
     elif argv[:1] == ["list-hints"]:
         for r in rows():
             if r["req"]["hints"] == "yes" and not (ROOT / "hints/chain-count" / f"{r['id']}.json").exists(): print(r["id"])

@@ -25,6 +25,9 @@ STATUS_MEANING = {
 }
 
 
+CONTRACT_KEYS = ('budgetExceptions', 'cages', 'identity', 'clueRoles', 'emptySpace', 'admissibleRepairs')
+
+
 def _house(cell):
     row, column = int(cell[1]), int(cell[3])
     return row, column, (row - 1) // 3 * 3 + (column - 1) // 3
@@ -126,6 +129,10 @@ def assess(puzzle, *, seconds=5, solve=True):
 
     design = puzzle.get('design') if isinstance(puzzle.get('design'), dict) else {}
     exceptions = (design.get('compositionContract') or {}).get('budgetExceptions', {})
+    for key in CONTRACT_KEYS:
+        if key in design:
+            warnings.append(_error('misplaced-contract-key', None, [],
+                                   f'design.{key} is ignored here; it belongs in design.compositionContract.{key}.'))
     composition = None
     try:
         composition = assess_composition(puzzle, exceptions)

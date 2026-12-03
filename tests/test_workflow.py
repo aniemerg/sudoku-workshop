@@ -95,16 +95,22 @@ class WorkflowTests(unittest.TestCase):
 
         # Edit: a verdict per step, the closing assessment, then the supposition count.
         self.assertIn('EDITOR GUIDE', self.cli(play, run, 'editor-guide').stdout)
-        self.assertIn('STEP 1', self.cli(play, run, 'route', '--compact').stdout)
+        listing = self.cli(play, run, 'route', '--compact').stdout
+        self.assertIn('STEP 1', listing)
         for n in sorted(steps):
             self.cli(play, run, 'review-step', stdin={'n': n, 'verdict': 'sound'})
         final = recorded['review']['final']
-        self.cli(play, run, 'review-finish', stdin={key: final[key] for key in
-                                                    ('difficulty', 'difficultyReasons', 'techniques', 'readiness', 'readinessReasons')})
+        finished = self.cli(play, run, 'review-finish', stdin={**{key: final[key] for key in
+                                                                  ('difficulty', 'difficultyReasons', 'techniques', 'readiness', 'readinessReasons')},
+                                                               'reviewer': 'replayed-fixture'}).stdout
+        self.assertIn('reviewer: replayed-fixture', finished)
+        self.assertIn('steps accepted as plain singles without a verdict', finished)
         self.assertTrue((self.root / run / 'final-route.md').exists())
         row, next_actions = stage()
         self.assertEqual((row['req']['clean'], next_actions), ('todo', ['review-route']))   # no count recorded yet
-        self.cli('scripts/chain_count.py', 'record', run, json.dumps({'by': 'replayed-fixture', 'steps': []}))
+        counted = self.cli('scripts/chain_count.py', 'record', run, json.dumps({'by': 'replayed-fixture', 'steps': []})).stdout
+        self.assertIn('no suppositions', counted)
+        self.assertIn('PASSES', counted)
         row, next_actions = stage()
         self.assertEqual((row['req']['clean'], row['difficulty'], next_actions), ('yes', final['difficulty'], ['write-hints']))
 
@@ -121,7 +127,8 @@ class WorkflowTests(unittest.TestCase):
         packet = self.cli('scripts/hints.py', 'review-packet', pid).stdout
         self.assertIn('THE FIVE OPENING HINTS TO CHECK', packet)
         self.assertNotIn('OPENING OF THE RECORDED SOLVE', packet)   # the reviewer never sees the route
-        self.cli('scripts/hints.py', 'review', pid, stdin={'verdict': 'sound', 'hintNotes': hints['review']['hintNotes'], 'reviewer': 'replayed-fixture'})
+        reviewed = self.cli('scripts/hints.py', 'review', pid, stdin={'verdict': 'sound', 'hintNotes': hints['review']['hintNotes'], 'reviewer': 'replayed-fixture'}).stdout
+        self.assertIn('sound, by replayed-fixture, with 5 notes', reviewed)
         self.cli('scripts/chain_count.py', 'record-hints', pid, json.dumps({'by': 'replayed-fixture', 'steps': []}))
         row, next_actions = stage()
         self.assertTrue(row['playReady'], row)

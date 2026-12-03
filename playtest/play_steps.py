@@ -647,10 +647,12 @@ def route_view(state, first=None, last=None, compact=False):
             if (first and item["n"] < first) or (last and item["n"] > last):
                 continue
             forced = all(item["propagationForced"].values())
+            plain = mechanical_step(item, board)
             if item.get("marks") and change_text(item["marks"]):
                 print(f"\n(step {item['n']} pencil marks: {change_text(item['marks'])})")
             print(f"\n--- STEP {item['n']}: places " + (" ".join(f"{c}={d}" for c, d in item["cells"].items()) or "no digits (pencil marks only)")
-                  + (" · engine: already forced by plain propagation" if forced else " · engine: NOT forced by plain propagation, needs a real argument"))
+                  + (" · engine: already forced by plain propagation" if forced else " · engine: NOT forced by plain propagation, needs a real argument")
+                  + (" · PLAIN SINGLES ONLY: the tool verifies this step itself; a verdict is optional" if plain else ""))
             if not compact:
                 print(base.render({"board": board}))
             print("\n".join(step_prose(item)))
@@ -766,7 +768,13 @@ def review_finish(run, state):
     (run / "final-route.md").write_text(final_route(state))
     counts = {v: sum(e["verdict"] == v for e in review["steps"].values()) for v in VERDICTS}
     proved = sum(e["verdict"] == "proved" for e in done.values())
-    print(f"Review recorded and final-route.md written. Verdicts: {counts}; revealed digits proved by editor: {proved}/{len(revealed)}")
+    corrected = sorted(e["n"] for e in review["steps"].values() if e.get("reason") or e.get("deduction"))
+    print(f"Review recorded and final-route.md written. Readiness: {data['readiness']}; difficulty {difficulty}/10; "
+          f"reviewer: {review['final']['reviewer']}.")
+    print(f"Verdicts: {counts}; steps with a corrected argument on file: {corrected or 'none'}; "
+          f"steps accepted as plain singles without a verdict: {mechanical or 'none'}; "
+          f"revealed digits proved by editor: {proved}/{len(revealed)}.")
+    print("Still to do: record the supposition counts with scripts/chain_count.py record (see the guide).")
 
 
 def final_route(state):

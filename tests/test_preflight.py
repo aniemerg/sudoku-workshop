@@ -84,6 +84,17 @@ class PreflightTests(unittest.TestCase):
         report = preflight.assess(value, solve=False)
         self.assertIn('cage-design', {item['code'] for item in report['errors']})
 
+    def test_contract_keys_outside_the_contract_are_warned_about(self):
+        exception = {'cageLabels': {'limit': 9, 'reason': 'Nine parcels are the whole picture.'}}
+        misplaced = preflight.assess(puzzle(design={'budgetExceptions': exception}), solve=False)
+        codes = [item['code'] for item in misplaced['warnings']]
+        self.assertIn('misplaced-contract-key', codes)
+        self.assertIn('design.compositionContract.budgetExceptions',
+                      next(item['message'] for item in misplaced['warnings'] if item['code'] == 'misplaced-contract-key'))
+        placed = preflight.assess(puzzle(design={'compositionContract': {'budgetExceptions': exception}}), solve=False)
+        self.assertNotIn('misplaced-contract-key', [item['code'] for item in placed['warnings']])
+        self.assertEqual(placed['composition']['limits']['cageLabels'], 9)
+
     def test_complete_unique_model_passes_and_reports_status(self):
         report = preflight.assess(puzzle(grid=near_complete()), seconds=10)
         self.assertTrue(report['ok'], report)

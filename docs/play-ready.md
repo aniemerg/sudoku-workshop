@@ -86,3 +86,8 @@ black-and-white edition.
 
 When you add a rule type, or change how one is drawn, render a puzzle that uses it,
 look at it, and add or update its entry in `tracker/render-checks.json`.
+
+The tick is per rule type, not per puzzle. It does not cover a new arrangement of
+familiar clues: several arrows sharing one circle, two lines along the same cells, a
+mark inside a bulb. Those are looked at when the puzzle is constructed and again
+before it is called finished (`skills/1-construct`, `skills/8-play-ready`).
