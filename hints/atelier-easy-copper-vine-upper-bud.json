@@ -1,0 +1,116 @@
+{
+ "id": "atelier-easy-copper-vine-upper-bud",
+ "kind": "opening-hints",
+ "schemaVersion": 1,
+ "title": "Copper Vine \u00b7 Upper Bud",
+ "items": [
+  "1. Start with the long thermometer that runs from the bottom-left corner to r2c8. It takes seven strict increases to reach the tip, so the tip is at least 8. The shading makes it even, giving r2c8=8.",
+  "2. The seven digits before the tip must all be smaller than 8 and in increasing order. Starting at the bulb, place r9c1=1, r8c2=2, r7c3=3 and r6c4=4. Continue with r5c5=5, r4c6=6 and r3c7=7.",
+  "3. Follow the black dots from the tip. Halving 8 gives r2c9=4. Doubling that 4 would put a second 8 in box 3, so r3c9=2. Doubling that 2 would repeat the 4 in column 9, so r4c9=1.",
+  "4. Follow the two dots in row 6 from r6c4. If r6c5 were 8, its next dot would put 4 at r6c6, repeating the 4 in that row. Thus r6c5=2. Its next dot must halve the 2, since doubling would again repeat the 4. That gives r6c6=1.",
+  "5. Start at r7c3 in the 14-cage. The dot doubles its 3 to give r7c4=6, since 3 has no whole-number half. The next dot halves 6 to give r8c4=3, since 12 is too large. The 14-cage now has 3 and 6, leaving r8c3=5."
+ ],
+ "claims": [
+  {
+   "cell": "r2c8",
+   "value": 8
+  },
+  {
+   "cell": "r9c1",
+   "value": 1
+  },
+  {
+   "cell": "r8c2",
+   "value": 2
+  },
+  {
+   "cell": "r7c3",
+   "value": 3
+  },
+  {
+   "cell": "r6c4",
+   "value": 4
+  },
+  {
+   "cell": "r5c5",
+   "value": 5
+  },
+  {
+   "cell": "r4c6",
+   "value": 6
+  },
+  {
+   "cell": "r3c7",
+   "value": 7
+  },
+  {
+   "cell": "r2c9",
+   "value": 4
+  },
+  {
+   "cell": "r3c9",
+   "value": 2
+  },
+  {
+   "cell": "r4c9",
+   "value": 1
+  },
+  {
+   "cell": "r6c5",
+   "value": 2
+  },
+  {
+   "cell": "r6c6",
+   "value": 1
+  },
+  {
+   "cell": "r7c4",
+   "value": 6
+  },
+  {
+   "cell": "r8c4",
+   "value": 3
+  },
+  {
+   "cell": "r8c3",
+   "value": 5
+  }
+ ],
+ "claimsChecked": true,
+ "placedDigits": 16,
+ "sourceRun": "playtest/runs/atelier-easy-copper-vine-upper-bud-solve",
+ "designSha256": "a5809e446a9456f7248f9af48bd12dfd35ef663fc64855f9a3d942cc6306cde5",
+ "author": "gpt-6.2-sol",
+ "writtenAt": "2026-11-29T01:01:56Z",
+ "provenance": "Agent-written from an agent-reviewed blind solve. Stated cell facts are checked against the proved unique solution; the reasoning is checked by a separate agent review, recorded under review.",
+ "review": {
+  "verdict": "sound",
+  "hintNotes": [
+   "The eight-cell thermometer makes the tip at least 8, and 8 is the only even digit in range.",
+   "The seven preceding cells must use 1 through 7 in increasing order, and all seven coordinates match the printed thermometer.",
+   "The three dots force 4, 2 and 1. The competing doubles are excluded by the digit range, box 3 and column 9 respectively.",
+   "Supposing r6c5=8 forces r6c6=4, repeating r6c4 in row 6. This leaves r6c5=2, whose double would also repeat the 4, so r6c6=1.",
+   "The dots force r7c4=6 and r8c4=3. The printed 14-cage contains r7c3 and r7c4, leaving 14 - 3 - 6 = 5 for r8c3."
+  ],
+  "summary": "Review completed for atelier-easy-copper-vine-upper-bud. Hint 4 is the weakest because it uses a supposition, which reaches a clash in one move.",
+  "reviewer": "gpt-6.2-sol",
+  "type": "agent-review",
+  "at": "2026-11-29T01:02:34Z"
+ },
+ "reviewHistory": [
+  {
+   "verdict": "sound",
+   "hintNotes": [
+    "The eight-cell thermometer makes the tip at least 8, and 8 is the only even digit in range.",
+    "The seven preceding cells must use 1 through 7 in increasing order, and all seven coordinates match the printed thermometer.",
+    "The three dots force 4, 2 and 1. The competing doubles are excluded by the digit range, box 3 and column 9 respectively.",
+    "Supposing r6c5=8 forces r6c6=4, repeating r6c4 in row 6. This leaves r6c5=2, whose double would also repeat the 4, so r6c6=1.",
+    "The dots force r7c4=6 and r8c4=3. The printed 14-cage contains r7c3 and r7c4, leaving 14 - 3 - 6 = 5 for r8c3."
+   ],
+   "summary": "Review completed for atelier-easy-copper-vine-upper-bud. Hint 4 is the weakest because it uses a supposition, which reaches a clash in one move.",
+   "reviewer": "gpt-6.2-sol",
+   "type": "agent-review",
+   "at": "2026-11-29T01:02:34Z"
+  }
+ ]
+}

@@ -1,0 +1,42 @@
+{
+ "rule": "docs/contradiction-length.md",
+ "by": "gpt-6.2-sol",
+ "hintsSha256": "0f389233da454f15e774165795633df3811e1d0987094d8d4edc94d934845f58",
+ "steps": [
+  {
+   "step": 1,
+   "moves": 0,
+   "nested": false,
+   "options": 0
+  },
+  {
+   "step": 2,
+   "moves": 0,
+   "nested": false,
+   "options": 0
+  },
+  {
+   "step": 3,
+   "moves": 0,
+   "nested": false,
+   "options": 0
+  },
+  {
+   "step": 4,
+   "moves": 0,
+   "nested": false,
+   "options": 0
+  },
+  {
+   "step": 5,
+   "moves": 0,
+   "nested": false,
+   "options": 0
+  }
+ ],
+ "limit": 5,
+ "max": 0,
+ "nested": false,
+ "failing": [],
+ "passes": true
+}

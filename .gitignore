@@ -1,0 +1,7 @@
+__pycache__/
+*.pyc
+.DS_Store
+node_modules/
+# Scratch for builders, repairs and renders. May hold spoilers.
+work/
+*.tmp

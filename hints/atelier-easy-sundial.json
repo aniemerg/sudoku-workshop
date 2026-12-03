@@ -1,0 +1,156 @@
+{
+ "id": "atelier-easy-sundial",
+ "kind": "opening-hints",
+ "schemaVersion": 1,
+ "title": "Sundial",
+ "items": [
+  "1. Start with the thermometer that fills box 5. Nine digits must fit in strictly increasing order, so there is no room to skip any. From bulb to tip, enter r5c5=1, r5c4=2, r4c4=3, r4c5=4, r4c6=5, r5c6=6, r6c6=7, r6c5=8 and r6c4=9.",
+  "2. Look at the 6-cages in the top-left and bottom-right corners. The three smallest distinct digits, 1, 2 and 3, already add to 6. The thermometers put them in order as r2c1=1, r1c1=2 and r1c2=3 in the top-left, and r8c9=1, r9c9=2 and r9c8=3 in the bottom-right.",
+  "3. The other two corners use the same idea at the high end. Only the three largest distinct digits, 7, 8 and 9, can reach 24. Follow the thermometers to fill r1c8=7, r1c9=8 and r2c9=9 in the top-right, then r9c2=7, r9c1=8 and r8c1=9 in the bottom-left.",
+  "4. Use the central thermometer digits in the two-cell cages that reach up and right from box 5. Subtract the 4 at r4c5 from 11 to get r3c5=7. Subtract the 5 at r4c6 from 7 to get r3c6=2, and the 6 at r5c6 from 9 to get r5c7=3.",
+  "5. Follow the cages below box 5. The 7 at r6c6 leaves 3 in the 10-cage, so r7c6=3. The 8 at r6c5 leaves 9 in its 17-cage, so r7c5=9. Try the same subtraction in the neighboring 17-cage."
+ ],
+ "claims": [
+  {
+   "cell": "r5c5",
+   "value": 1
+  },
+  {
+   "cell": "r5c4",
+   "value": 2
+  },
+  {
+   "cell": "r4c4",
+   "value": 3
+  },
+  {
+   "cell": "r4c5",
+   "value": 4
+  },
+  {
+   "cell": "r4c6",
+   "value": 5
+  },
+  {
+   "cell": "r5c6",
+   "value": 6
+  },
+  {
+   "cell": "r6c6",
+   "value": 7
+  },
+  {
+   "cell": "r6c5",
+   "value": 8
+  },
+  {
+   "cell": "r6c4",
+   "value": 9
+  },
+  {
+   "cell": "r2c1",
+   "value": 1
+  },
+  {
+   "cell": "r1c1",
+   "value": 2
+  },
+  {
+   "cell": "r1c2",
+   "value": 3
+  },
+  {
+   "cell": "r8c9",
+   "value": 1
+  },
+  {
+   "cell": "r9c9",
+   "value": 2
+  },
+  {
+   "cell": "r9c8",
+   "value": 3
+  },
+  {
+   "cell": "r1c8",
+   "value": 7
+  },
+  {
+   "cell": "r1c9",
+   "value": 8
+  },
+  {
+   "cell": "r2c9",
+   "value": 9
+  },
+  {
+   "cell": "r9c2",
+   "value": 7
+  },
+  {
+   "cell": "r9c1",
+   "value": 8
+  },
+  {
+   "cell": "r8c1",
+   "value": 9
+  },
+  {
+   "cell": "r3c5",
+   "value": 7
+  },
+  {
+   "cell": "r3c6",
+   "value": 2
+  },
+  {
+   "cell": "r5c7",
+   "value": 3
+  },
+  {
+   "cell": "r7c6",
+   "value": 3
+  },
+  {
+   "cell": "r7c5",
+   "value": 9
+  }
+ ],
+ "claimsChecked": true,
+ "placedDigits": 26,
+ "sourceRun": "playtest/runs/atelier-easy-sundial-solve",
+ "designSha256": "28113e49d0a13072ee6f0566cc059e6b4c87e8b8bd2752c4129e73fa99b1db5c",
+ "author": "gpt-6.2-sol",
+ "writtenAt": "2026-11-29T00:53:09Z",
+ "provenance": "Agent-written from an agent-reviewed blind solve. Stated cell facts are checked against the proved unique solution; the reasoning is checked by a separate agent review, recorded under review.",
+ "review": {
+  "verdict": "sound",
+  "hintNotes": [
+   "The thermometer covers all nine cells of box 5. Its only strictly increasing sequence is 1 through 9, and the listed placements follow the printed order.",
+   "The unique distinct triple summing to 6 is 1, 2, 3. Both corner thermometers give the stated placements.",
+   "The unique distinct triple summing to 24 is 7, 8, 9. Both corner thermometers give the stated placements.",
+   "The three printed cages give 11 minus 4 equals 7 at r3c5, 7 minus 5 equals 2 at r3c6, and 9 minus 6 equals 3 at r5c7.",
+   "The cages give r7c6=3 and r7c5=9. The same subtraction in the neighboring 17-cage uses r6c4=9 from hint 1 and gives r7c4=8."
+  ],
+  "summary": "Review succeeded for atelier-easy-sundial. Hint 5 is the least explicit because it leaves the final placement to the reader, but the cage and subtraction are clear.",
+  "reviewer": "gpt-6.2-sol",
+  "type": "agent-review",
+  "at": "2026-11-29T00:54:37Z"
+ },
+ "reviewHistory": [
+  {
+   "verdict": "sound",
+   "hintNotes": [
+    "The thermometer covers all nine cells of box 5. Its only strictly increasing sequence is 1 through 9, and the listed placements follow the printed order.",
+    "The unique distinct triple summing to 6 is 1, 2, 3. Both corner thermometers give the stated placements.",
+    "The unique distinct triple summing to 24 is 7, 8, 9. Both corner thermometers give the stated placements.",
+    "The three printed cages give 11 minus 4 equals 7 at r3c5, 7 minus 5 equals 2 at r3c6, and 9 minus 6 equals 3 at r5c7.",
+    "The cages give r7c6=3 and r7c5=9. The same subtraction in the neighboring 17-cage uses r6c4=9 from hint 1 and gives r7c4=8."
+   ],
+   "summary": "Review succeeded for atelier-easy-sundial. Hint 5 is the least explicit because it leaves the final placement to the reader, but the cage and subtraction are clear.",
+   "reviewer": "gpt-6.2-sol",
+   "type": "agent-review",
+   "at": "2026-11-29T00:54:37Z"
+  }
+ ]
+}

@@ -1,0 +1,25 @@
+{
+ "note": "Rule types whose drawing by the shared renderer (web/render.js) has been looked at on screen. A new rule type is added here once a puzzle using it has been rendered and inspected. Several line types are told apart by colour and dash style, which would need attention in a black-and-white edition.",
+ "checks": [
+  {"type": "killer", "finding": "dashed outline with the total in the top-left cell"},
+  {"type": "nonrepeat", "finding": "dashed outline without a total; fainter than a summed cage"},
+  {"type": "thermo", "finding": "broad line with a round bulb"},
+  {"type": "arrow", "finding": "hollow circle, thin shaft and open arrowhead"},
+  {"type": "kropki-white", "finding": "white dot on the shared edge"},
+  {"type": "kropki-black", "finding": "black dot on the shared edge"},
+  {"type": "xv", "finding": "black V or X on the shared edge with a thin white outline"},
+  {"type": "odd", "finding": "shaded circle in the cell"},
+  {"type": "even", "finding": "shaded square in the cell"},
+  {"type": "renban", "finding": "solid line"},
+  {"type": "whisper", "finding": "solid line"},
+  {"type": "palindrome", "finding": "solid blue-grey line"},
+  {"type": "region-sum", "finding": "solid blue line"},
+  {"type": "quadruple", "finding": "small circle on a cell corner with up to four digits in two rows"},
+  {"type": "diagonal", "finding": "thin broken line along the diagonal; faint"},
+  {"type": "between", "finding": "line with a hollow circle at each end"},
+  {"type": "entropic", "finding": "broken line"},
+  {"type": "modular", "finding": "dotted blue line"},
+  {"type": "nabner", "finding": "gold line"},
+  {"type": "zipper", "finding": "pink line with a hollow centre circle"}
+ ]
+}

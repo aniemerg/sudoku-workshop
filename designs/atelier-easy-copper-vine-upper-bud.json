@@ -1,0 +1,425 @@
+{
+  "schemaVersion": 1,
+  "id": "atelier-easy-copper-vine-upper-bud",
+  "title": "Copper Vine · Upper Bud",
+  "author": "Sudoku Workshop",
+  "kind": "draft",
+  "grid": [
+    ".........",
+    ".........",
+    ".........",
+    ".........",
+    ".........",
+    ".........",
+    ".........",
+    ".........",
+    "........."
+  ],
+  "constraints": [
+    {
+      "id": "copper-stem",
+      "type": "thermo",
+      "cells": [
+        "r9c1",
+        "r8c2",
+        "r7c3",
+        "r6c4",
+        "r5c5",
+        "r4c6",
+        "r3c7",
+        "r2c8"
+      ]
+    },
+    {
+      "id": "even-tip",
+      "type": "even",
+      "cells": [
+        "r2c8"
+      ]
+    },
+    {
+      "id": "bead-branch-1-1",
+      "type": "kropki-black",
+      "cells": [
+        "r2c8",
+        "r2c9"
+      ]
+    },
+    {
+      "id": "bead-branch-1-2",
+      "type": "kropki-black",
+      "cells": [
+        "r2c9",
+        "r3c9"
+      ]
+    },
+    {
+      "id": "bead-branch-1-3",
+      "type": "kropki-black",
+      "cells": [
+        "r3c9",
+        "r4c9"
+      ]
+    },
+    {
+      "id": "bead-branch-2-1",
+      "type": "kropki-black",
+      "cells": [
+        "r6c4",
+        "r6c5"
+      ]
+    },
+    {
+      "id": "bead-branch-2-2",
+      "type": "kropki-black",
+      "cells": [
+        "r6c5",
+        "r6c6"
+      ]
+    },
+    {
+      "id": "bead-branch-3-1",
+      "type": "kropki-black",
+      "cells": [
+        "r7c3",
+        "r7c4"
+      ]
+    },
+    {
+      "id": "bead-branch-3-2",
+      "type": "kropki-black",
+      "cells": [
+        "r7c4",
+        "r8c4"
+      ]
+    },
+    {
+      "id": "bead-branch-4-1",
+      "type": "kropki-black",
+      "cells": [
+        "r4c6",
+        "r4c7"
+      ]
+    },
+    {
+      "id": "bead-branch-4-2",
+      "type": "kropki-black",
+      "cells": [
+        "r4c7",
+        "r5c7"
+      ]
+    },
+    {
+      "id": "leaf-1",
+      "type": "killer",
+      "cells": [
+        "r1c8",
+        "r1c9",
+        "r2c8",
+        "r2c9"
+      ],
+      "sum": 20
+    },
+    {
+      "id": "leaf-2",
+      "type": "killer",
+      "cells": [
+        "r3c6",
+        "r3c7",
+        "r4c6"
+      ],
+      "sum": 17
+    },
+    {
+      "id": "leaf-3",
+      "type": "killer",
+      "cells": [
+        "r4c7",
+        "r4c8",
+        "r5c7",
+        "r5c8"
+      ],
+      "sum": 15
+    },
+    {
+      "id": "leaf-4",
+      "type": "killer",
+      "cells": [
+        "r5c4",
+        "r5c5",
+        "r6c4",
+        "r6c5"
+      ],
+      "sum": 18
+    },
+    {
+      "id": "leaf-5",
+      "type": "killer",
+      "cells": [
+        "r6c6",
+        "r6c7",
+        "r7c7"
+      ],
+      "sum": 8
+    },
+    {
+      "id": "leaf-6",
+      "type": "killer",
+      "cells": [
+        "r7c3",
+        "r7c4",
+        "r8c3"
+      ],
+      "sum": 14
+    },
+    {
+      "id": "leaf-7",
+      "type": "killer",
+      "cells": [
+        "r8c4",
+        "r9c4",
+        "r9c5"
+      ],
+      "sum": 12
+    },
+    {
+      "id": "leaf-8",
+      "type": "killer",
+      "cells": [
+        "r8c1",
+        "r8c2",
+        "r9c1",
+        "r9c2"
+      ],
+      "sum": 20
+    },
+    {
+      "id": "leaf-9",
+      "type": "killer",
+      "cells": [
+        "r1c2",
+        "r2c2",
+        "r2c3"
+      ],
+      "sum": 6
+    },
+    {
+      "id": "leaf-10",
+      "type": "killer",
+      "cells": [
+        "r3c2",
+        "r3c3",
+        "r4c3"
+      ],
+      "sum": 24
+    },
+    {
+      "id": "leaf-11",
+      "type": "killer",
+      "cells": [
+        "r5c1",
+        "r6c1",
+        "r6c2"
+      ],
+      "sum": 18
+    },
+    {
+      "id": "leaf-12",
+      "type": "killer",
+      "cells": [
+        "r1c5",
+        "r1c6",
+        "r2c6"
+      ],
+      "sum": 19
+    },
+    {
+      "id": "upper-bud",
+      "type": "thermo",
+      "cells": [
+        "r2c6",
+        "r1c6"
+      ]
+    }
+  ],
+  "rules": [
+    "Normal Sudoku rules apply: place 1–9 once in every row, column and 3×3 box.",
+    "Digits strictly increase from the round bulb to the tip of each thermometer; steps need not be consecutive.",
+    "The shaded square contains an even digit.",
+    "Digits joined by a black dot have a 1:2 ratio. Not all possible dots are given.",
+    "Digits in each dashed cage are different and sum to its printed total.",
+    "Color follows whole cages and adds no rule."
+  ],
+  "appearance": {
+    "byClue": {
+      "copper-stem": {
+        "color": "#B98D6B"
+      },
+      "even-tip": {
+        "color": "#B9BEC8"
+      },
+      "bead-branch-1-1": {
+        "color": "#303833"
+      },
+      "bead-branch-1-2": {
+        "color": "#303833"
+      },
+      "bead-branch-1-3": {
+        "color": "#303833"
+      },
+      "bead-branch-2-1": {
+        "color": "#303833"
+      },
+      "bead-branch-2-2": {
+        "color": "#303833"
+      },
+      "bead-branch-3-1": {
+        "color": "#303833"
+      },
+      "bead-branch-3-2": {
+        "color": "#303833"
+      },
+      "bead-branch-4-1": {
+        "color": "#303833"
+      },
+      "bead-branch-4-2": {
+        "color": "#303833"
+      },
+      "leaf-1": {
+        "color": "#303833"
+      },
+      "leaf-2": {
+        "color": "#303833"
+      },
+      "leaf-3": {
+        "color": "#303833"
+      },
+      "leaf-4": {
+        "color": "#303833"
+      },
+      "leaf-5": {
+        "color": "#303833"
+      },
+      "leaf-6": {
+        "color": "#303833"
+      },
+      "leaf-7": {
+        "color": "#303833"
+      },
+      "leaf-8": {
+        "color": "#303833"
+      },
+      "leaf-9": {
+        "color": "#303833"
+      },
+      "leaf-10": {
+        "color": "#303833"
+      },
+      "leaf-11": {
+        "color": "#303833"
+      },
+      "leaf-12": {
+        "color": "#303833"
+      },
+      "upper-bud": {
+        "color": "#B98D6B"
+      }
+    },
+    "cellColors": {
+      "r1c8": "#E8D9B8",
+      "r1c9": "#E8D9B8",
+      "r2c8": "#E8D9B8",
+      "r2c9": "#E8D9B8",
+      "r3c6": "#D9E5CB",
+      "r3c7": "#D9E5CB",
+      "r4c6": "#D9E5CB",
+      "r4c7": "#CDDDE3",
+      "r4c8": "#CDDDE3",
+      "r5c7": "#CDDDE3",
+      "r5c8": "#CDDDE3",
+      "r5c4": "#E9CCD0",
+      "r5c5": "#E9CCD0",
+      "r6c4": "#E9CCD0",
+      "r6c5": "#E9CCD0",
+      "r6c6": "#DCD2E7",
+      "r6c7": "#DCD2E7",
+      "r7c7": "#DCD2E7",
+      "r7c3": "#E8D9B8",
+      "r7c4": "#E8D9B8",
+      "r8c3": "#E8D9B8",
+      "r8c4": "#D9E5CB",
+      "r9c4": "#D9E5CB",
+      "r9c5": "#D9E5CB",
+      "r8c1": "#CDDDE3",
+      "r8c2": "#CDDDE3",
+      "r9c1": "#CDDDE3",
+      "r9c2": "#CDDDE3",
+      "r1c2": "#E9CCD0",
+      "r2c2": "#E9CCD0",
+      "r2c3": "#E9CCD0",
+      "r3c2": "#DCD2E7",
+      "r3c3": "#DCD2E7",
+      "r4c3": "#DCD2E7",
+      "r5c1": "#E8D9B8",
+      "r6c1": "#E8D9B8",
+      "r6c2": "#E8D9B8",
+      "r1c5": "#CDDDE3",
+      "r1c6": "#CDDDE3",
+      "r2c6": "#CDDDE3"
+    }
+  },
+  "provenance": {
+    "origin": "Original single diagonal stem and short bead branches with fixed whole-cage leaves. Fresh seeded Sudoku witnesses supply unspecified cage totals. No previous puzzle or answer reused.",
+    "generator": "examples/build_copper_vine.py",
+    "constructionSeed": 261129600,
+    "refinementOf": "atelier-easy-copper-vine",
+    "refinementGenerator": "examples/refine_copper_vine_upper_bud.py",
+    "refinementSummary": "One short thermometer inside an existing upper leaf addresses a recorded local handoff. Original cage geometry, totals, colors and all earlier marks are preserved."
+  },
+  "design": {
+    "collection": "atelier-easy",
+    "stage": "playable-draft",
+    "motif": "One copper diagonal rises through pastel geometric leaves, with short black beads beside the stem. The large lower-right gap keeps the composition open.",
+    "featuredRules": [
+      "thermo",
+      "even",
+      "kropki-black",
+      "killer"
+    ],
+    "constructionPolicy": {
+      "id": "zero-givens-v1",
+      "maximumGivens": 0
+    },
+    "difficultyTarget": {
+      "range": [
+        2,
+        3
+      ],
+      "status": "unassessed-target",
+      "audience": "Variant-familiar solvers looking for explicit local deductions."
+    },
+    "compositionContract": {
+      "identity": "One rising copper stem, short black beads and pastel leaves, with one small copper bud inside an upper leaf.",
+      "clueRoles": "The long stem provides a generous opening. Short bead branches and leaf sums hand off locally; the upper bud makes the recorded top-leaf transition direct.",
+      "emptySpace": "Forty-one cells are free of cages or paths. The lower-right quadrant is a deliberate clear counterweight to the upper-left leaves.",
+      "admissibleRepairs": "This separately identified edition adds one two-cell thermometer inside the existing upper leaf. No given digits, cage changes or new rule family.",
+      "cages": {
+        "requireSums": true
+      },
+      "budgetExceptions": {
+        "cageLabels": {
+          "limit": 12,
+          "reason": "Twelve compact leaves are the entire colored composition; a single main stroke replaces a tangle of support lines."
+        },
+        "conceptualFamilies": {
+          "limit": 4,
+          "reason": "The single parity mark directly orients the long stem; black beads and local leaf sums supply the rest of the route."
+        }
+      }
+    },
+    "visualReview": {
+      "status": "carried-forward-minor-edit"
+    },
+    "editionOf": "atelier-easy-copper-vine"
+  }
+}

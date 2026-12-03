@@ -1,0 +1,1595 @@
+{
+ "harness": "play_steps-2",
+ "puzzleId": "path-garden-amber-snail",
+ "tester": "gpt-6.2-sol",
+ "hintMode": "route",
+ "idleLimit": 2,
+ "idleTurns": 0,
+ "public": {
+  "rules": [
+   "Normal Sudoku rules apply: place 1\u20139 once in every row, column and 3\u00d73 box.",
+   "Digits strictly increase from the round bulb to the tip of the thermometer; steps need not be consecutive.",
+   "Digits separated by a black dot have a ratio of 1:2. Not all possible dots are given.",
+   "Digits separated by V sum to 5; digits separated by X sum to 10. Not all possible V/X marks are given.",
+   "Digits in each dashed cage are different and sum to its printed total.",
+   "Color follows whole cages and adds no rule."
+  ],
+  "grid": [
+   ".........",
+   ".........",
+   ".........",
+   ".........",
+   ".........",
+   ".........",
+   ".........",
+   ".........",
+   "........."
+  ],
+  "constraints": [
+   {
+    "id": "shell-curl",
+    "type": "thermo",
+    "cells": [
+     "r3c5",
+     "r2c5",
+     "r2c4",
+     "r2c3",
+     "r3c3",
+     "r4c3",
+     "r4c4",
+     "r4c5"
+    ]
+   },
+   {
+    "id": "shell",
+    "type": "killer",
+    "cells": [
+     "r3c5",
+     "r2c5",
+     "r2c4",
+     "r2c3",
+     "r3c3",
+     "r4c3",
+     "r4c4",
+     "r4c5"
+    ],
+    "sum": 44
+   },
+   {
+    "id": "foot-ten",
+    "type": "xv",
+    "cells": [
+     "r4c5",
+     "r5c5"
+    ],
+    "sum": 10
+   },
+   {
+    "id": "trail-five",
+    "type": "xv",
+    "cells": [
+     "r5c5",
+     "r6c5"
+    ],
+    "sum": 5
+   },
+   {
+    "id": "bead-1",
+    "type": "kropki-black",
+    "cells": [
+     "r3c5",
+     "r3c6"
+    ]
+   },
+   {
+    "id": "bead-2",
+    "type": "kropki-black",
+    "cells": [
+     "r3c7",
+     "r4c7"
+    ]
+   },
+   {
+    "id": "bead-3",
+    "type": "kropki-black",
+    "cells": [
+     "r3c3",
+     "r3c2"
+    ]
+   },
+   {
+    "id": "bead-4",
+    "type": "kropki-black",
+    "cells": [
+     "r5c5",
+     "r5c4"
+    ]
+   },
+   {
+    "id": "bead-5",
+    "type": "kropki-black",
+    "cells": [
+     "r6c5",
+     "r7c5"
+    ]
+   },
+   {
+    "id": "head",
+    "type": "killer",
+    "cells": [
+     "r3c6",
+     "r3c7"
+    ],
+    "sum": 9
+   },
+   {
+    "id": "tail",
+    "type": "killer",
+    "cells": [
+     "r3c2",
+     "r4c2"
+    ],
+    "sum": 5
+   },
+   {
+    "id": "front-foot",
+    "type": "killer",
+    "cells": [
+     "r4c7",
+     "r5c7"
+    ],
+    "sum": 11
+   },
+   {
+    "id": "foot",
+    "type": "killer",
+    "cells": [
+     "r5c3",
+     "r5c4",
+     "r5c5"
+    ],
+    "sum": 6
+   },
+   {
+    "id": "soil-1",
+    "type": "killer",
+    "cells": [
+     "r1c1",
+     "r1c2"
+    ],
+    "sum": 3
+   },
+   {
+    "id": "soil-2",
+    "type": "killer",
+    "cells": [
+     "r1c3",
+     "r1c4"
+    ],
+    "sum": 17
+   },
+   {
+    "id": "soil-3",
+    "type": "killer",
+    "cells": [
+     "r1c5",
+     "r1c6"
+    ],
+    "sum": 11
+   },
+   {
+    "id": "soil-4",
+    "type": "xv",
+    "cells": [
+     "r1c7",
+     "r1c8"
+    ],
+    "sum": 10
+   },
+   {
+    "id": "soil-5",
+    "type": "killer",
+    "cells": [
+     "r1c9",
+     "r2c9"
+    ],
+    "sum": 5
+   },
+   {
+    "id": "soil-14",
+    "type": "killer",
+    "cells": [
+     "r5c1",
+     "r5c2"
+    ],
+    "sum": 13
+   },
+   {
+    "id": "soil-17",
+    "type": "killer",
+    "cells": [
+     "r6c3",
+     "r6c4"
+    ],
+    "sum": 7
+   },
+   {
+    "id": "soil-20",
+    "type": "killer",
+    "cells": [
+     "r7c1",
+     "r8c1"
+    ],
+    "sum": 9
+   },
+   {
+    "id": "soil-27",
+    "type": "xv",
+    "cells": [
+     "r8c5",
+     "r8c6"
+    ],
+    "sum": 10
+   },
+   {
+    "id": "soil-28",
+    "type": "killer",
+    "cells": [
+     "r8c7",
+     "r8c8"
+    ],
+    "sum": 3
+   },
+   {
+    "id": "soil-29",
+    "type": "killer",
+    "cells": [
+     "r9c1",
+     "r9c2"
+    ],
+    "sum": 8
+   },
+   {
+    "id": "soil-30",
+    "type": "killer",
+    "cells": [
+     "r9c3",
+     "r9c4"
+    ],
+    "sum": 3
+   }
+  ]
+ },
+ "full": {
+  "schemaVersion": 1,
+  "id": "path-garden-amber-snail",
+  "title": "Amber Snail",
+  "author": "Sudoku Workshop",
+  "kind": "draft",
+  "grid": [
+   ".........",
+   ".........",
+   ".........",
+   ".........",
+   ".........",
+   ".........",
+   ".........",
+   ".........",
+   "........."
+  ],
+  "constraints": [
+   {
+    "id": "shell-curl",
+    "type": "thermo",
+    "cells": [
+     "r3c5",
+     "r2c5",
+     "r2c4",
+     "r2c3",
+     "r3c3",
+     "r4c3",
+     "r4c4",
+     "r4c5"
+    ]
+   },
+   {
+    "id": "shell",
+    "type": "killer",
+    "cells": [
+     "r3c5",
+     "r2c5",
+     "r2c4",
+     "r2c3",
+     "r3c3",
+     "r4c3",
+     "r4c4",
+     "r4c5"
+    ],
+    "sum": 44
+   },
+   {
+    "id": "foot-ten",
+    "type": "xv",
+    "cells": [
+     "r4c5",
+     "r5c5"
+    ],
+    "sum": 10
+   },
+   {
+    "id": "trail-five",
+    "type": "xv",
+    "cells": [
+     "r5c5",
+     "r6c5"
+    ],
+    "sum": 5
+   },
+   {
+    "id": "bead-1",
+    "type": "kropki-black",
+    "cells": [
+     "r3c5",
+     "r3c6"
+    ]
+   },
+   {
+    "id": "bead-2",
+    "type": "kropki-black",
+    "cells": [
+     "r3c7",
+     "r4c7"
+    ]
+   },
+   {
+    "id": "bead-3",
+    "type": "kropki-black",
+    "cells": [
+     "r3c3",
+     "r3c2"
+    ]
+   },
+   {
+    "id": "bead-4",
+    "type": "kropki-black",
+    "cells": [
+     "r5c5",
+     "r5c4"
+    ]
+   },
+   {
+    "id": "bead-5",
+    "type": "kropki-black",
+    "cells": [
+     "r6c5",
+     "r7c5"
+    ]
+   },
+   {
+    "id": "head",
+    "type": "killer",
+    "cells": [
+     "r3c6",
+     "r3c7"
+    ],
+    "sum": 9
+   },
+   {
+    "id": "tail",
+    "type": "killer",
+    "cells": [
+     "r3c2",
+     "r4c2"
+    ],
+    "sum": 5
+   },
+   {
+    "id": "front-foot",
+    "type": "killer",
+    "cells": [
+     "r4c7",
+     "r5c7"
+    ],
+    "sum": 11
+   },
+   {
+    "id": "foot",
+    "type": "killer",
+    "cells": [
+     "r5c3",
+     "r5c4",
+     "r5c5"
+    ],
+    "sum": 6
+   },
+   {
+    "id": "soil-1",
+    "type": "killer",
+    "cells": [
+     "r1c1",
+     "r1c2"
+    ],
+    "sum": 3
+   },
+   {
+    "id": "soil-2",
+    "type": "killer",
+    "cells": [
+     "r1c3",
+     "r1c4"
+    ],
+    "sum": 17
+   },
+   {
+    "id": "soil-3",
+    "type": "killer",
+    "cells": [
+     "r1c5",
+     "r1c6"
+    ],
+    "sum": 11
+   },
+   {
+    "id": "soil-4",
+    "type": "xv",
+    "cells": [
+     "r1c7",
+     "r1c8"
+    ],
+    "sum": 10
+   },
+   {
+    "id": "soil-5",
+    "type": "killer",
+    "cells": [
+     "r1c9",
+     "r2c9"
+    ],
+    "sum": 5
+   },
+   {
+    "id": "soil-14",
+    "type": "killer",
+    "cells": [
+     "r5c1",
+     "r5c2"
+    ],
+    "sum": 13
+   },
+   {
+    "id": "soil-17",
+    "type": "killer",
+    "cells": [
+     "r6c3",
+     "r6c4"
+    ],
+    "sum": 7
+   },
+   {
+    "id": "soil-20",
+    "type": "killer",
+    "cells": [
+     "r7c1",
+     "r8c1"
+    ],
+    "sum": 9
+   },
+   {
+    "id": "soil-27",
+    "type": "xv",
+    "cells": [
+     "r8c5",
+     "r8c6"
+    ],
+    "sum": 10
+   },
+   {
+    "id": "soil-28",
+    "type": "killer",
+    "cells": [
+     "r8c7",
+     "r8c8"
+    ],
+    "sum": 3
+   },
+   {
+    "id": "soil-29",
+    "type": "killer",
+    "cells": [
+     "r9c1",
+     "r9c2"
+    ],
+    "sum": 8
+   },
+   {
+    "id": "soil-30",
+    "type": "killer",
+    "cells": [
+     "r9c3",
+     "r9c4"
+    ],
+    "sum": 3
+   }
+  ],
+  "rules": [
+   "Normal Sudoku rules apply: place 1\u20139 once in every row, column and 3\u00d73 box.",
+   "Digits strictly increase from the round bulb to the tip of the thermometer; steps need not be consecutive.",
+   "Digits separated by a black dot have a ratio of 1:2. Not all possible dots are given.",
+   "Digits separated by V sum to 5; digits separated by X sum to 10. Not all possible V/X marks are given.",
+   "Digits in each dashed cage are different and sum to its printed total.",
+   "Color follows whole cages and adds no rule."
+  ],
+  "provenance": {
+   "origin": "Original compact shell curl with short head, low foot and fixed soil-patch menu. Geometry authored before fresh Sudoku witnesses; no earlier grid reused.",
+   "constructionSeed": 2611304306,
+   "removedMenuClues": [
+    "soil-25",
+    "soil-26",
+    "soil-6",
+    "soil-7",
+    "soil-32",
+    "soil-19",
+    "soil-24",
+    "soil-18",
+    "soil-11",
+    "soil-22",
+    "soil-31",
+    "soil-13",
+    "soil-8",
+    "soil-21",
+    "soil-16",
+    "soil-12",
+    "soil-23",
+    "soil-9",
+    "soil-15"
+   ],
+   "visualRefinement": "Two ordinary same-row sum-10 soil pairs became equivalent X marks before publication, clearing the upper band and lower middle without changing their mathematics. The seventeen-cage study is retained."
+  },
+  "design": {
+   "collection": "path-garden",
+   "stage": "playable-draft",
+   "motif": "A compact amber shell curls above a pale green foot, with a short head to the right and a small tail to the left.",
+   "featuredRules": [
+    "thermo",
+    "kropki-black",
+    "killer",
+    "xv"
+   ],
+   "constructionPolicy": {
+    "id": "zero-givens-v1",
+    "maximumGivens": 0
+   },
+   "difficultyTarget": {
+    "range": [
+     2,
+     3
+    ],
+    "status": "unassessed-target",
+    "audience": "Solvers seeking a clear shell opening, direct ratio transfers and short sums."
+   },
+   "compositionContract": {
+    "identity": "One broad nearly closed shell curl has a white central opening and pale green head, tail and foot shapes.",
+    "clueRoles": "The extreme shell sum orders its short curl; connected beads and compact body sums lead into ordinary Sudoku.",
+    "emptySpace": "37 cells carry whole-cage fill and 44 have no line or fill. The ochre shell is the dominant large shape; pale green head, tail and foot identify the snail. The lower half and the right of the top row stay open.",
+    "admissibleRepairs": "Thin the fixed soil menu and retain purposeful connected supports before freezing. No given digits, singleton cages or extra long lines.",
+    "cages": {
+     "requireSums": true
+    },
+    "budgetExceptions": {
+     "conceptualFamilies": {
+      "limit": 4,
+      "reason": "The shell and foot use thermometer/cage logic, body beads use simple known-end ratios, and four V/X marks give direct known-end sums. Two of the X marks replace equivalent same-row pair cages."
+     },
+     "cageLabels": {
+      "limit": 15,
+      "reason": "One eight-cell shell, one three-cell foot, three body pairs and ten soil pairs retain 44 clear cells. Two additional soil pairs became equivalent X marks to clear the top edge and lower middle."
+     }
+    }
+   }
+  },
+  "appearance": {
+   "cellColors": {
+    "r3c5": "#DEC48C",
+    "r2c5": "#DEC48C",
+    "r2c4": "#DEC48C",
+    "r2c3": "#DEC48C",
+    "r3c3": "#DEC48C",
+    "r4c3": "#DEC48C",
+    "r4c4": "#DEC48C",
+    "r4c5": "#DEC48C",
+    "r3c6": "#C2CFB5",
+    "r3c7": "#C2CFB5",
+    "r3c2": "#D9DEC9",
+    "r4c2": "#D9DEC9",
+    "r4c7": "#CFD8BE",
+    "r5c7": "#CFD8BE",
+    "r5c3": "#B9CAB0",
+    "r5c4": "#B9CAB0",
+    "r5c5": "#B9CAB0",
+    "r1c1": "#E7EDF1",
+    "r1c2": "#E7EDF1",
+    "r1c3": "#F0ECDF",
+    "r1c4": "#F0ECDF",
+    "r1c5": "#EEE7ED",
+    "r1c6": "#EEE7ED",
+    "r1c9": "#EDF0E9",
+    "r2c9": "#EDF0E9",
+    "r5c1": "#E7EDF1",
+    "r5c2": "#E7EDF1",
+    "r6c3": "#F0ECDF",
+    "r6c4": "#F0ECDF",
+    "r7c1": "#EEE7ED",
+    "r8c1": "#EEE7ED",
+    "r8c7": "#EDF0E9",
+    "r8c8": "#EDF0E9",
+    "r9c1": "#E7EDF1",
+    "r9c2": "#E7EDF1",
+    "r9c3": "#F0ECDF",
+    "r9c4": "#F0ECDF"
+   },
+   "byClue": {
+    "shell-curl": {
+     "color": "#A8874F"
+    },
+    "shell": {
+     "color": "#303A31"
+    },
+    "foot-ten": {
+     "color": "#303A31"
+    },
+    "trail-five": {
+     "color": "#303A31"
+    },
+    "bead-1": {
+     "color": "#303A31"
+    },
+    "bead-2": {
+     "color": "#303A31"
+    },
+    "bead-3": {
+     "color": "#303A31"
+    },
+    "bead-4": {
+     "color": "#303A31"
+    },
+    "bead-5": {
+     "color": "#303A31"
+    },
+    "head": {
+     "color": "#303A31"
+    },
+    "tail": {
+     "color": "#303A31"
+    },
+    "front-foot": {
+     "color": "#303A31"
+    },
+    "foot": {
+     "color": "#303A31"
+    },
+    "soil-1": {
+     "color": "#303A31"
+    },
+    "soil-2": {
+     "color": "#303A31"
+    },
+    "soil-3": {
+     "color": "#303A31"
+    },
+    "soil-4": {
+     "color": "#303A31"
+    },
+    "soil-5": {
+     "color": "#303A31"
+    },
+    "soil-14": {
+     "color": "#303A31"
+    },
+    "soil-17": {
+     "color": "#303A31"
+    },
+    "soil-20": {
+     "color": "#303A31"
+    },
+    "soil-27": {
+     "color": "#303A31"
+    },
+    "soil-28": {
+     "color": "#303A31"
+    },
+    "soil-29": {
+     "color": "#303A31"
+    },
+    "soil-30": {
+     "color": "#303A31"
+    }
+   }
+  }
+ },
+ "solution": {
+  "r1c1": 2,
+  "r1c2": 1,
+  "r1c3": 8,
+  "r1c4": 9,
+  "r1c5": 5,
+  "r1c6": 6,
+  "r1c7": 3,
+  "r1c8": 7,
+  "r1c9": 4,
+  "r2c1": 7,
+  "r2c2": 9,
+  "r2c3": 5,
+  "r2c4": 4,
+  "r2c5": 3,
+  "r2c6": 8,
+  "r2c7": 2,
+  "r2c8": 6,
+  "r2c9": 1,
+  "r3c1": 4,
+  "r3c2": 3,
+  "r3c3": 6,
+  "r3c4": 7,
+  "r3c5": 2,
+  "r3c6": 1,
+  "r3c7": 8,
+  "r3c8": 5,
+  "r3c9": 9,
+  "r4c1": 6,
+  "r4c2": 2,
+  "r4c3": 7,
+  "r4c4": 8,
+  "r4c5": 9,
+  "r4c6": 3,
+  "r4c7": 4,
+  "r4c8": 1,
+  "r4c9": 5,
+  "r5c1": 9,
+  "r5c2": 4,
+  "r5c3": 3,
+  "r5c4": 2,
+  "r5c5": 1,
+  "r5c6": 5,
+  "r5c7": 7,
+  "r5c8": 8,
+  "r5c9": 6,
+  "r6c1": 5,
+  "r6c2": 8,
+  "r6c3": 1,
+  "r6c4": 6,
+  "r6c5": 4,
+  "r6c6": 7,
+  "r6c7": 9,
+  "r6c8": 3,
+  "r6c9": 2,
+  "r7c1": 1,
+  "r7c2": 6,
+  "r7c3": 4,
+  "r7c4": 3,
+  "r7c5": 8,
+  "r7c6": 2,
+  "r7c7": 5,
+  "r7c8": 9,
+  "r7c9": 7,
+  "r8c1": 8,
+  "r8c2": 7,
+  "r8c3": 9,
+  "r8c4": 5,
+  "r8c5": 6,
+  "r8c6": 4,
+  "r8c7": 1,
+  "r8c8": 2,
+  "r8c9": 3,
+  "r9c1": 3,
+  "r9c2": 5,
+  "r9c3": 2,
+  "r9c4": 1,
+  "r9c5": 7,
+  "r9c6": 9,
+  "r9c7": 6,
+  "r9c8": 4,
+  "r9c9": 8
+ },
+ "board": {
+  "r3c5": 2,
+  "r2c5": 3,
+  "r2c4": 4,
+  "r2c3": 5,
+  "r3c3": 6,
+  "r4c3": 7,
+  "r4c4": 8,
+  "r4c5": 9,
+  "r3c2": 3,
+  "r4c2": 2,
+  "r5c5": 1,
+  "r5c4": 2,
+  "r5c3": 3,
+  "r6c5": 4,
+  "r7c5": 8,
+  "r6c3": 1,
+  "r6c4": 6,
+  "r3c6": 1,
+  "r3c7": 8,
+  "r4c7": 4,
+  "r5c7": 7,
+  "r1c9": 4,
+  "r2c9": 1,
+  "r1c3": 8,
+  "r1c4": 9,
+  "r1c1": 2,
+  "r1c2": 1,
+  "r1c7": 3,
+  "r1c8": 7,
+  "r3c1": 4,
+  "r5c6": 5,
+  "r4c6": 3,
+  "r6c6": 7,
+  "r1c5": 5,
+  "r1c6": 6,
+  "r3c4": 7,
+  "r2c6": 8,
+  "r8c5": 6,
+  "r8c6": 4,
+  "r9c3": 2,
+  "r9c4": 1,
+  "r9c1": 3,
+  "r9c2": 5,
+  "r9c5": 7,
+  "r7c1": 1,
+  "r8c1": 8,
+  "r5c1": 9,
+  "r5c2": 4,
+  "r8c3": 9,
+  "r9c6": 9,
+  "r7c3": 4,
+  "r7c6": 2,
+  "r6c2": 8,
+  "r8c2": 7,
+  "r2c2": 9,
+  "r2c1": 7,
+  "r7c2": 6,
+  "r9c7": 6,
+  "r9c9": 8,
+  "r9c8": 4,
+  "r2c7": 2,
+  "r2c8": 6,
+  "r8c7": 1,
+  "r8c8": 2,
+  "r5c8": 8,
+  "r5c9": 6,
+  "r6c1": 5,
+  "r4c1": 6,
+  "r4c9": 5,
+  "r4c8": 1,
+  "r3c9": 9,
+  "r3c8": 5,
+  "r6c9": 2,
+  "r7c9": 7,
+  "r8c9": 3,
+  "r8c4": 5,
+  "r7c4": 3,
+  "r7c8": 9,
+  "r7c7": 5,
+  "r6c7": 9,
+  "r6c8": 3
+ },
+ "givens": 0,
+ "steps": [
+  {
+   "cells": {
+    "r3c5": 2,
+    "r2c5": 3,
+    "r2c4": 4,
+    "r2c3": 5
+   },
+   "reason": "The eight distinct digits in the 44 cage r3c5 r2c5 r2c4 r2c3 r3c3 r4c3 r4c4 r4c5 omit only 1 from the total 45. The thermometer uses these eight cells in increasing order, so its first four cells are r3c5=2, r2c5=3, r2c4=4 and r2c3=5.",
+   "propagationForced": {
+    "r3c5": true,
+    "r2c5": true,
+    "r2c4": true,
+    "r2c3": true
+   },
+   "n": 1,
+   "filledBefore": 0,
+   "afterReveal": false,
+   "markErrors": [],
+   "hadMarks": {}
+  },
+  {
+   "cells": {
+    "r3c3": 6,
+    "r4c3": 7,
+    "r4c4": 8,
+    "r4c5": 9
+   },
+   "reason": "The eight distinct digits in the 44 cage r3c5 r2c5 r2c4 r2c3 r3c3 r4c3 r4c4 r4c5 omit only 1 from the total 45. The thermometer uses these eight cells in increasing order, so its last four cells are r3c3=6, r4c3=7, r4c4=8 and r4c5=9.",
+   "propagationForced": {
+    "r3c3": true,
+    "r4c3": true,
+    "r4c4": true,
+    "r4c5": true
+   },
+   "n": 2,
+   "filledBefore": 4,
+   "afterReveal": false,
+   "markErrors": [],
+   "hadMarks": {}
+  },
+  {
+   "cells": {
+    "r3c2": 3,
+    "r4c2": 2
+   },
+   "reason": "The black dot with r3c3=6 makes r3c2=3, since 12 is outside the digit range. The 5 cage r3c2 r4c2 then gives r4c2=2.",
+   "propagationForced": {
+    "r3c2": true,
+    "r4c2": true
+   },
+   "n": 3,
+   "filledBefore": 8,
+   "afterReveal": false,
+   "markErrors": [],
+   "hadMarks": {}
+  },
+  {
+   "cells": {
+    "r5c5": 1,
+    "r5c4": 2,
+    "r5c3": 3
+   },
+   "reason": "The X with r4c5=9 makes r5c5=1. Its black dot forces r5c4=2, the only positive integer in a 1:2 ratio with 1. The 6 cage r5c3 r5c4 r5c5 then gives r5c3=3.",
+   "propagationForced": {
+    "r5c5": true,
+    "r5c4": true,
+    "r5c3": true
+   },
+   "n": 4,
+   "filledBefore": 10,
+   "afterReveal": false,
+   "markErrors": [],
+   "hadMarks": {}
+  },
+  {
+   "cells": {
+    "r6c5": 4,
+    "r7c5": 8
+   },
+   "reason": "The V with r5c5=1 makes r6c5=4. Its black dot offers 2 or 8 for r7c5, and r3c5=2 rules out 2 in column 5, leaving r7c5=8.",
+   "propagationForced": {
+    "r6c5": true,
+    "r7c5": true
+   },
+   "n": 5,
+   "filledBefore": 13,
+   "afterReveal": false,
+   "markErrors": [],
+   "hadMarks": {}
+  },
+  {
+   "cells": {
+    "r6c3": 1,
+    "r6c4": 6
+   },
+   "reason": "In the 7 cage r6c3 r6c4, the 3+4 pair is blocked by r6c5=4, and 2+5 is blocked by r4c2=2 and r5c4=2 in the two boxes. In the remaining 1+6 pair, r5c5=1 excludes 1 from r6c4, so r6c3=1 and r6c4=6.",
+   "propagationForced": {
+    "r6c3": true,
+    "r6c4": true
+   },
+   "n": 6,
+   "filledBefore": 15,
+   "afterReveal": false,
+   "markErrors": [],
+   "hadMarks": {}
+  },
+  {
+   "cells": {
+    "r3c6": 1,
+    "r3c7": 8,
+    "r4c7": 4,
+    "r5c7": 7
+   },
+   "reason": "The black dot with r3c5=2 gives r3c6 either 1 or 4, and r2c4=4 rules out 4 in the box, so r3c6=1. Its 9 cage gives r3c7=8, whose black dot forces r4c7=4 since 16 is outside the digit range. The 11 cage then gives r5c7=7.",
+   "propagationForced": {
+    "r3c6": true,
+    "r3c7": true,
+    "r4c7": true,
+    "r5c7": true
+   },
+   "n": 7,
+   "filledBefore": 17,
+   "afterReveal": false,
+   "markErrors": [],
+   "hadMarks": {}
+  },
+  {
+   "cells": {
+    "r1c9": 4,
+    "r2c9": 1
+   },
+   "reason": "The three cages and the X across r1c1\u2013r1c8 total 3+17+11+10=41. Row 1 totals 45, so r1c9=4, and the 5 cage r1c9 r2c9 makes r2c9=1.",
+   "propagationForced": {
+    "r1c9": true,
+    "r2c9": true
+   },
+   "n": 8,
+   "filledBefore": 21,
+   "afterReveal": false,
+   "markErrors": [],
+   "hadMarks": {}
+  },
+  {
+   "cells": {
+    "r1c3": 8,
+    "r1c4": 9
+   },
+   "reason": "The 17 cage r1c3 r1c4 can only use 8 and 9. Since r4c4=8 excludes 8 from r1c4, r1c4=9 and r1c3=8.",
+   "propagationForced": {
+    "r1c3": true,
+    "r1c4": true
+   },
+   "n": 9,
+   "filledBefore": 23,
+   "afterReveal": false,
+   "markErrors": [],
+   "hadMarks": {}
+  },
+  {
+   "cells": {
+    "r1c1": 2,
+    "r1c2": 1
+   },
+   "reason": "The 3 cage r1c1 r1c2 only uses 1 and 2. Since r4c2=2 excludes 2 from r1c2, r1c2=1 and r1c1=2.",
+   "propagationForced": {
+    "r1c1": true,
+    "r1c2": true
+   },
+   "n": 10,
+   "filledBefore": 25,
+   "afterReveal": false,
+   "markErrors": [],
+   "hadMarks": {}
+  },
+  {
+   "cells": {
+    "r1c7": 3,
+    "r1c8": 7
+   },
+   "reason": "With r1c1=2, r1c2=1, r1c3=8, r1c4=9 and r1c9=4, row 1 has 3, 5, 6 and 7 left. The 11 cage r1c5 r1c6 must use 5 and 6, leaving 3 and 7 for the X r1c7 r1c8. Since r5c7=7 excludes 7 from r1c7, r1c7=3 and r1c8=7.",
+   "propagationForced": {
+    "r1c7": true,
+    "r1c8": true
+   },
+   "n": 11,
+   "filledBefore": 27,
+   "afterReveal": false,
+   "markErrors": [],
+   "hadMarks": {}
+  },
+  {
+   "cells": {
+    "r1c5": 5,
+    "r1c6": 6
+   },
+   "reason": "The 11 cage r1c5 r1c6 was reduced to 5 and 6 because row 1 already had r1c2=1, r1c1=2, r1c7=3, r1c9=4, r1c3=8 and r1c4=9. With r5c6=5 now in column 6, r1c6=6 and r1c5=5.",
+   "propagationForced": {
+    "r1c5": true,
+    "r1c6": true
+   },
+   "n": 12,
+   "filledBefore": 33,
+   "afterReveal": false,
+   "markErrors": [],
+   "hadMarks": {}
+  },
+  {
+   "cells": {
+    "r8c5": 6,
+    "r8c6": 4
+   },
+   "reason": "Column 5 has r5c5=1, r3c5=2, r2c5=3, r6c5=4, r1c5=5, r7c5=8 and r4c5=9, so r8c5 can only be 6 or 7. The X r8c5 r8c6 would pair those with 4 or 3 respectively. Since r4c6=3 excludes 3 from r8c6, r8c6=4 and r8c5=6.",
+   "propagationForced": {
+    "r8c5": true,
+    "r8c6": true
+   },
+   "n": 13,
+   "filledBefore": 37,
+   "afterReveal": false,
+   "markErrors": [],
+   "hadMarks": {}
+  },
+  {
+   "cells": {
+    "r9c3": 2,
+    "r9c4": 1
+   },
+   "reason": "The 3 cage r9c3 r9c4 uses 1 and 2. Since r6c3=1 excludes 1 from r9c3, r9c3=2 and r9c4=1.",
+   "propagationForced": {
+    "r9c3": true,
+    "r9c4": true
+   },
+   "n": 14,
+   "filledBefore": 39,
+   "afterReveal": false,
+   "markErrors": [],
+   "hadMarks": {}
+  },
+  {
+   "cells": {
+    "r9c1": 3,
+    "r9c2": 5
+   },
+   "reason": "The 8 cage r9c1 r9c2 offers 1+7, 2+6 or 3+5. Row 9 already has r9c4=1 and r9c3=2, so only 3+5 remains. Since r3c2=3 excludes 3 from r9c2, r9c1=3 and r9c2=5.",
+   "propagationForced": {
+    "r9c1": true,
+    "r9c2": true
+   },
+   "n": 15,
+   "filledBefore": 41,
+   "afterReveal": false,
+   "markErrors": [],
+   "hadMarks": {}
+  },
+  {
+   "cells": {
+    "r7c1": 1,
+    "r8c1": 8
+   },
+   "reason": "The 9 cage r7c1 r8c1 offers 1+8, 2+7, 3+6 or 4+5. Column 1 already contains r1c1=2, r9c1=3 and r3c1=4, leaving 1+8. Since r7c5=8 rules out 8 from r7c1, r7c1=1 and r8c1=8.",
+   "propagationForced": {
+    "r7c1": true,
+    "r8c1": true
+   },
+   "n": 16,
+   "filledBefore": 44,
+   "afterReveal": false,
+   "markErrors": [],
+   "hadMarks": {}
+  },
+  {
+   "cells": {
+    "r5c1": 9,
+    "r5c2": 4
+   },
+   "reason": "The 13 cage r5c1 r5c2 offers 4+9, 5+8 or 6+7. Row 5 already contains r5c6=5 and r5c7=7, so only 4+9 remains. Since r3c1=4 rules out 4 from r5c1, r5c1=9 and r5c2=4.",
+   "propagationForced": {
+    "r5c1": true,
+    "r5c2": true
+   },
+   "n": 17,
+   "filledBefore": 46,
+   "afterReveal": false,
+   "markErrors": [],
+   "hadMarks": {}
+  },
+  {
+   "cells": {
+    "r8c7": 1,
+    "r8c8": 2
+   },
+   "reason": "The 3 cage r8c7 r8c8 uses 1 and 2. Since r2c7=2 rules out 2 from r8c7, r8c7=1 and r8c8=2.",
+   "propagationForced": {
+    "r8c7": true,
+    "r8c8": true
+   },
+   "n": 18,
+   "filledBefore": 62,
+   "afterReveal": false,
+   "markErrors": [],
+   "hadMarks": {}
+  }
+ ],
+ "fills": 38,
+ "reveals": 0,
+ "wrong": 0,
+ "log": [
+  {
+   "t": 1795936524.47,
+   "kind": "init",
+   "filled": 0
+  },
+  {
+   "t": 1795936558.72,
+   "kind": "show",
+   "filled": 0
+  },
+  {
+   "t": 1795936564.64,
+   "kind": "step",
+   "filled": 4,
+   "n": 1,
+   "cells": {
+    "r3c5": 2,
+    "r2c5": 3,
+    "r2c4": 4,
+    "r2c3": 5
+   }
+  },
+  {
+   "t": 1795936568.63,
+   "kind": "step",
+   "filled": 8,
+   "n": 2,
+   "cells": {
+    "r3c3": 6,
+    "r4c3": 7,
+    "r4c4": 8,
+    "r4c5": 9
+   }
+  },
+  {
+   "t": 1795936571.66,
+   "kind": "step",
+   "filled": 10,
+   "n": 3,
+   "cells": {
+    "r3c2": 3,
+    "r4c2": 2
+   }
+  },
+  {
+   "t": 1795936574.98,
+   "kind": "step",
+   "filled": 13,
+   "n": 4,
+   "cells": {
+    "r5c5": 1,
+    "r5c4": 2,
+    "r5c3": 3
+   }
+  },
+  {
+   "t": 1795936577.89,
+   "kind": "step",
+   "filled": 15,
+   "n": 5,
+   "cells": {
+    "r6c5": 4,
+    "r7c5": 8
+   }
+  },
+  {
+   "t": 1795936584.15,
+   "kind": "step",
+   "filled": 17,
+   "n": 6,
+   "cells": {
+    "r6c3": 1,
+    "r6c4": 6
+   }
+  },
+  {
+   "t": 1795936588.13,
+   "kind": "step",
+   "filled": 21,
+   "n": 7,
+   "cells": {
+    "r3c6": 1,
+    "r3c7": 8,
+    "r4c7": 4,
+    "r5c7": 7
+   }
+  },
+  {
+   "t": 1795936597.58,
+   "kind": "step",
+   "filled": 23,
+   "n": 8,
+   "cells": {
+    "r1c9": 4,
+    "r2c9": 1
+   }
+  },
+  {
+   "t": 1795936600.24,
+   "kind": "step",
+   "filled": 25,
+   "n": 9,
+   "cells": {
+    "r1c3": 8,
+    "r1c4": 9
+   }
+  },
+  {
+   "t": 1795936602.89,
+   "kind": "step",
+   "filled": 27,
+   "n": 10,
+   "cells": {
+    "r1c1": 2,
+    "r1c2": 1
+   }
+  },
+  {
+   "t": 1795936607.04,
+   "kind": "step",
+   "filled": 29,
+   "n": 11,
+   "cells": {
+    "r1c7": 3,
+    "r1c8": 7
+   }
+  },
+  {
+   "t": 1795936619.04,
+   "kind": "fill",
+   "filled": 33,
+   "cells": {
+    "r3c1": 4,
+    "r5c6": 5,
+    "r4c6": 3,
+    "r6c6": 7
+   }
+  },
+  {
+   "t": 1795936627.83,
+   "kind": "step",
+   "filled": 35,
+   "n": 12,
+   "cells": {
+    "r1c5": 5,
+    "r1c6": 6
+   }
+  },
+  {
+   "t": 1795936629.51,
+   "kind": "fill",
+   "filled": 37,
+   "cells": {
+    "r3c4": 7,
+    "r2c6": 8
+   }
+  },
+  {
+   "t": 1795936633.66,
+   "kind": "step",
+   "filled": 39,
+   "n": 13,
+   "cells": {
+    "r8c5": 6,
+    "r8c6": 4
+   }
+  },
+  {
+   "t": 1795936636.37,
+   "kind": "step",
+   "filled": 41,
+   "n": 14,
+   "cells": {
+    "r9c3": 2,
+    "r9c4": 1
+   }
+  },
+  {
+   "t": 1795936639.91,
+   "kind": "step",
+   "filled": 43,
+   "n": 15,
+   "cells": {
+    "r9c1": 3,
+    "r9c2": 5
+   }
+  },
+  {
+   "t": 1795936641.41,
+   "kind": "fill",
+   "filled": 44,
+   "cells": {
+    "r9c5": 7
+   }
+  },
+  {
+   "t": 1795936642.89,
+   "kind": "cands",
+   "filled": 44
+  },
+  {
+   "t": 1795936655.6,
+   "kind": "step",
+   "filled": 46,
+   "n": 16,
+   "cells": {
+    "r7c1": 1,
+    "r8c1": 8
+   }
+  },
+  {
+   "t": 1795936658.94,
+   "kind": "step",
+   "filled": 48,
+   "n": 17,
+   "cells": {
+    "r5c1": 9,
+    "r5c2": 4
+   }
+  },
+  {
+   "t": 1795936662.02,
+   "kind": "fill",
+   "filled": 62,
+   "cells": {
+    "r8c3": 9,
+    "r9c6": 9,
+    "r7c3": 4,
+    "r7c6": 2,
+    "r6c2": 8,
+    "r8c2": 7,
+    "r2c2": 9,
+    "r2c1": 7,
+    "r7c2": 6,
+    "r9c7": 6,
+    "r9c9": 8,
+    "r9c8": 4,
+    "r2c7": 2,
+    "r2c8": 6
+   }
+  },
+  {
+   "t": 1795936666.34,
+   "kind": "step",
+   "filled": 64,
+   "n": 18,
+   "cells": {
+    "r8c7": 1,
+    "r8c8": 2
+   }
+  },
+  {
+   "t": 1795936667.64,
+   "kind": "cands",
+   "filled": 64
+  },
+  {
+   "t": 1795936675.84,
+   "kind": "fill",
+   "filled": 81,
+   "cells": {
+    "r5c8": 8,
+    "r5c9": 6,
+    "r6c1": 5,
+    "r4c1": 6,
+    "r4c9": 5,
+    "r4c8": 1,
+    "r3c9": 9,
+    "r3c8": 5,
+    "r6c9": 2,
+    "r7c9": 7,
+    "r8c9": 3,
+    "r8c4": 5,
+    "r7c4": 3,
+    "r7c8": 9,
+    "r7c7": 5,
+    "r6c7": 9,
+    "r6c8": 3
+   }
+  },
+  {
+   "t": 1795936682.46,
+   "kind": "finish",
+   "filled": 81
+  }
+ ],
+ "marks": {
+  "centre": {},
+  "corner": {},
+  "colour": {},
+  "key": {}
+ },
+ "assessment": {
+  "difficulty": 3,
+  "scale": "1-10; 1-2 trivial, 3-4 approachable, 5-6 moderate, 7-8 challenging, 9-10 expert",
+  "difficultyReasons": "The overlapping 44 cage and eight-cell thermometer fix the entire path once you see that it omits 1 from the total 45. The dots and sums then give several short chains. The outer cages require checking a few pairs, and ordinary Sudoku singles finish the grid.",
+  "tedium": 2,
+  "enjoyment": 4,
+  "hardestPoint": "Spotting that the three cages and the X across r1c1\u2013r1c8 are disjoint and total 41, giving r1c9=4 and then r2c9=1. This was the least obvious change in approach after following the central clue chains.",
+  "unusedOrConfusing": "Every listed clue contributed to my route. The text was clear, including the thermometer direction and the role of color. Orienting the outer two-cell cages repeated a simple check, and the last 17 placements were ordinary singles. I assessed the clue text only because artwork was not shown.",
+  "hintMode": "route",
+  "filledAtFinish": 81,
+  "type": "model-self-report"
+ },
+ "review": {
+  "steps": {
+   "1": {
+    "n": 1,
+    "verdict": "sound",
+    "issue": ""
+   },
+   "2": {
+    "n": 2,
+    "verdict": "sound",
+    "issue": ""
+   },
+   "3": {
+    "n": 3,
+    "verdict": "sound",
+    "issue": ""
+   },
+   "4": {
+    "n": 4,
+    "verdict": "sound",
+    "issue": ""
+   },
+   "5": {
+    "n": 5,
+    "verdict": "sound",
+    "issue": ""
+   },
+   "6": {
+    "n": 6,
+    "verdict": "sound",
+    "issue": ""
+   },
+   "7": {
+    "n": 7,
+    "verdict": "sound",
+    "issue": ""
+   },
+   "8": {
+    "n": 8,
+    "verdict": "sound",
+    "issue": ""
+   },
+   "9": {
+    "n": 9,
+    "verdict": "sound",
+    "issue": ""
+   },
+   "10": {
+    "n": 10,
+    "verdict": "sound",
+    "issue": ""
+   },
+   "11": {
+    "n": 11,
+    "verdict": "sound",
+    "issue": ""
+   },
+   "12": {
+    "n": 12,
+    "verdict": "sound",
+    "issue": ""
+   },
+   "13": {
+    "n": 13,
+    "verdict": "sound",
+    "issue": ""
+   },
+   "14": {
+    "n": 14,
+    "verdict": "sound",
+    "issue": ""
+   },
+   "15": {
+    "n": 15,
+    "verdict": "sound",
+    "issue": ""
+   },
+   "16": {
+    "n": 16,
+    "verdict": "sound",
+    "issue": ""
+   },
+   "17": {
+    "n": 17,
+    "verdict": "sound",
+    "issue": ""
+   },
+   "18": {
+    "n": 18,
+    "verdict": "sound",
+    "issue": ""
+   }
+  },
+  "reveals": {},
+  "final": {
+   "difficulty": 4,
+   "difficultyReasons": "The main discoveries are that the 44 cage fixes the entire thermometer and that the cages and X account for eight cells of row 1. From there, the route uses short clue interactions, pair eliminations and singles.",
+   "techniques": "45-sum arithmetic, thermometer ordering, black-dot ratios, X and V sums, killer cage pair elimination, and naked and hidden singles.",
+   "readiness": "ready",
+   "readinessReasons": "All 18 recorded arguments are sound on their preceding boards. The plain-fill batches after steps 11, 12, 15, 17 and 18 replay in order as ordinary row, column or box singles, including the hidden singles r3c1, r6c9 and r7c9. The completed grid satisfies all clues. The route uses zero reveals and zero suppositions.",
+   "hintMode": "route",
+   "mechanicalSteps": [],
+   "reviewer": "gpt-6.2-sol",
+   "type": "model-editorial-review",
+   "at": "2026-11-29T07:19:46Z"
+  }
+ }
+}

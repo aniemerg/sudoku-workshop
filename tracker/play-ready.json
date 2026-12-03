@@ -1,0 +1,215 @@
+{
+ "definition": "docs/play-ready.md",
+ "summary": {
+  "designs": 5,
+  "play ready": 4,
+  "in progress": 0,
+  "blocked": 0,
+  "not started": 0,
+  "parked": 0,
+  "superseded": 1,
+  "dropped": 0,
+  "stageCounts": {
+   "construct": 0,
+   "verify": 0,
+   "blind-solve": 0,
+   "edit": 0,
+   "refine": 0,
+   "hints": 0,
+   "play-ready": 4,
+   "set-aside": 1
+  },
+  "checkedRuleTypes": [
+   "arrow",
+   "between",
+   "diagonal",
+   "entropic",
+   "even",
+   "killer",
+   "kropki-black",
+   "kropki-white",
+   "modular",
+   "nabner",
+   "nonrepeat",
+   "odd",
+   "palindrome",
+   "quadruple",
+   "region-sum",
+   "renban",
+   "thermo",
+   "whisper",
+   "xv",
+   "zipper"
+  ],
+  "uniquenessStillToProve": 0
+ },
+ "puzzles": [
+  {
+   "id": "path-garden-amber-snail",
+   "title": "Amber Snail",
+   "designSha256": "333c3350879efd5291fff2b208cc1addb9995993f7c4de823bf066dc8ec44f31",
+   "givens": 0,
+   "ruleTypes": [
+    "killer",
+    "kropki-black",
+    "thermo",
+    "xv"
+   ],
+   "req": {
+    "puzzle": "yes",
+    "unique": "yes",
+    "solution": "yes",
+    "renders": "yes",
+    "solve": "yes",
+    "clean": "yes",
+    "difficulty": "yes",
+    "hints": "yes"
+   },
+   "notes": {},
+   "reviewedRun": "playtest/runs/path-garden-amber-snail-solve",
+   "longestSupposition": 0,
+   "difficulty": 4,
+   "done": 8,
+   "playReady": true,
+   "status": "play ready",
+   "lifecycle": {
+    "stage": "play-ready",
+    "nextActions": []
+   }
+  },
+  {
+   "id": "atelier-easy-copper-vine-upper-bud",
+   "title": "Copper Vine \u00b7 Upper Bud",
+   "designSha256": "a5809e446a9456f7248f9af48bd12dfd35ef663fc64855f9a3d942cc6306cde5",
+   "givens": 0,
+   "ruleTypes": [
+    "even",
+    "killer",
+    "kropki-black",
+    "thermo"
+   ],
+   "req": {
+    "puzzle": "yes",
+    "unique": "yes",
+    "solution": "yes",
+    "renders": "yes",
+    "solve": "yes",
+    "clean": "yes",
+    "difficulty": "yes",
+    "hints": "yes"
+   },
+   "notes": {},
+   "reviewedRun": "playtest/runs/atelier-easy-copper-vine-upper-bud-solve",
+   "longestSupposition": 1,
+   "difficulty": 3,
+   "done": 8,
+   "playReady": true,
+   "status": "play ready",
+   "lifecycle": {
+    "stage": "play-ready",
+    "nextActions": []
+   }
+  },
+  {
+   "id": "path-garden-pebble-brook",
+   "title": "Pebble Brook",
+   "designSha256": "1ef4be0b790f10a2592d9c5e8808c482b66b49979c3d6b2928122c84fdd86dce",
+   "givens": 0,
+   "ruleTypes": [
+    "killer",
+    "region-sum",
+    "thermo"
+   ],
+   "req": {
+    "puzzle": "yes",
+    "unique": "yes",
+    "solution": "yes",
+    "renders": "yes",
+    "solve": "yes",
+    "clean": "yes",
+    "difficulty": "yes",
+    "hints": "yes"
+   },
+   "notes": {},
+   "reviewedRun": "playtest/runs/path-garden-pebble-brook-solve",
+   "longestSupposition": 1,
+   "difficulty": 6,
+   "done": 8,
+   "playReady": true,
+   "status": "play ready",
+   "lifecycle": {
+    "stage": "play-ready",
+    "nextActions": []
+   }
+  },
+  {
+   "id": "atelier-easy-sundial",
+   "title": "Sundial",
+   "designSha256": "28113e49d0a13072ee6f0566cc059e6b4c87e8b8bd2752c4129e73fa99b1db5c",
+   "givens": 0,
+   "ruleTypes": [
+    "killer",
+    "thermo"
+   ],
+   "req": {
+    "puzzle": "yes",
+    "unique": "yes",
+    "solution": "yes",
+    "renders": "yes",
+    "solve": "yes",
+    "clean": "yes",
+    "difficulty": "yes",
+    "hints": "yes"
+   },
+   "notes": {},
+   "reviewedRun": "playtest/runs/atelier-easy-sundial-solve",
+   "longestSupposition": 0,
+   "difficulty": 2,
+   "done": 8,
+   "playReady": true,
+   "status": "play ready",
+   "lifecycle": {
+    "stage": "play-ready",
+    "nextActions": []
+   }
+  },
+  {
+   "id": "atelier-easy-copper-vine",
+   "title": "Copper Vine",
+   "designSha256": "d60814d3a128371c69b0fc0b90c2980f742d1537951a5a6ae2fe0248ad416f75",
+   "givens": 0,
+   "ruleTypes": [
+    "even",
+    "killer",
+    "kropki-black",
+    "thermo"
+   ],
+   "req": {
+    "puzzle": "yes",
+    "unique": "yes",
+    "solution": "yes",
+    "renders": "yes",
+    "solve": "yes",
+    "clean": "yes",
+    "difficulty": "yes",
+    "hints": "todo"
+   },
+   "notes": {},
+   "setAside": {
+    "by": "atelier-easy-copper-vine-upper-bud",
+    "outcome": "superseded",
+    "reason": "Upper Bud adds one short thermometer inside an existing leaf, which resolves the cage bottleneck the blind solve hit at step 23. Solver and editor both rate it 3/10 against 4/10 for this original. Geometry, cage totals, colours and the solution are unchanged."
+   },
+   "reviewedRun": "playtest/runs/atelier-easy-copper-vine-solve",
+   "longestSupposition": 2,
+   "difficulty": 4,
+   "done": 7,
+   "playReady": false,
+   "status": "superseded",
+   "lifecycle": {
+    "stage": "set-aside",
+    "nextActions": []
+   }
+  }
+ ]
+}

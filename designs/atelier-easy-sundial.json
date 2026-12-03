@@ -1,0 +1,386 @@
+{
+  "schemaVersion": 1,
+  "id": "atelier-easy-sundial",
+  "title": "Sundial",
+  "author": "Sudoku Workshop",
+  "kind": "draft",
+  "grid": [
+    ".........",
+    ".........",
+    ".........",
+    ".........",
+    ".........",
+    ".........",
+    ".........",
+    ".........",
+    "........."
+  ],
+  "constraints": [
+    {
+      "id": "sun-coil",
+      "type": "thermo",
+      "cells": [
+        "r5c5",
+        "r5c4",
+        "r4c4",
+        "r4c5",
+        "r4c6",
+        "r5c6",
+        "r6c6",
+        "r6c5",
+        "r6c4"
+      ]
+    },
+    {
+      "id": "corner-curl-1",
+      "type": "thermo",
+      "cells": [
+        "r2c1",
+        "r1c1",
+        "r1c2"
+      ]
+    },
+    {
+      "id": "corner-curl-2",
+      "type": "thermo",
+      "cells": [
+        "r1c8",
+        "r1c9",
+        "r2c9"
+      ]
+    },
+    {
+      "id": "corner-curl-3",
+      "type": "thermo",
+      "cells": [
+        "r8c9",
+        "r9c9",
+        "r9c8"
+      ]
+    },
+    {
+      "id": "corner-curl-4",
+      "type": "thermo",
+      "cells": [
+        "r9c2",
+        "r9c1",
+        "r8c1"
+      ]
+    },
+    {
+      "id": "ray-1",
+      "type": "killer",
+      "cells": [
+        "r4c5",
+        "r3c5"
+      ],
+      "sum": 11
+    },
+    {
+      "id": "ray-2",
+      "type": "killer",
+      "cells": [
+        "r4c6",
+        "r3c6"
+      ],
+      "sum": 7
+    },
+    {
+      "id": "ray-3",
+      "type": "killer",
+      "cells": [
+        "r5c6",
+        "r5c7"
+      ],
+      "sum": 9
+    },
+    {
+      "id": "ray-4",
+      "type": "killer",
+      "cells": [
+        "r6c6",
+        "r7c6"
+      ],
+      "sum": 10
+    },
+    {
+      "id": "ray-5",
+      "type": "killer",
+      "cells": [
+        "r6c5",
+        "r7c5"
+      ],
+      "sum": 17
+    },
+    {
+      "id": "ray-6",
+      "type": "killer",
+      "cells": [
+        "r6c4",
+        "r7c4"
+      ],
+      "sum": 17
+    },
+    {
+      "id": "ray-7",
+      "type": "killer",
+      "cells": [
+        "r5c4",
+        "r5c3"
+      ],
+      "sum": 11
+    },
+    {
+      "id": "ray-8",
+      "type": "killer",
+      "cells": [
+        "r4c4",
+        "r4c3"
+      ],
+      "sum": 5
+    },
+    {
+      "id": "ray-9",
+      "type": "killer",
+      "cells": [
+        "r1c1",
+        "r1c2",
+        "r2c1"
+      ],
+      "sum": 6
+    },
+    {
+      "id": "ray-10",
+      "type": "killer",
+      "cells": [
+        "r1c5",
+        "r1c4",
+        "r2c4"
+      ],
+      "sum": 15
+    },
+    {
+      "id": "ray-11",
+      "type": "killer",
+      "cells": [
+        "r1c9",
+        "r1c8",
+        "r2c9"
+      ],
+      "sum": 24
+    },
+    {
+      "id": "ray-12",
+      "type": "killer",
+      "cells": [
+        "r4c9",
+        "r3c9",
+        "r4c8"
+      ],
+      "sum": 18
+    },
+    {
+      "id": "ray-13",
+      "type": "killer",
+      "cells": [
+        "r9c9",
+        "r9c8",
+        "r8c9"
+      ],
+      "sum": 6
+    },
+    {
+      "id": "ray-14",
+      "type": "killer",
+      "cells": [
+        "r9c5",
+        "r9c6",
+        "r8c6"
+      ],
+      "sum": 11
+    },
+    {
+      "id": "ray-15",
+      "type": "killer",
+      "cells": [
+        "r9c1",
+        "r9c2",
+        "r8c1"
+      ],
+      "sum": 24
+    },
+    {
+      "id": "ray-16",
+      "type": "killer",
+      "cells": [
+        "r5c1",
+        "r6c1",
+        "r6c2"
+      ],
+      "sum": 13
+    }
+  ],
+  "rules": [
+    "Normal Sudoku rules apply: place 1–9 once in every row, column and 3×3 box.",
+    "Digits strictly increase from the round bulb to the tip of each thermometer; steps need not be consecutive.",
+    "Digits in each dashed cage are different and sum to its printed total.",
+    "Color follows whole cages and adds no rule."
+  ],
+  "appearance": {
+    "byClue": {
+      "sun-coil": {
+        "color": "#A88C66"
+      },
+      "corner-curl-1": {
+        "color": "#A88C66"
+      },
+      "corner-curl-2": {
+        "color": "#A88C66"
+      },
+      "corner-curl-3": {
+        "color": "#A88C66"
+      },
+      "corner-curl-4": {
+        "color": "#A88C66"
+      },
+      "ray-1": {
+        "color": "#303833"
+      },
+      "ray-2": {
+        "color": "#303833"
+      },
+      "ray-3": {
+        "color": "#303833"
+      },
+      "ray-4": {
+        "color": "#303833"
+      },
+      "ray-5": {
+        "color": "#303833"
+      },
+      "ray-6": {
+        "color": "#303833"
+      },
+      "ray-7": {
+        "color": "#303833"
+      },
+      "ray-8": {
+        "color": "#303833"
+      },
+      "ray-9": {
+        "color": "#303833"
+      },
+      "ray-10": {
+        "color": "#303833"
+      },
+      "ray-11": {
+        "color": "#303833"
+      },
+      "ray-12": {
+        "color": "#303833"
+      },
+      "ray-13": {
+        "color": "#303833"
+      },
+      "ray-14": {
+        "color": "#303833"
+      },
+      "ray-15": {
+        "color": "#303833"
+      },
+      "ray-16": {
+        "color": "#303833"
+      }
+    },
+    "cellColors": {
+      "r4c5": "#E8D8AA",
+      "r3c5": "#E8D8AA",
+      "r4c6": "#E6BFA8",
+      "r3c6": "#E6BFA8",
+      "r5c6": "#D8DDB6",
+      "r5c7": "#D8DDB6",
+      "r6c6": "#BAD8D6",
+      "r7c6": "#BAD8D6",
+      "r6c5": "#CEC9DF",
+      "r7c5": "#CEC9DF",
+      "r6c4": "#D9C7BA",
+      "r7c4": "#D9C7BA",
+      "r5c4": "#E8D8AA",
+      "r5c3": "#E8D8AA",
+      "r4c4": "#E6BFA8",
+      "r4c3": "#E6BFA8",
+      "r1c1": "#D8DDB6",
+      "r1c2": "#D8DDB6",
+      "r2c1": "#D8DDB6",
+      "r1c5": "#BAD8D6",
+      "r1c4": "#BAD8D6",
+      "r2c4": "#BAD8D6",
+      "r1c9": "#CEC9DF",
+      "r1c8": "#CEC9DF",
+      "r2c9": "#CEC9DF",
+      "r4c9": "#D9C7BA",
+      "r3c9": "#D9C7BA",
+      "r4c8": "#D9C7BA",
+      "r9c9": "#E8D8AA",
+      "r9c8": "#E8D8AA",
+      "r8c9": "#E8D8AA",
+      "r9c5": "#E6BFA8",
+      "r9c6": "#E6BFA8",
+      "r8c6": "#E6BFA8",
+      "r9c1": "#D8DDB6",
+      "r9c2": "#D8DDB6",
+      "r8c1": "#D8DDB6",
+      "r5c1": "#BAD8D6",
+      "r6c1": "#BAD8D6",
+      "r6c2": "#BAD8D6"
+    }
+  },
+  "provenance": {
+    "origin": "Original fixed center spiral and radial cage composition. Fresh seeded Sudoku witnesses supply cage totals; no previous puzzle or answer reused.",
+    "generator": "examples/build_sundial.py",
+    "constructionSeed": 261129802
+  },
+  "design": {
+    "collection": "atelier-easy",
+    "stage": "playable-draft",
+    "motif": "A copper spiral at the heart of a small sun, with eight short colored rays and eight outer petals; the four corner petals curl in copper.",
+    "featuredRules": [
+      "thermo",
+      "killer"
+    ],
+    "constructionPolicy": {
+      "id": "zero-givens-v1",
+      "maximumGivens": 0
+    },
+    "difficultyTarget": {
+      "range": [
+        2,
+        3
+      ],
+      "status": "unassessed-target",
+      "audience": "Variant-familiar solvers looking for explicit local deductions."
+    },
+    "compositionContract": {
+      "identity": "One central spiral sends eight short whole-cage rays toward eight separated outer petals, with four repeated corner curls.",
+      "clueRoles": "The central coil and four corner curls provide direct entries; small ray sums connect the center with the outer petals.",
+      "emptySpace": "40 cells have no line or cage fill; a broad white ring separates the central rays from the outer petals.",
+      "admissibleRepairs": "Only fresh cage totals on the fixed shapes, or an explicitly recorded coherent ray revision before freezing; no given digits, singleton cages or scattered dots.",
+      "cages": {
+        "requireSums": true
+      },
+      "budgetExceptions": {
+        "cageLabels": {
+          "limit": 16,
+          "reason": "Eight two-cell inner rays and eight three-cell outer petals form one repeated radial composition. There are two rule families and 40 cells without line or fill."
+        },
+        "thermometers": {
+          "limit": 5,
+          "reason": "One central spiral and four separated three-cell corner curls establish a balanced five-part motif; the curls stay wholly inside four outer petals."
+        }
+      }
+    },
+    "visualReview": {
+      "status": "constructor-inspected"
+    }
+  }
+}

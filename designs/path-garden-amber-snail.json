@@ -1,0 +1,446 @@
+{
+  "schemaVersion": 1,
+  "id": "path-garden-amber-snail",
+  "title": "Amber Snail",
+  "author": "Sudoku Workshop",
+  "kind": "draft",
+  "grid": [
+    ".........",
+    ".........",
+    ".........",
+    ".........",
+    ".........",
+    ".........",
+    ".........",
+    ".........",
+    "........."
+  ],
+  "constraints": [
+    {
+      "id": "shell-curl",
+      "type": "thermo",
+      "cells": [
+        "r3c5",
+        "r2c5",
+        "r2c4",
+        "r2c3",
+        "r3c3",
+        "r4c3",
+        "r4c4",
+        "r4c5"
+      ]
+    },
+    {
+      "id": "shell",
+      "type": "killer",
+      "cells": [
+        "r3c5",
+        "r2c5",
+        "r2c4",
+        "r2c3",
+        "r3c3",
+        "r4c3",
+        "r4c4",
+        "r4c5"
+      ],
+      "sum": 44
+    },
+    {
+      "id": "foot-ten",
+      "type": "xv",
+      "cells": [
+        "r4c5",
+        "r5c5"
+      ],
+      "sum": 10
+    },
+    {
+      "id": "trail-five",
+      "type": "xv",
+      "cells": [
+        "r5c5",
+        "r6c5"
+      ],
+      "sum": 5
+    },
+    {
+      "id": "bead-1",
+      "type": "kropki-black",
+      "cells": [
+        "r3c5",
+        "r3c6"
+      ]
+    },
+    {
+      "id": "bead-2",
+      "type": "kropki-black",
+      "cells": [
+        "r3c7",
+        "r4c7"
+      ]
+    },
+    {
+      "id": "bead-3",
+      "type": "kropki-black",
+      "cells": [
+        "r3c3",
+        "r3c2"
+      ]
+    },
+    {
+      "id": "bead-4",
+      "type": "kropki-black",
+      "cells": [
+        "r5c5",
+        "r5c4"
+      ]
+    },
+    {
+      "id": "bead-5",
+      "type": "kropki-black",
+      "cells": [
+        "r6c5",
+        "r7c5"
+      ]
+    },
+    {
+      "id": "head",
+      "type": "killer",
+      "cells": [
+        "r3c6",
+        "r3c7"
+      ],
+      "sum": 9
+    },
+    {
+      "id": "tail",
+      "type": "killer",
+      "cells": [
+        "r3c2",
+        "r4c2"
+      ],
+      "sum": 5
+    },
+    {
+      "id": "front-foot",
+      "type": "killer",
+      "cells": [
+        "r4c7",
+        "r5c7"
+      ],
+      "sum": 11
+    },
+    {
+      "id": "foot",
+      "type": "killer",
+      "cells": [
+        "r5c3",
+        "r5c4",
+        "r5c5"
+      ],
+      "sum": 6
+    },
+    {
+      "id": "soil-1",
+      "type": "killer",
+      "cells": [
+        "r1c1",
+        "r1c2"
+      ],
+      "sum": 3
+    },
+    {
+      "id": "soil-2",
+      "type": "killer",
+      "cells": [
+        "r1c3",
+        "r1c4"
+      ],
+      "sum": 17
+    },
+    {
+      "id": "soil-3",
+      "type": "killer",
+      "cells": [
+        "r1c5",
+        "r1c6"
+      ],
+      "sum": 11
+    },
+    {
+      "id": "soil-4",
+      "type": "xv",
+      "cells": [
+        "r1c7",
+        "r1c8"
+      ],
+      "sum": 10
+    },
+    {
+      "id": "soil-5",
+      "type": "killer",
+      "cells": [
+        "r1c9",
+        "r2c9"
+      ],
+      "sum": 5
+    },
+    {
+      "id": "soil-14",
+      "type": "killer",
+      "cells": [
+        "r5c1",
+        "r5c2"
+      ],
+      "sum": 13
+    },
+    {
+      "id": "soil-17",
+      "type": "killer",
+      "cells": [
+        "r6c3",
+        "r6c4"
+      ],
+      "sum": 7
+    },
+    {
+      "id": "soil-20",
+      "type": "killer",
+      "cells": [
+        "r7c1",
+        "r8c1"
+      ],
+      "sum": 9
+    },
+    {
+      "id": "soil-27",
+      "type": "xv",
+      "cells": [
+        "r8c5",
+        "r8c6"
+      ],
+      "sum": 10
+    },
+    {
+      "id": "soil-28",
+      "type": "killer",
+      "cells": [
+        "r8c7",
+        "r8c8"
+      ],
+      "sum": 3
+    },
+    {
+      "id": "soil-29",
+      "type": "killer",
+      "cells": [
+        "r9c1",
+        "r9c2"
+      ],
+      "sum": 8
+    },
+    {
+      "id": "soil-30",
+      "type": "killer",
+      "cells": [
+        "r9c3",
+        "r9c4"
+      ],
+      "sum": 3
+    }
+  ],
+  "rules": [
+    "Normal Sudoku rules apply: place 1–9 once in every row, column and 3×3 box.",
+    "Digits strictly increase from the round bulb to the tip of the thermometer; steps need not be consecutive.",
+    "Digits separated by a black dot have a ratio of 1:2. Not all possible dots are given.",
+    "Digits separated by V sum to 5; digits separated by X sum to 10. Not all possible V/X marks are given.",
+    "Digits in each dashed cage are different and sum to its printed total.",
+    "Color follows whole cages and adds no rule."
+  ],
+  "provenance": {
+    "origin": "Original compact shell curl with short head, low foot and fixed soil-patch menu. Geometry authored before fresh Sudoku witnesses; no earlier grid reused.",
+    "constructionSeed": 2611304306,
+    "removedMenuClues": [
+      "soil-25",
+      "soil-26",
+      "soil-6",
+      "soil-7",
+      "soil-32",
+      "soil-19",
+      "soil-24",
+      "soil-18",
+      "soil-11",
+      "soil-22",
+      "soil-31",
+      "soil-13",
+      "soil-8",
+      "soil-21",
+      "soil-16",
+      "soil-12",
+      "soil-23",
+      "soil-9",
+      "soil-15"
+    ],
+    "visualRefinement": "Two ordinary same-row sum-10 soil pairs became equivalent X marks before publication, clearing the upper band and lower middle without changing their mathematics. The seventeen-cage study is retained."
+  },
+  "design": {
+    "collection": "path-garden",
+    "stage": "playable-draft",
+    "motif": "A compact amber shell curls above a pale green foot, with a short head to the right and a small tail to the left.",
+    "featuredRules": [
+      "thermo",
+      "kropki-black",
+      "killer",
+      "xv"
+    ],
+    "constructionPolicy": {
+      "id": "zero-givens-v1",
+      "maximumGivens": 0
+    },
+    "difficultyTarget": {
+      "range": [
+        2,
+        3
+      ],
+      "status": "unassessed-target",
+      "audience": "Solvers seeking a clear shell opening, direct ratio transfers and short sums."
+    },
+    "compositionContract": {
+      "identity": "One broad nearly closed shell curl has a white central opening and pale green head, tail and foot shapes.",
+      "clueRoles": "The extreme shell sum orders its short curl; connected beads and compact body sums lead into ordinary Sudoku.",
+      "emptySpace": "37 cells carry whole-cage fill and 44 have no line or fill. The ochre shell is the dominant large shape; pale green head, tail and foot identify the snail. The lower half and the right of the top row stay open.",
+      "admissibleRepairs": "Thin the fixed soil menu and retain purposeful connected supports before freezing. No given digits, singleton cages or extra long lines.",
+      "cages": {
+        "requireSums": true
+      },
+      "budgetExceptions": {
+        "conceptualFamilies": {
+          "limit": 4,
+          "reason": "The shell and foot use thermometer/cage logic, body beads use simple known-end ratios, and four V/X marks give direct known-end sums. Two of the X marks replace equivalent same-row pair cages."
+        },
+        "cageLabels": {
+          "limit": 15,
+          "reason": "One eight-cell shell, one three-cell foot, three body pairs and ten soil pairs retain 44 clear cells. Two additional soil pairs became equivalent X marks to clear the top edge and lower middle."
+        }
+      }
+    }
+  },
+  "appearance": {
+    "cellColors": {
+      "r3c5": "#DEC48C",
+      "r2c5": "#DEC48C",
+      "r2c4": "#DEC48C",
+      "r2c3": "#DEC48C",
+      "r3c3": "#DEC48C",
+      "r4c3": "#DEC48C",
+      "r4c4": "#DEC48C",
+      "r4c5": "#DEC48C",
+      "r3c6": "#C2CFB5",
+      "r3c7": "#C2CFB5",
+      "r3c2": "#D9DEC9",
+      "r4c2": "#D9DEC9",
+      "r4c7": "#CFD8BE",
+      "r5c7": "#CFD8BE",
+      "r5c3": "#B9CAB0",
+      "r5c4": "#B9CAB0",
+      "r5c5": "#B9CAB0",
+      "r1c1": "#E7EDF1",
+      "r1c2": "#E7EDF1",
+      "r1c3": "#F0ECDF",
+      "r1c4": "#F0ECDF",
+      "r1c5": "#EEE7ED",
+      "r1c6": "#EEE7ED",
+      "r1c9": "#EDF0E9",
+      "r2c9": "#EDF0E9",
+      "r5c1": "#E7EDF1",
+      "r5c2": "#E7EDF1",
+      "r6c3": "#F0ECDF",
+      "r6c4": "#F0ECDF",
+      "r7c1": "#EEE7ED",
+      "r8c1": "#EEE7ED",
+      "r8c7": "#EDF0E9",
+      "r8c8": "#EDF0E9",
+      "r9c1": "#E7EDF1",
+      "r9c2": "#E7EDF1",
+      "r9c3": "#F0ECDF",
+      "r9c4": "#F0ECDF"
+    },
+    "byClue": {
+      "shell-curl": {
+        "color": "#A8874F"
+      },
+      "shell": {
+        "color": "#303A31"
+      },
+      "foot-ten": {
+        "color": "#303A31"
+      },
+      "trail-five": {
+        "color": "#303A31"
+      },
+      "bead-1": {
+        "color": "#303A31"
+      },
+      "bead-2": {
+        "color": "#303A31"
+      },
+      "bead-3": {
+        "color": "#303A31"
+      },
+      "bead-4": {
+        "color": "#303A31"
+      },
+      "bead-5": {
+        "color": "#303A31"
+      },
+      "head": {
+        "color": "#303A31"
+      },
+      "tail": {
+        "color": "#303A31"
+      },
+      "front-foot": {
+        "color": "#303A31"
+      },
+      "foot": {
+        "color": "#303A31"
+      },
+      "soil-1": {
+        "color": "#303A31"
+      },
+      "soil-2": {
+        "color": "#303A31"
+      },
+      "soil-3": {
+        "color": "#303A31"
+      },
+      "soil-4": {
+        "color": "#303A31"
+      },
+      "soil-5": {
+        "color": "#303A31"
+      },
+      "soil-14": {
+        "color": "#303A31"
+      },
+      "soil-17": {
+        "color": "#303A31"
+      },
+      "soil-20": {
+        "color": "#303A31"
+      },
+      "soil-27": {
+        "color": "#303A31"
+      },
+      "soil-28": {
+        "color": "#303A31"
+      },
+      "soil-29": {
+        "color": "#303A31"
+      },
+      "soil-30": {
+        "color": "#303A31"
+      }
+    }
+  }
+}

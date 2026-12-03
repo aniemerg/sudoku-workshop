@@ -1,0 +1,83 @@
+{
+  "id": "atelier-easy-copper-vine-upper-bud",
+  "parentId": "atelier-easy-copper-vine",
+  "parentDesignSha256": "d60814d3a128371c69b0fc0b90c2980f742d1537951a5a6ae2fe0248ad416f75",
+  "designSha256": "a5809e446a9456f7248f9af48bd12dfd35ef663fc64855f9a3d942cc6306cde5",
+  "sourceRun": "playtest/runs/atelier-easy-copper-vine-solve",
+  "observedDifficulty": {
+    "blindTester": 4,
+    "scale": "1–10",
+    "reveals": 0,
+    "wrong": 0
+  },
+  "changes": [
+    {
+      "clue": {
+        "id": "upper-bud",
+        "type": "thermo",
+        "cells": [
+          "r2c6",
+          "r1c6"
+        ]
+      },
+      "target": "Step23: rejecting r2c6=9 by noticing that its valid19-cage pair exhausts the external cell r1c4.",
+      "reason": "The small bud makes r2c6 smaller than r1c6. It therefore rules out9 immediately, and the remaining recorded local19-cage assignments reduce directly to6/8/5. No external cell-emptying argument is needed.",
+      "alternativeConsidered": "A black dot cannot touch the witness5 at r2c6. A white dot to r3c6 would add another rule family; the short thermometer reuses the existing vocabulary inside one colored leaf.",
+      "localProof": {
+        "sourceRun": "playtest/runs/atelier-easy-copper-vine-solve",
+        "sourceStep": 23,
+        "cellOrder": [
+          "r1c5",
+          "r1c6",
+          "r2c6"
+        ],
+        "domains": {
+          "r1c5": [
+            6,
+            7,
+            8
+          ],
+          "r1c6": [
+            2,
+            7,
+            8
+          ],
+          "r2c6": [
+            5,
+            7,
+            9
+          ]
+        },
+        "cageOnlyAssignments": [
+          [
+            6,
+            8,
+            5
+          ],
+          [
+            8,
+            2,
+            9
+          ]
+        ],
+        "cageAndBudAssignments": [
+          [
+            6,
+            8,
+            5
+          ]
+        ],
+        "scope": "The same recorded local candidates now have one increasing19-cage assignment. This proof does not use the external r1c4 cell or branch beyond the cage."
+      }
+    }
+  ],
+  "preserved": [
+    "All12cage shapes,totals and whole fills",
+    "The main diagonal stem,even tip and9black dots",
+    "The complete solution",
+    "The original public puzzle and all its evidence"
+  ],
+  "givensAdded": 0,
+  "expectedEffect": "Remove the named upper-leaf bottleneck with one local existing-rule clue. Other parts of the fresh route still require independent assessment.",
+  "scope": "Constructor repair hypothesis, not an independent difficulty or hint review."
+}

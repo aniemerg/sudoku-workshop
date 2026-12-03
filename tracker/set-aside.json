@@ -1,0 +1,7 @@
+{
+ "atelier-easy-copper-vine": {
+  "by": "atelier-easy-copper-vine-upper-bud",
+  "outcome": "superseded",
+  "reason": "Upper Bud adds one short thermometer inside an existing leaf, which resolves the cage bottleneck the blind solve hit at step 23. Solver and editor both rate it 3/10 against 4/10 for this original. Geometry, cage totals, colours and the solution are unchanged."
+ }
+}

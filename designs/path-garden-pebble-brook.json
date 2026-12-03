@@ -1,0 +1,294 @@
+{
+  "schemaVersion": 1,
+  "id": "path-garden-pebble-brook",
+  "title": "Pebble Brook",
+  "author": "Sudoku Workshop",
+  "kind": "draft",
+  "grid": [
+    ".........",
+    ".........",
+    ".........",
+    ".........",
+    ".........",
+    ".........",
+    ".........",
+    ".........",
+    "........."
+  ],
+  "constraints": [
+    {
+      "id": "spring-rise",
+      "type": "thermo",
+      "cells": [
+        "r2c2",
+        "r3c2",
+        "r3c3"
+      ]
+    },
+    {
+      "id": "brook",
+      "type": "region-sum",
+      "cells": [
+        "r2c2",
+        "r3c2",
+        "r3c3",
+        "r4c4",
+        "r3c5",
+        "r2c6",
+        "r1c7",
+        "r2c7",
+        "r3c8",
+        "r4c9",
+        "r5c9",
+        "r6c8",
+        "r7c7",
+        "r7c6",
+        "r8c5",
+        "r8c4",
+        "r8c3",
+        "r7c2",
+        "r7c1",
+        "r6c2"
+      ]
+    },
+    {
+      "id": "spring",
+      "type": "killer",
+      "cells": [
+        "r2c2",
+        "r3c2",
+        "r3c3"
+      ],
+      "sum": 7
+    },
+    {
+      "id": "stone-3",
+      "type": "killer",
+      "cells": [
+        "r6c2",
+        "r6c1"
+      ],
+      "sum": 15
+    },
+    {
+      "id": "stone-4",
+      "type": "killer",
+      "cells": [
+        "r3c8",
+        "r3c9"
+      ],
+      "sum": 4
+    },
+    {
+      "id": "stone-6",
+      "type": "killer",
+      "cells": [
+        "r7c2",
+        "r8c2"
+      ],
+      "sum": 12
+    },
+    {
+      "id": "bank-7",
+      "type": "killer",
+      "cells": [
+        "r2c5",
+        "r3c5",
+        "r3c6"
+      ],
+      "sum": 22
+    },
+    {
+      "id": "bank-10",
+      "type": "killer",
+      "cells": [
+        "r3c7",
+        "r4c7"
+      ],
+      "sum": 14
+    },
+    {
+      "id": "bank-11",
+      "type": "killer",
+      "cells": [
+        "r4c3",
+        "r5c3"
+      ],
+      "sum": 8
+    },
+    {
+      "id": "bank-14",
+      "type": "killer",
+      "cells": [
+        "r5c1",
+        "r5c2"
+      ],
+      "sum": 7
+    },
+    {
+      "id": "bank-22",
+      "type": "killer",
+      "cells": [
+        "r7c4",
+        "r7c5"
+      ],
+      "sum": 8
+    },
+    {
+      "id": "bank-23",
+      "type": "killer",
+      "cells": [
+        "r7c8",
+        "r8c8"
+      ],
+      "sum": 17
+    }
+  ],
+  "rules": [
+    "Normal Sudoku rules apply: place 1–9 once in every row, column and 3×3 box.",
+    "Box borders divide the blue region-sum line into segments. Every segment has the same sum. This brook visits each box once.",
+    "Digits strictly increase from the round bulb to the tip of the short pale thermometer; its three cells also lie on the blue line, and both rules apply.",
+    "Digits in each dashed cage are different and sum to its printed total.",
+    "Color follows whole cages and adds no rule."
+  ],
+  "provenance": {
+    "origin": "Original blue brook visiting every box once, with a three-cell spring and connected muted bank stones. The initial bend geometry was rejected because its low-digit sets saturated two columns; the lower-left and right-bank bends were changed before the selected fresh witness. No earlier completed grid reused.",
+    "constructionSeed": 2611308108,
+    "removedMenuClues": [
+      "bank-13",
+      "stone-5",
+      "bank-4",
+      "bank-24",
+      "bank-28",
+      "bank-1",
+      "bank-12",
+      "bank-26",
+      "bank-19",
+      "bank-6",
+      "bank-17",
+      "bank-5",
+      "bank-21",
+      "bank-15",
+      "stone-2",
+      "bank-27",
+      "bank-20",
+      "stone-1",
+      "bank-16",
+      "bank-9",
+      "bank-3",
+      "bank-2",
+      "bank-25",
+      "bank-18",
+      "bank-8"
+    ]
+  },
+  "design": {
+    "collection": "path-garden",
+    "stage": "playable-draft",
+    "motif": "One pale blue brook winds from a small green spring, around an open bend and past scattered muted bank stones.",
+    "featuredRules": [
+      "region-sum",
+      "thermo",
+      "killer"
+    ],
+    "constructionPolicy": {
+      "id": "zero-givens-v1",
+      "maximumGivens": 0
+    },
+    "difficultyTarget": {
+      "range": [
+        2,
+        3
+      ],
+      "status": "unassessed-target",
+      "audience": "Solvers seeking short equal-sum reaches, direct transfers and local bank arithmetic."
+    },
+    "compositionContract": {
+      "identity": "A single blue watercourse visits all nine boxes once, turning through a broad open middle. A three-cell green spring and sparse connected stone cages anchor the banks.",
+      "clueRoles": "The three-cell sum-7 spring orders a tiny thermometer as 1,2,4. Equal region totals give three singleton 7 reaches and four further small {1,2,4} reaches. The upper sum-4 stone establishes 3, making the two-cell reach attain its visible minimum 5+2. Bank stones then use known-end subtraction and a later two-cell minimum sum, with ordinary singles between.",
+      "emptySpace": "Ten connected stone cages fill 22 cells. Thirteen other cells carry only the blue brook. Forty-six cells have no fill or path, including a broad central pool and quiet outer margins.",
+      "admissibleRepairs": "Thin the authored connected stone menu or retain a purposeful short support; no givens, singleton cages or long starter thermometer.",
+      "cages": {
+        "requireSums": true
+      },
+      "budgetExceptions": {
+        "cageLabels": {
+          "limit": 10,
+          "reason": "One small spring and a restrained collection of bank stones should leave wide clear spaces around the stream."
+        },
+        "junctionCells": {
+          "limit": 3,
+          "reason": "The three spring cells intentionally share the broad pale thermometer and the thinner blue region-sum line."
+        },
+        "overlappingSegments": {
+          "limit": 2,
+          "reason": "The short spring thermometer and blue brook share exactly their first two segments; both rules apply."
+        }
+      }
+    }
+  },
+  "appearance": {
+    "cellColors": {
+      "r2c2": "#CBD8B7",
+      "r3c2": "#CBD8B7",
+      "r3c3": "#CBD8B7",
+      "r6c2": "#E4DCCB",
+      "r6c1": "#E4DCCB",
+      "r3c8": "#D8E4E6",
+      "r3c9": "#D8E4E6",
+      "r7c2": "#E5DFD6",
+      "r8c2": "#E5DFD6",
+      "r2c5": "#DFDDE7",
+      "r3c5": "#DFDDE7",
+      "r3c6": "#DFDDE7",
+      "r3c7": "#D9E1DC",
+      "r4c7": "#D9E1DC",
+      "r4c3": "#E4DCCB",
+      "r5c3": "#E4DCCB",
+      "r5c1": "#D8E4E6",
+      "r5c2": "#D8E4E6",
+      "r7c4": "#E5DFD6",
+      "r7c5": "#E5DFD6",
+      "r7c8": "#DFDDE7",
+      "r8c8": "#DFDDE7"
+    },
+    "byClue": {
+      "spring-rise": {
+        "color": "#A2B29A"
+      },
+      "brook": {
+        "color": "#659DAE"
+      },
+      "spring": {
+        "color": "#303A31"
+      },
+      "stone-3": {
+        "color": "#303A31"
+      },
+      "stone-4": {
+        "color": "#303A31"
+      },
+      "stone-6": {
+        "color": "#303A31"
+      },
+      "bank-7": {
+        "color": "#303A31"
+      },
+      "bank-10": {
+        "color": "#303A31"
+      },
+      "bank-11": {
+        "color": "#303A31"
+      },
+      "bank-14": {
+        "color": "#303A31"
+      },
+      "bank-22": {
+        "color": "#303A31"
+      },
+      "bank-23": {
+        "color": "#303A31"
+      }
+    }
+  }
+}

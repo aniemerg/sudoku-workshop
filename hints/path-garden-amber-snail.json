@@ -1,0 +1,116 @@
+{
+ "id": "path-garden-amber-snail",
+ "kind": "opening-hints",
+ "schemaVersion": 1,
+ "title": "Amber Snail",
+ "items": [
+  "1. Start with the 44-cage, which covers the whole thermometer. The cage has eight different digits, and all nine Sudoku digits add to 45. The missing digit is 1, so the cage contains 2 through 9.",
+  "2. Read those eight digits in increasing order from the bulb to the tip. The first four cells are r3c5=2, r2c5=3, r2c4=4 and r2c3=5. The final four are r3c3=6, r4c3=7, r4c4=8 and r4c5=9.",
+  "3. Follow the black dot from the 6 at r3c3. Its partner must be half of 6, since doubling 6 would go above 9. That gives r3c2=3. The 5-cage needs two more to reach its total, so r4c2=2.",
+  "4. The X below the thermometer tip pairs the 9 at r4c5 with r5c5=1. The black dot from that 1 doubles it, giving r5c4=2. These two digits contribute 3 to the 6-cage, so its remaining cell is r5c3=3.",
+  "5. Follow the V down from the 1 at r5c5 to get r6c5=4. The next black dot could halve or double that 4. The 2 already at r3c5 rules out halving in column 5, so r7c5=8."
+ ],
+ "claims": [
+  {
+   "cell": "r3c5",
+   "value": 2
+  },
+  {
+   "cell": "r2c5",
+   "value": 3
+  },
+  {
+   "cell": "r2c4",
+   "value": 4
+  },
+  {
+   "cell": "r2c3",
+   "value": 5
+  },
+  {
+   "cell": "r3c3",
+   "value": 6
+  },
+  {
+   "cell": "r4c3",
+   "value": 7
+  },
+  {
+   "cell": "r4c4",
+   "value": 8
+  },
+  {
+   "cell": "r4c5",
+   "value": 9
+  },
+  {
+   "cell": "r3c2",
+   "value": 3
+  },
+  {
+   "cell": "r4c2",
+   "value": 2
+  },
+  {
+   "cell": "r5c5",
+   "value": 1
+  },
+  {
+   "cell": "r5c4",
+   "value": 2
+  },
+  {
+   "cell": "r5c3",
+   "value": 3
+  },
+  {
+   "cell": "r6c5",
+   "value": 4
+  },
+  {
+   "cell": "r7c5",
+   "notValue": 2
+  },
+  {
+   "cell": "r7c5",
+   "value": 8
+  }
+ ],
+ "claimsChecked": true,
+ "placedDigits": 15,
+ "sourceRun": "playtest/runs/path-garden-amber-snail-solve",
+ "designSha256": "333c3350879efd5291fff2b208cc1addb9995993f7c4de823bf066dc8ec44f31",
+ "author": "gpt-6.2-sol",
+ "writtenAt": "2026-11-29T07:20:05Z",
+ "provenance": "Agent-written from an agent-reviewed blind solve. Stated cell facts are checked against the proved unique solution; the reasoning is checked by a separate agent review, recorded under review.",
+ "review": {
+  "verdict": "sound",
+  "hintNotes": [
+   "The eight distinct cage digits omit 45 - 44 = 1.",
+   "The thermometer fixes digits 2 through 9 in exactly the printed cell order.",
+   "The black dot forces 3 beside 6 because 12 is outside the digit range. The 5-cage then forces r4c2=2.",
+   "The X forces 1, whose only valid black-dot partner is 2. Subtracting both from 6 leaves 3 at r5c3.",
+   "The V forces 4. Its black-dot partners are 2 and 8, and the 2 already in column 5 forces 8."
+  ],
+  "summary": "Review succeeded for path-garden-amber-snail. All five hints are sound, with hint 4 leaving the most implicit detail because halving 1 gives no valid Sudoku digit.",
+  "reviewer": "gpt-6.2-sol",
+  "type": "agent-review",
+  "at": "2026-11-29T07:20:24Z"
+ },
+ "reviewHistory": [
+  {
+   "verdict": "sound",
+   "hintNotes": [
+    "The eight distinct cage digits omit 45 - 44 = 1.",
+    "The thermometer fixes digits 2 through 9 in exactly the printed cell order.",
+    "The black dot forces 3 beside 6 because 12 is outside the digit range. The 5-cage then forces r4c2=2.",
+    "The X forces 1, whose only valid black-dot partner is 2. Subtracting both from 6 leaves 3 at r5c3.",
+    "The V forces 4. Its black-dot partners are 2 and 8, and the 2 already in column 5 forces 8."
+   ],
+   "summary": "Review succeeded for path-garden-amber-snail. All five hints are sound, with hint 4 leaving the most implicit detail because halving 1 gives no valid Sudoku digit.",
+   "reviewer": "gpt-6.2-sol",
+   "type": "agent-review",
+   "at": "2026-11-29T07:20:24Z"
+  }
+ ]
+}

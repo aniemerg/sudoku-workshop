@@ -1,0 +1,1596 @@
+{
+ "harness": "play_steps-2",
+ "puzzleId": "atelier-easy-sundial",
+ "tester": "gpt-6.2-sol",
+ "hintMode": "route",
+ "idleLimit": 2,
+ "idleTurns": 0,
+ "public": {
+  "rules": [
+   "Normal Sudoku rules apply: place 1\u20139 once in every row, column and 3\u00d73 box.",
+   "Digits strictly increase from the round bulb to the tip of each thermometer; steps need not be consecutive.",
+   "Digits in each dashed cage are different and sum to its printed total.",
+   "Color follows whole cages and adds no rule."
+  ],
+  "grid": [
+   ".........",
+   ".........",
+   ".........",
+   ".........",
+   ".........",
+   ".........",
+   ".........",
+   ".........",
+   "........."
+  ],
+  "constraints": [
+   {
+    "id": "sun-coil",
+    "type": "thermo",
+    "cells": [
+     "r5c5",
+     "r5c4",
+     "r4c4",
+     "r4c5",
+     "r4c6",
+     "r5c6",
+     "r6c6",
+     "r6c5",
+     "r6c4"
+    ]
+   },
+   {
+    "id": "corner-curl-1",
+    "type": "thermo",
+    "cells": [
+     "r2c1",
+     "r1c1",
+     "r1c2"
+    ]
+   },
+   {
+    "id": "corner-curl-2",
+    "type": "thermo",
+    "cells": [
+     "r1c8",
+     "r1c9",
+     "r2c9"
+    ]
+   },
+   {
+    "id": "corner-curl-3",
+    "type": "thermo",
+    "cells": [
+     "r8c9",
+     "r9c9",
+     "r9c8"
+    ]
+   },
+   {
+    "id": "corner-curl-4",
+    "type": "thermo",
+    "cells": [
+     "r9c2",
+     "r9c1",
+     "r8c1"
+    ]
+   },
+   {
+    "id": "ray-1",
+    "type": "killer",
+    "cells": [
+     "r4c5",
+     "r3c5"
+    ],
+    "sum": 11
+   },
+   {
+    "id": "ray-2",
+    "type": "killer",
+    "cells": [
+     "r4c6",
+     "r3c6"
+    ],
+    "sum": 7
+   },
+   {
+    "id": "ray-3",
+    "type": "killer",
+    "cells": [
+     "r5c6",
+     "r5c7"
+    ],
+    "sum": 9
+   },
+   {
+    "id": "ray-4",
+    "type": "killer",
+    "cells": [
+     "r6c6",
+     "r7c6"
+    ],
+    "sum": 10
+   },
+   {
+    "id": "ray-5",
+    "type": "killer",
+    "cells": [
+     "r6c5",
+     "r7c5"
+    ],
+    "sum": 17
+   },
+   {
+    "id": "ray-6",
+    "type": "killer",
+    "cells": [
+     "r6c4",
+     "r7c4"
+    ],
+    "sum": 17
+   },
+   {
+    "id": "ray-7",
+    "type": "killer",
+    "cells": [
+     "r5c4",
+     "r5c3"
+    ],
+    "sum": 11
+   },
+   {
+    "id": "ray-8",
+    "type": "killer",
+    "cells": [
+     "r4c4",
+     "r4c3"
+    ],
+    "sum": 5
+   },
+   {
+    "id": "ray-9",
+    "type": "killer",
+    "cells": [
+     "r1c1",
+     "r1c2",
+     "r2c1"
+    ],
+    "sum": 6
+   },
+   {
+    "id": "ray-10",
+    "type": "killer",
+    "cells": [
+     "r1c5",
+     "r1c4",
+     "r2c4"
+    ],
+    "sum": 15
+   },
+   {
+    "id": "ray-11",
+    "type": "killer",
+    "cells": [
+     "r1c9",
+     "r1c8",
+     "r2c9"
+    ],
+    "sum": 24
+   },
+   {
+    "id": "ray-12",
+    "type": "killer",
+    "cells": [
+     "r4c9",
+     "r3c9",
+     "r4c8"
+    ],
+    "sum": 18
+   },
+   {
+    "id": "ray-13",
+    "type": "killer",
+    "cells": [
+     "r9c9",
+     "r9c8",
+     "r8c9"
+    ],
+    "sum": 6
+   },
+   {
+    "id": "ray-14",
+    "type": "killer",
+    "cells": [
+     "r9c5",
+     "r9c6",
+     "r8c6"
+    ],
+    "sum": 11
+   },
+   {
+    "id": "ray-15",
+    "type": "killer",
+    "cells": [
+     "r9c1",
+     "r9c2",
+     "r8c1"
+    ],
+    "sum": 24
+   },
+   {
+    "id": "ray-16",
+    "type": "killer",
+    "cells": [
+     "r5c1",
+     "r6c1",
+     "r6c2"
+    ],
+    "sum": 13
+   }
+  ]
+ },
+ "full": {
+  "schemaVersion": 1,
+  "id": "atelier-easy-sundial",
+  "title": "Sundial",
+  "author": "Sudoku Workshop",
+  "kind": "draft",
+  "grid": [
+   ".........",
+   ".........",
+   ".........",
+   ".........",
+   ".........",
+   ".........",
+   ".........",
+   ".........",
+   "........."
+  ],
+  "constraints": [
+   {
+    "id": "sun-coil",
+    "type": "thermo",
+    "cells": [
+     "r5c5",
+     "r5c4",
+     "r4c4",
+     "r4c5",
+     "r4c6",
+     "r5c6",
+     "r6c6",
+     "r6c5",
+     "r6c4"
+    ]
+   },
+   {
+    "id": "corner-curl-1",
+    "type": "thermo",
+    "cells": [
+     "r2c1",
+     "r1c1",
+     "r1c2"
+    ]
+   },
+   {
+    "id": "corner-curl-2",
+    "type": "thermo",
+    "cells": [
+     "r1c8",
+     "r1c9",
+     "r2c9"
+    ]
+   },
+   {
+    "id": "corner-curl-3",
+    "type": "thermo",
+    "cells": [
+     "r8c9",
+     "r9c9",
+     "r9c8"
+    ]
+   },
+   {
+    "id": "corner-curl-4",
+    "type": "thermo",
+    "cells": [
+     "r9c2",
+     "r9c1",
+     "r8c1"
+    ]
+   },
+   {
+    "id": "ray-1",
+    "type": "killer",
+    "cells": [
+     "r4c5",
+     "r3c5"
+    ],
+    "sum": 11
+   },
+   {
+    "id": "ray-2",
+    "type": "killer",
+    "cells": [
+     "r4c6",
+     "r3c6"
+    ],
+    "sum": 7
+   },
+   {
+    "id": "ray-3",
+    "type": "killer",
+    "cells": [
+     "r5c6",
+     "r5c7"
+    ],
+    "sum": 9
+   },
+   {
+    "id": "ray-4",
+    "type": "killer",
+    "cells": [
+     "r6c6",
+     "r7c6"
+    ],
+    "sum": 10
+   },
+   {
+    "id": "ray-5",
+    "type": "killer",
+    "cells": [
+     "r6c5",
+     "r7c5"
+    ],
+    "sum": 17
+   },
+   {
+    "id": "ray-6",
+    "type": "killer",
+    "cells": [
+     "r6c4",
+     "r7c4"
+    ],
+    "sum": 17
+   },
+   {
+    "id": "ray-7",
+    "type": "killer",
+    "cells": [
+     "r5c4",
+     "r5c3"
+    ],
+    "sum": 11
+   },
+   {
+    "id": "ray-8",
+    "type": "killer",
+    "cells": [
+     "r4c4",
+     "r4c3"
+    ],
+    "sum": 5
+   },
+   {
+    "id": "ray-9",
+    "type": "killer",
+    "cells": [
+     "r1c1",
+     "r1c2",
+     "r2c1"
+    ],
+    "sum": 6
+   },
+   {
+    "id": "ray-10",
+    "type": "killer",
+    "cells": [
+     "r1c5",
+     "r1c4",
+     "r2c4"
+    ],
+    "sum": 15
+   },
+   {
+    "id": "ray-11",
+    "type": "killer",
+    "cells": [
+     "r1c9",
+     "r1c8",
+     "r2c9"
+    ],
+    "sum": 24
+   },
+   {
+    "id": "ray-12",
+    "type": "killer",
+    "cells": [
+     "r4c9",
+     "r3c9",
+     "r4c8"
+    ],
+    "sum": 18
+   },
+   {
+    "id": "ray-13",
+    "type": "killer",
+    "cells": [
+     "r9c9",
+     "r9c8",
+     "r8c9"
+    ],
+    "sum": 6
+   },
+   {
+    "id": "ray-14",
+    "type": "killer",
+    "cells": [
+     "r9c5",
+     "r9c6",
+     "r8c6"
+    ],
+    "sum": 11
+   },
+   {
+    "id": "ray-15",
+    "type": "killer",
+    "cells": [
+     "r9c1",
+     "r9c2",
+     "r8c1"
+    ],
+    "sum": 24
+   },
+   {
+    "id": "ray-16",
+    "type": "killer",
+    "cells": [
+     "r5c1",
+     "r6c1",
+     "r6c2"
+    ],
+    "sum": 13
+   }
+  ],
+  "rules": [
+   "Normal Sudoku rules apply: place 1\u20139 once in every row, column and 3\u00d73 box.",
+   "Digits strictly increase from the round bulb to the tip of each thermometer; steps need not be consecutive.",
+   "Digits in each dashed cage are different and sum to its printed total.",
+   "Color follows whole cages and adds no rule."
+  ],
+  "appearance": {
+   "byClue": {
+    "sun-coil": {
+     "color": "#A88C66"
+    },
+    "corner-curl-1": {
+     "color": "#A88C66"
+    },
+    "corner-curl-2": {
+     "color": "#A88C66"
+    },
+    "corner-curl-3": {
+     "color": "#A88C66"
+    },
+    "corner-curl-4": {
+     "color": "#A88C66"
+    },
+    "ray-1": {
+     "color": "#303833"
+    },
+    "ray-2": {
+     "color": "#303833"
+    },
+    "ray-3": {
+     "color": "#303833"
+    },
+    "ray-4": {
+     "color": "#303833"
+    },
+    "ray-5": {
+     "color": "#303833"
+    },
+    "ray-6": {
+     "color": "#303833"
+    },
+    "ray-7": {
+     "color": "#303833"
+    },
+    "ray-8": {
+     "color": "#303833"
+    },
+    "ray-9": {
+     "color": "#303833"
+    },
+    "ray-10": {
+     "color": "#303833"
+    },
+    "ray-11": {
+     "color": "#303833"
+    },
+    "ray-12": {
+     "color": "#303833"
+    },
+    "ray-13": {
+     "color": "#303833"
+    },
+    "ray-14": {
+     "color": "#303833"
+    },
+    "ray-15": {
+     "color": "#303833"
+    },
+    "ray-16": {
+     "color": "#303833"
+    }
+   },
+   "cellColors": {
+    "r4c5": "#E8D8AA",
+    "r3c5": "#E8D8AA",
+    "r4c6": "#E6BFA8",
+    "r3c6": "#E6BFA8",
+    "r5c6": "#D8DDB6",
+    "r5c7": "#D8DDB6",
+    "r6c6": "#BAD8D6",
+    "r7c6": "#BAD8D6",
+    "r6c5": "#CEC9DF",
+    "r7c5": "#CEC9DF",
+    "r6c4": "#D9C7BA",
+    "r7c4": "#D9C7BA",
+    "r5c4": "#E8D8AA",
+    "r5c3": "#E8D8AA",
+    "r4c4": "#E6BFA8",
+    "r4c3": "#E6BFA8",
+    "r1c1": "#D8DDB6",
+    "r1c2": "#D8DDB6",
+    "r2c1": "#D8DDB6",
+    "r1c5": "#BAD8D6",
+    "r1c4": "#BAD8D6",
+    "r2c4": "#BAD8D6",
+    "r1c9": "#CEC9DF",
+    "r1c8": "#CEC9DF",
+    "r2c9": "#CEC9DF",
+    "r4c9": "#D9C7BA",
+    "r3c9": "#D9C7BA",
+    "r4c8": "#D9C7BA",
+    "r9c9": "#E8D8AA",
+    "r9c8": "#E8D8AA",
+    "r8c9": "#E8D8AA",
+    "r9c5": "#E6BFA8",
+    "r9c6": "#E6BFA8",
+    "r8c6": "#E6BFA8",
+    "r9c1": "#D8DDB6",
+    "r9c2": "#D8DDB6",
+    "r8c1": "#D8DDB6",
+    "r5c1": "#BAD8D6",
+    "r6c1": "#BAD8D6",
+    "r6c2": "#BAD8D6"
+   }
+  },
+  "provenance": {
+   "origin": "Original fixed center spiral and radial cage composition. Fresh seeded Sudoku witnesses supply cage totals; no previous puzzle or answer reused.",
+   "generator": "examples/build_sundial.py",
+   "constructionSeed": 261129802
+  },
+  "design": {
+   "collection": "atelier-easy",
+   "stage": "playable-draft",
+   "motif": "A copper spiral at the heart of a small sun, with eight short colored rays and eight outer petals; the four corner petals curl in copper.",
+   "featuredRules": [
+    "thermo",
+    "killer"
+   ],
+   "constructionPolicy": {
+    "id": "zero-givens-v1",
+    "maximumGivens": 0
+   },
+   "difficultyTarget": {
+    "range": [
+     2,
+     3
+    ],
+    "status": "unassessed-target",
+    "audience": "Variant-familiar solvers looking for explicit local deductions."
+   },
+   "compositionContract": {
+    "identity": "One central spiral sends eight short whole-cage rays toward eight separated outer petals, with four repeated corner curls.",
+    "clueRoles": "The central coil and four corner curls provide direct entries; small ray sums connect the center with the outer petals.",
+    "emptySpace": "40 cells have no line or cage fill; a broad white ring separates the central rays from the outer petals.",
+    "admissibleRepairs": "Only fresh cage totals on the fixed shapes, or an explicitly recorded coherent ray revision before freezing; no given digits, singleton cages or scattered dots.",
+    "cages": {
+     "requireSums": true
+    },
+    "budgetExceptions": {
+     "cageLabels": {
+      "limit": 16,
+      "reason": "Eight two-cell inner rays and eight three-cell outer petals form one repeated radial composition. There are two rule families and 40 cells without line or fill."
+     },
+     "thermometers": {
+      "limit": 5,
+      "reason": "One central spiral and four separated three-cell corner curls establish a balanced five-part motif; the curls stay wholly inside four outer petals."
+     }
+    }
+   },
+   "visualReview": {
+    "status": "constructor-inspected"
+   }
+  }
+ },
+ "solution": {
+  "r1c1": 2,
+  "r1c2": 3,
+  "r1c3": 6,
+  "r1c4": 4,
+  "r1c5": 5,
+  "r1c6": 9,
+  "r1c7": 1,
+  "r1c8": 7,
+  "r1c9": 8,
+  "r2c1": 1,
+  "r2c2": 4,
+  "r2c3": 7,
+  "r2c4": 6,
+  "r2c5": 3,
+  "r2c6": 8,
+  "r2c7": 5,
+  "r2c8": 2,
+  "r2c9": 9,
+  "r3c1": 5,
+  "r3c2": 9,
+  "r3c3": 8,
+  "r3c4": 1,
+  "r3c5": 7,
+  "r3c6": 2,
+  "r3c7": 4,
+  "r3c8": 6,
+  "r3c9": 3,
+  "r4c1": 7,
+  "r4c2": 1,
+  "r4c3": 2,
+  "r4c4": 3,
+  "r4c5": 4,
+  "r4c6": 5,
+  "r4c7": 8,
+  "r4c8": 9,
+  "r4c9": 6,
+  "r5c1": 4,
+  "r5c2": 8,
+  "r5c3": 9,
+  "r5c4": 2,
+  "r5c5": 1,
+  "r5c6": 6,
+  "r5c7": 3,
+  "r5c8": 5,
+  "r5c9": 7,
+  "r6c1": 3,
+  "r6c2": 6,
+  "r6c3": 5,
+  "r6c4": 9,
+  "r6c5": 8,
+  "r6c6": 7,
+  "r6c7": 2,
+  "r6c8": 1,
+  "r6c9": 4,
+  "r7c1": 6,
+  "r7c2": 2,
+  "r7c3": 1,
+  "r7c4": 8,
+  "r7c5": 9,
+  "r7c6": 3,
+  "r7c7": 7,
+  "r7c8": 4,
+  "r7c9": 5,
+  "r8c1": 9,
+  "r8c2": 5,
+  "r8c3": 3,
+  "r8c4": 7,
+  "r8c5": 2,
+  "r8c6": 4,
+  "r8c7": 6,
+  "r8c8": 8,
+  "r8c9": 1,
+  "r9c1": 8,
+  "r9c2": 7,
+  "r9c3": 4,
+  "r9c4": 5,
+  "r9c5": 6,
+  "r9c6": 1,
+  "r9c7": 9,
+  "r9c8": 3,
+  "r9c9": 2
+ },
+ "board": {
+  "r5c5": 1,
+  "r5c4": 2,
+  "r4c4": 3,
+  "r4c5": 4,
+  "r4c6": 5,
+  "r5c6": 6,
+  "r6c6": 7,
+  "r6c5": 8,
+  "r6c4": 9,
+  "r2c1": 1,
+  "r1c1": 2,
+  "r1c2": 3,
+  "r1c8": 7,
+  "r1c9": 8,
+  "r2c9": 9,
+  "r8c9": 1,
+  "r9c9": 2,
+  "r9c8": 3,
+  "r9c2": 7,
+  "r9c1": 8,
+  "r8c1": 9,
+  "r3c5": 7,
+  "r3c6": 2,
+  "r5c7": 3,
+  "r7c6": 3,
+  "r7c5": 9,
+  "r7c4": 8,
+  "r5c3": 9,
+  "r4c3": 2,
+  "r8c6": 4,
+  "r9c6": 1,
+  "r1c6": 9,
+  "r2c6": 8,
+  "r9c5": 6,
+  "r1c5": 5,
+  "r9c4": 5,
+  "r9c3": 4,
+  "r9c7": 9,
+  "r8c4": 7,
+  "r8c5": 2,
+  "r2c5": 3,
+  "r3c2": 9,
+  "r2c3": 7,
+  "r3c3": 8,
+  "r8c3": 3,
+  "r3c4": 1,
+  "r1c3": 6,
+  "r1c4": 4,
+  "r1c7": 1,
+  "r2c4": 6,
+  "r3c9": 3,
+  "r6c1": 3,
+  "r5c1": 4,
+  "r6c2": 6,
+  "r4c1": 7,
+  "r4c9": 6,
+  "r4c8": 9,
+  "r3c1": 5,
+  "r2c2": 4,
+  "r7c1": 6,
+  "r8c2": 5,
+  "r4c7": 8,
+  "r4c2": 1,
+  "r8c7": 6,
+  "r8c8": 8,
+  "r5c2": 8,
+  "r5c8": 5,
+  "r5c9": 7,
+  "r6c9": 4,
+  "r7c9": 5,
+  "r7c2": 2,
+  "r7c3": 1,
+  "r2c8": 2,
+  "r2c7": 5,
+  "r3c7": 4,
+  "r3c8": 6,
+  "r6c3": 5,
+  "r6c7": 2,
+  "r6c8": 1,
+  "r7c8": 4,
+  "r7c7": 7
+ },
+ "givens": 0,
+ "steps": [
+  {
+   "cells": {
+    "r5c5": 1,
+    "r5c4": 2,
+    "r4c4": 3,
+    "r4c5": 4
+   },
+   "reason": "The nine-cell central thermometer must be 1\u20139 in order, so its first four cells r5c5, r5c4, r4c4 and r4c5 take 1, 2, 3 and 4 respectively.",
+   "propagationForced": {
+    "r5c5": true,
+    "r5c4": true,
+    "r4c4": true,
+    "r4c5": true
+   },
+   "n": 1,
+   "filledBefore": 0,
+   "afterReveal": false,
+   "markErrors": [],
+   "hadMarks": {}
+  },
+  {
+   "cells": {
+    "r4c6": 5,
+    "r5c6": 6,
+    "r6c6": 7,
+    "r6c5": 8
+   },
+   "reason": "The nine-cell central thermometer must be 1\u20139 in order, so positions five through eight r4c6, r5c6, r6c6 and r6c5 take 5, 6, 7 and 8 respectively.",
+   "propagationForced": {
+    "r4c6": true,
+    "r5c6": true,
+    "r6c6": true,
+    "r6c5": true
+   },
+   "n": 2,
+   "filledBefore": 4,
+   "afterReveal": false,
+   "markErrors": [],
+   "hadMarks": {}
+  },
+  {
+   "cells": {
+    "r6c4": 9
+   },
+   "reason": "The nine-cell central thermometer must be 1\u20139 in order, so its last cell r6c4 takes 9.",
+   "propagationForced": {
+    "r6c4": true
+   },
+   "n": 3,
+   "filledBefore": 8,
+   "afterReveal": false,
+   "markErrors": [],
+   "hadMarks": {}
+  },
+  {
+   "cells": {
+    "r2c1": 1,
+    "r1c1": 2,
+    "r1c2": 3
+   },
+   "reason": "The northwest three-cell 6 cage must use 1, 2, 3. Its thermometer orders them as r2c1=1, r1c1=2 and r1c2=3.",
+   "propagationForced": {
+    "r2c1": true,
+    "r1c1": true,
+    "r1c2": true
+   },
+   "n": 4,
+   "filledBefore": 9,
+   "afterReveal": false,
+   "markErrors": [],
+   "hadMarks": {}
+  },
+  {
+   "cells": {
+    "r1c8": 7,
+    "r1c9": 8,
+    "r2c9": 9
+   },
+   "reason": "The northeast three-cell 24 cage must use 7, 8, 9. Its thermometer orders them as r1c8=7, r1c9=8 and r2c9=9.",
+   "propagationForced": {
+    "r1c8": true,
+    "r1c9": true,
+    "r2c9": true
+   },
+   "n": 5,
+   "filledBefore": 12,
+   "afterReveal": false,
+   "markErrors": [],
+   "hadMarks": {}
+  },
+  {
+   "cells": {
+    "r8c9": 1,
+    "r9c9": 2,
+    "r9c8": 3
+   },
+   "reason": "The southeast three-cell 6 cage must use 1, 2, 3. Its thermometer orders them as r8c9=1, r9c9=2 and r9c8=3.",
+   "propagationForced": {
+    "r8c9": true,
+    "r9c9": true,
+    "r9c8": true
+   },
+   "n": 6,
+   "filledBefore": 15,
+   "afterReveal": false,
+   "markErrors": [],
+   "hadMarks": {}
+  },
+  {
+   "cells": {
+    "r9c2": 7,
+    "r9c1": 8,
+    "r8c1": 9
+   },
+   "reason": "The southwest three-cell 24 cage must use 7, 8, 9. Its thermometer orders them as r9c2=7, r9c1=8 and r8c1=9.",
+   "propagationForced": {
+    "r9c2": true,
+    "r9c1": true,
+    "r8c1": true
+   },
+   "n": 7,
+   "filledBefore": 18,
+   "afterReveal": false,
+   "markErrors": [],
+   "hadMarks": {}
+  },
+  {
+   "cells": {
+    "r3c5": 7
+   },
+   "reason": "The 11 cage r4c5/r3c5 has r4c5=4, so r3c5=7.",
+   "propagationForced": {
+    "r3c5": true
+   },
+   "n": 8,
+   "filledBefore": 21,
+   "afterReveal": false,
+   "markErrors": [],
+   "hadMarks": {}
+  },
+  {
+   "cells": {
+    "r3c6": 2
+   },
+   "reason": "The 7 cage r4c6/r3c6 has r4c6=5, so r3c6=2.",
+   "propagationForced": {
+    "r3c6": true
+   },
+   "n": 9,
+   "filledBefore": 22,
+   "afterReveal": false,
+   "markErrors": [],
+   "hadMarks": {}
+  },
+  {
+   "cells": {
+    "r5c7": 3
+   },
+   "reason": "The 9 cage r5c6/r5c7 has r5c6=6, so r5c7=3.",
+   "propagationForced": {
+    "r5c7": true
+   },
+   "n": 10,
+   "filledBefore": 23,
+   "afterReveal": false,
+   "markErrors": [],
+   "hadMarks": {}
+  },
+  {
+   "cells": {
+    "r7c6": 3
+   },
+   "reason": "The 10 cage r6c6/r7c6 has r6c6=7, so r7c6=3.",
+   "propagationForced": {
+    "r7c6": true
+   },
+   "n": 11,
+   "filledBefore": 24,
+   "afterReveal": false,
+   "markErrors": [],
+   "hadMarks": {}
+  },
+  {
+   "cells": {
+    "r7c5": 9
+   },
+   "reason": "The 17 cage r6c5/r7c5 has r6c5=8, so r7c5=9.",
+   "propagationForced": {
+    "r7c5": true
+   },
+   "n": 12,
+   "filledBefore": 25,
+   "afterReveal": false,
+   "markErrors": [],
+   "hadMarks": {}
+  },
+  {
+   "cells": {
+    "r7c4": 8
+   },
+   "reason": "The 17 cage r6c4/r7c4 has r6c4=9, so r7c4=8.",
+   "propagationForced": {
+    "r7c4": true
+   },
+   "n": 13,
+   "filledBefore": 26,
+   "afterReveal": false,
+   "markErrors": [],
+   "hadMarks": {}
+  },
+  {
+   "cells": {
+    "r5c3": 9
+   },
+   "reason": "The 11 cage r5c4/r5c3 has r5c4=2, so r5c3=9.",
+   "propagationForced": {
+    "r5c3": true
+   },
+   "n": 14,
+   "filledBefore": 27,
+   "afterReveal": false,
+   "markErrors": [],
+   "hadMarks": {}
+  },
+  {
+   "cells": {
+    "r4c3": 2
+   },
+   "reason": "The 5 cage r4c4/r4c3 has r4c4=3, so r4c3=2.",
+   "propagationForced": {
+    "r4c3": true
+   },
+   "n": 15,
+   "filledBefore": 28,
+   "afterReveal": false,
+   "markErrors": [],
+   "hadMarks": {}
+  },
+  {
+   "cells": {
+    "r9c5": 6
+   },
+   "reason": "In the bottom 11 cage r9c5/r9c6/r8c6, the placed digits r9c6=1 and r8c6=4 leave 6 for r9c5.",
+   "propagationForced": {
+    "r9c5": true
+   },
+   "n": 16,
+   "filledBefore": 33,
+   "afterReveal": false,
+   "markErrors": [],
+   "hadMarks": {}
+  },
+  {
+   "cells": {
+    "r3c4": 1
+   },
+   "reason": "The 15 cage r1c5/r1c4/r2c4 has r1c5=5, so r1c4 and r2c4 sum to 10. The placed 5 in r9c4 rules out 5 in column 4, and r2c4 has only 4 or 6 available in its row, column and box. Therefore r1c4 and r2c4 are 4/6 and the only place for 1 in the top-middle box is r3c4.",
+   "propagationForced": {
+    "r3c4": true
+   },
+   "n": 17,
+   "filledBefore": 45,
+   "afterReveal": false,
+   "markErrors": [],
+   "hadMarks": {}
+  },
+  {
+   "cells": {
+    "r5c1": 4,
+    "r6c2": 6
+   },
+   "reason": "In the lower-left 13 cage r5c1/r6c1/r6c2, r6c1=3 leaves 10 for the other two distinct cells. r5c1 can only be 4, 5 or 7. A 5 would require a repeated 5, and a 7 would require the already used 3. This leaves r5c1=4 and r6c2=6.",
+   "propagationForced": {
+    "r5c1": true,
+    "r6c2": true
+   },
+   "n": 18,
+   "filledBefore": 52,
+   "afterReveal": false,
+   "markErrors": [],
+   "hadMarks": {}
+  },
+  {
+   "cells": {
+    "r4c8": 9
+   },
+   "reason": "The 18 cage r4c9/r3c9/r4c8 has r4c9=6 and r3c9=3, so r4c8=9.",
+   "propagationForced": {
+    "r4c8": true
+   },
+   "n": 19,
+   "filledBefore": 56,
+   "afterReveal": false,
+   "markErrors": [],
+   "hadMarks": {}
+  }
+ ],
+ "fills": 47,
+ "reveals": 0,
+ "wrong": 0,
+ "log": [
+  {
+   "t": 1795913332.2,
+   "kind": "init",
+   "filled": 0
+  },
+  {
+   "t": 1795913349.67,
+   "kind": "show",
+   "filled": 0
+  },
+  {
+   "t": 1795913354.27,
+   "kind": "step",
+   "filled": 4,
+   "n": 1,
+   "cells": {
+    "r5c5": 1,
+    "r5c4": 2,
+    "r4c4": 3,
+    "r4c5": 4
+   }
+  },
+  {
+   "t": 1795913364.27,
+   "kind": "step",
+   "filled": 8,
+   "n": 2,
+   "cells": {
+    "r4c6": 5,
+    "r5c6": 6,
+    "r6c6": 7,
+    "r6c5": 8
+   }
+  },
+  {
+   "t": 1795913364.5,
+   "kind": "step",
+   "filled": 9,
+   "n": 3,
+   "cells": {
+    "r6c4": 9
+   }
+  },
+  {
+   "t": 1795913364.72,
+   "kind": "step",
+   "filled": 12,
+   "n": 4,
+   "cells": {
+    "r2c1": 1,
+    "r1c1": 2,
+    "r1c2": 3
+   }
+  },
+  {
+   "t": 1795913364.92,
+   "kind": "step",
+   "filled": 15,
+   "n": 5,
+   "cells": {
+    "r1c8": 7,
+    "r1c9": 8,
+    "r2c9": 9
+   }
+  },
+  {
+   "t": 1795913365.13,
+   "kind": "step",
+   "filled": 18,
+   "n": 6,
+   "cells": {
+    "r8c9": 1,
+    "r9c9": 2,
+    "r9c8": 3
+   }
+  },
+  {
+   "t": 1795913365.35,
+   "kind": "step",
+   "filled": 21,
+   "n": 7,
+   "cells": {
+    "r9c2": 7,
+    "r9c1": 8,
+    "r8c1": 9
+   }
+  },
+  {
+   "t": 1795913375.6,
+   "kind": "step",
+   "filled": 22,
+   "n": 8,
+   "cells": {
+    "r3c5": 7
+   }
+  },
+  {
+   "t": 1795913375.83,
+   "kind": "step",
+   "filled": 23,
+   "n": 9,
+   "cells": {
+    "r3c6": 2
+   }
+  },
+  {
+   "t": 1795913376.05,
+   "kind": "step",
+   "filled": 24,
+   "n": 10,
+   "cells": {
+    "r5c7": 3
+   }
+  },
+  {
+   "t": 1795913376.27,
+   "kind": "step",
+   "filled": 25,
+   "n": 11,
+   "cells": {
+    "r7c6": 3
+   }
+  },
+  {
+   "t": 1795913376.49,
+   "kind": "step",
+   "filled": 26,
+   "n": 12,
+   "cells": {
+    "r7c5": 9
+   }
+  },
+  {
+   "t": 1795913376.69,
+   "kind": "step",
+   "filled": 27,
+   "n": 13,
+   "cells": {
+    "r7c4": 8
+   }
+  },
+  {
+   "t": 1795913376.9,
+   "kind": "step",
+   "filled": 28,
+   "n": 14,
+   "cells": {
+    "r5c3": 9
+   }
+  },
+  {
+   "t": 1795913377.12,
+   "kind": "step",
+   "filled": 29,
+   "n": 15,
+   "cells": {
+    "r4c3": 2
+   }
+  },
+  {
+   "t": 1795913377.35,
+   "kind": "cands",
+   "filled": 29
+  },
+  {
+   "t": 1795913384.59,
+   "kind": "fill",
+   "filled": 30,
+   "cells": {
+    "r8c6": 4
+   }
+  },
+  {
+   "t": 1795913384.8,
+   "kind": "fill",
+   "filled": 33,
+   "cells": {
+    "r9c6": 1,
+    "r1c6": 9,
+    "r2c6": 8
+   }
+  },
+  {
+   "t": 1795913385.03,
+   "kind": "step",
+   "filled": 34,
+   "n": 16,
+   "cells": {
+    "r9c5": 6
+   }
+  },
+  {
+   "t": 1795913385.25,
+   "kind": "cands",
+   "filled": 34
+  },
+  {
+   "t": 1795913396.56,
+   "kind": "fill",
+   "filled": 38,
+   "cells": {
+    "r1c5": 5,
+    "r9c4": 5,
+    "r9c3": 4,
+    "r9c7": 9
+   }
+  },
+  {
+   "t": 1795913396.78,
+   "kind": "fill",
+   "filled": 41,
+   "cells": {
+    "r8c4": 7,
+    "r8c5": 2,
+    "r2c5": 3
+   }
+  },
+  {
+   "t": 1795913397.0,
+   "kind": "fill",
+   "filled": 45,
+   "cells": {
+    "r3c2": 9,
+    "r2c3": 7,
+    "r3c3": 8,
+    "r8c3": 3
+   }
+  },
+  {
+   "t": 1795913397.22,
+   "kind": "step",
+   "filled": 46,
+   "n": 17,
+   "cells": {
+    "r3c4": 1
+   }
+  },
+  {
+   "t": 1795913397.43,
+   "kind": "cands",
+   "filled": 46
+  },
+  {
+   "t": 1795913408.81,
+   "kind": "fill",
+   "filled": 50,
+   "cells": {
+    "r1c3": 6,
+    "r1c4": 4,
+    "r1c7": 1,
+    "r2c4": 6
+   }
+  },
+  {
+   "t": 1795913409.01,
+   "kind": "fill",
+   "filled": 52,
+   "cells": {
+    "r3c9": 3,
+    "r6c1": 3
+   }
+  },
+  {
+   "t": 1795913409.23,
+   "kind": "step",
+   "filled": 54,
+   "n": 18,
+   "cells": {
+    "r5c1": 4,
+    "r6c2": 6
+   }
+  },
+  {
+   "t": 1795913409.46,
+   "kind": "fill",
+   "filled": 56,
+   "cells": {
+    "r4c1": 7,
+    "r4c9": 6
+   }
+  },
+  {
+   "t": 1795913409.68,
+   "kind": "step",
+   "filled": 57,
+   "n": 19,
+   "cells": {
+    "r4c8": 9
+   }
+  },
+  {
+   "t": 1795913409.91,
+   "kind": "cands",
+   "filled": 57
+  },
+  {
+   "t": 1795913418.9,
+   "kind": "fill",
+   "filled": 61,
+   "cells": {
+    "r3c1": 5,
+    "r2c2": 4,
+    "r7c1": 6,
+    "r8c2": 5
+   }
+  },
+  {
+   "t": 1795913419.12,
+   "kind": "fill",
+   "filled": 65,
+   "cells": {
+    "r4c7": 8,
+    "r4c2": 1,
+    "r8c7": 6,
+    "r8c8": 8
+   }
+  },
+  {
+   "t": 1795913419.34,
+   "kind": "fill",
+   "filled": 68,
+   "cells": {
+    "r5c2": 8,
+    "r5c8": 5,
+    "r5c9": 7
+   }
+  },
+  {
+   "t": 1795913419.56,
+   "kind": "fill",
+   "filled": 72,
+   "cells": {
+    "r6c9": 4,
+    "r7c9": 5,
+    "r7c2": 2,
+    "r7c3": 1
+   }
+  },
+  {
+   "t": 1795913419.78,
+   "kind": "cands",
+   "filled": 72
+  },
+  {
+   "t": 1795913433.96,
+   "kind": "fill",
+   "filled": 76,
+   "cells": {
+    "r2c8": 2,
+    "r2c7": 5,
+    "r3c7": 4,
+    "r3c8": 6
+   }
+  },
+  {
+   "t": 1795913434.18,
+   "kind": "fill",
+   "filled": 80,
+   "cells": {
+    "r6c3": 5,
+    "r6c7": 2,
+    "r6c8": 1,
+    "r7c8": 4
+   }
+  },
+  {
+   "t": 1795913434.4,
+   "kind": "fill",
+   "filled": 81,
+   "cells": {
+    "r7c7": 7
+   }
+  },
+  {
+   "t": 1795913434.62,
+   "kind": "finish",
+   "filled": 81
+  }
+ ],
+ "marks": {
+  "centre": {},
+  "corner": {},
+  "colour": {},
+  "key": {}
+ },
+ "assessment": {
+  "difficulty": 2,
+  "scale": "1-10; 1-2 trivial, 3-4 approachable, 5-6 moderate, 7-8 challenging, 9-10 expert",
+  "difficultyReasons": "The central nine-cell thermometer and the four corner 6/24 cages with thermometers gave me 21 immediate placements. Eight adjacent two-cell cages then reduced to subtraction. After that I needed ordinary Sudoku singles and two short cage arguments, with no guessing, pencilled trial cases, or reveals. The long final singles run was straightforward.",
+  "tedium": 2,
+  "enjoyment": 3,
+  "hardestPoint": "The top-middle 15 cage was the first point beyond direct assignment or subtraction. Once r1c5 was 5, the remaining cells r1c4/r2c4 had to be 4/6 because r2c4 could only be 4 or 6. That put the box's 1 in r3c4. The later 13 cage required noticing the hidden 3 at r6c1 and ruling out 5+5 and 7+3 for the cage's other two cells.",
+  "unusedOrConfusing": "All five thermometers and every listed cage contributed to my route. The written clue ordering and color rule were clear. The clue-list view does not show the artwork, so I could assess the clue density but not how busy the printed layout looks. I liked the symmetrical corner openings. The eight successive subtraction cages and the long standard-Sudoku finish offered relatively little variety.",
+  "hintMode": "route",
+  "filledAtFinish": 81,
+  "type": "model-self-report"
+ },
+ "review": {
+  "steps": {
+   "1": {
+    "n": 1,
+    "verdict": "sound",
+    "issue": ""
+   },
+   "2": {
+    "n": 2,
+    "verdict": "sound",
+    "issue": ""
+   },
+   "3": {
+    "n": 3,
+    "verdict": "sound",
+    "issue": ""
+   },
+   "4": {
+    "n": 4,
+    "verdict": "sound",
+    "issue": ""
+   },
+   "5": {
+    "n": 5,
+    "verdict": "sound",
+    "issue": ""
+   },
+   "6": {
+    "n": 6,
+    "verdict": "sound",
+    "issue": ""
+   },
+   "7": {
+    "n": 7,
+    "verdict": "sound",
+    "issue": ""
+   },
+   "8": {
+    "n": 8,
+    "verdict": "sound",
+    "issue": ""
+   },
+   "9": {
+    "n": 9,
+    "verdict": "sound",
+    "issue": ""
+   },
+   "10": {
+    "n": 10,
+    "verdict": "sound",
+    "issue": ""
+   },
+   "11": {
+    "n": 11,
+    "verdict": "sound",
+    "issue": ""
+   },
+   "12": {
+    "n": 12,
+    "verdict": "sound",
+    "issue": ""
+   },
+   "13": {
+    "n": 13,
+    "verdict": "sound",
+    "issue": ""
+   },
+   "14": {
+    "n": 14,
+    "verdict": "sound",
+    "issue": ""
+   },
+   "15": {
+    "n": 15,
+    "verdict": "sound",
+    "issue": ""
+   },
+   "16": {
+    "n": 16,
+    "verdict": "sound",
+    "issue": ""
+   },
+   "17": {
+    "n": 17,
+    "verdict": "sound",
+    "issue": ""
+   },
+   "18": {
+    "n": 18,
+    "verdict": "sound",
+    "issue": ""
+   },
+   "19": {
+    "n": 19,
+    "verdict": "sound",
+    "issue": ""
+   }
+  },
+  "reveals": {},
+  "final": {
+   "difficulty": 2,
+   "difficultyReasons": "The nine-cell thermometer and the extreme corner cage totals give obvious starting points. The main deduction to spot is in step 17, where the 15 cage reserves 4 and 6 for r1c4 and r2c4, leaving r3c4 as the only place for 1 in the box. Step 18 requires only a short check of cage partners.",
+   "techniques": "Thermometer ordering, minimum and maximum distinct cage sums, cage subtraction, cage candidate elimination, and ordinary Sudoku naked and hidden singles.",
+   "readiness": "ready",
+   "readinessReasons": "All 19 recorded arguments are sound on their pre-step boards. The 15 PLAIN FILLS batches are mechanical cleanup. All 47 fills replay in the listed order as ordinary row, column, or box singles. The completed grid satisfies every clue, and the route uses no revelations or suppositions.",
+   "hintMode": "route",
+   "mechanicalSteps": [],
+   "reviewer": "gpt-6.2-sol",
+   "type": "model-editorial-review",
+   "at": "2026-11-29T00:52:19Z"
+  }
+ }
+}

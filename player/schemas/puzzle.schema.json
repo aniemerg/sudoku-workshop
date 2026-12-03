@@ -1,0 +1,713 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://sudoku-workshop.local/schemas/player-puzzle.schema.json",
+  "title": "Player puzzle",
+  "type": "object",
+  "required": ["id", "title", "rules", "grid"],
+  "additionalProperties": true,
+  "properties": {
+    "id": { "type": "string", "pattern": "^[A-Za-z0-9][A-Za-z0-9-]*$" },
+    "title": { "type": "string", "minLength": 1 },
+    "author": { "type": "string" },
+    "tags": { "type": "array", "items": { "type": "string" } },
+    "rules": {
+      "oneOf": [
+        { "type": "string", "minLength": 1 },
+        { "type": "array", "items": { "type": "string", "minLength": 1 }, "minItems": 1 }
+      ]
+    },
+    "grid": { "type": "array", "minItems": 9, "maxItems": 9, "items": { "type": "string", "pattern": "^[1-9.0]{9}$" } },
+    "solution": { "type": "array", "minItems": 9, "maxItems": 9, "items": { "type": "string", "pattern": "^[1-9]{9}$" } },
+    "design": { "$ref": "#/$defs/design" },
+    "cellColors": { "type": "object", "patternProperties": { "^r[1-9]c[1-9]$": { "type": "string", "pattern": "^#[0-9a-fA-F]{6}$" } }, "additionalProperties": false },
+    "graphics": { "type": "array", "items": { "$ref": "#/$defs/graphic" } },
+    "initialState": { "$ref": "#/$defs/solveState" },
+    "regions": { "type": "array", "items": { "$ref": "#/$defs/cellGroup" } },
+    "lines": { "type": "array", "items": { "$ref": "#/$defs/line" } },
+    "cages": { "type": "array", "items": { "$ref": "#/$defs/cage" } },
+    "borders": { "type": "array", "items": { "$ref": "#/$defs/border" } },
+    "dots": { "type": "array", "items": { "$ref": "#/$defs/dot" } },
+    "bars": { "type": "array", "items": { "$ref": "#/$defs/bar" } },
+    "quadruples": { "type": "array", "items": { "$ref": "#/$defs/quadruple" } },
+    "inequalities": { "type": "array", "items": { "$ref": "#/$defs/inequality" } },
+    "arrows": { "type": "array", "items": { "$ref": "#/$defs/arrow" } },
+    "thermos": { "type": "array", "items": { "$ref": "#/$defs/thermo" } },
+    "markers": { "type": "array", "items": { "$ref": "#/$defs/marker" } },
+    "clues": { "type": "array", "items": { "$ref": "#/$defs/clue" } },
+    "diagonals": { "type": "array", "items": { "$ref": "#/$defs/diagonal" } },
+    "globalConstraints": { "type": "array", "items": { "$ref": "#/$defs/globalConstraint" } },
+    "fog": { "type": "array", "items": { "$ref": "#/$defs/fog" } },
+    "overlays": { "type": "array", "items": { "$ref": "#/$defs/overlay" } }
+  },
+  "$defs": {
+    "cell": { "type": "string", "pattern": "^r[1-9]c[1-9]$" },
+    "cellList": { "type": "array", "items": { "$ref": "#/$defs/cell" }, "minItems": 1 },
+    "position": {
+      "type": "object",
+      "required": ["x", "y"],
+      "properties": {
+        "x": { "type": "number" },
+        "y": { "type": "number" }
+      }
+    },
+    "direction": { "enum": ["N", "NE", "E", "SE", "S", "SW", "W", "NW"] },
+    "cardinalDirection": { "enum": ["N", "E", "S", "W"] },
+    "edge": { "enum": ["top", "right", "bottom", "left"] },
+    "cellGroup": {
+      "type": "object",
+      "required": ["id", "cells"],
+      "properties": {
+        "order": {"type": "number"},
+        "layer": {"enum": ["underlay", "overlay", "foreground"]},
+        "id": { "type": "string" },
+        "color": { "type": "string" },
+        "stroke": { "type": "string" },
+        "width": { "type": "number" },
+        "dash": { "type": "string" },
+        "cap": { "enum": ["butt", "round", "square"] },
+        "join": { "enum": ["arcs", "bevel", "miter", "miter-clip", "round"] },
+        "outline": { "enum": ["cells", "boundary"] },
+        "opacity": { "type": "number" },
+        "inset": { "type": "number" },
+        "radius": { "type": "number" },
+        "label": { "type": ["number", "string"] },
+        "labelCell": { "$ref": "#/$defs/cell" },
+        "labelOffset": { "$ref": "#/$defs/position" },
+        "labelSize": { "type": "number" },
+        "labelColor": { "type": "string" },
+        "labelWeight": { "type": ["number", "string"] },
+        "cells": { "$ref": "#/$defs/cellList" }
+      }
+    },
+    "line": {
+      "type": "object",
+      "required": ["id"],
+      "anyOf": [{ "required": ["cells"] }, { "required": ["points"] }],
+      "properties": {
+        "paint": {"$ref": "#/$defs/paint"},
+        "branches": {"type": "array", "maxItems": 30, "items": {"type": "array", "minItems": 2, "items": {"$ref": "#/$defs/cell"}}},
+        "order": {"type": "number"},
+        "midRadius": {"type": "number", "minimum": 0},
+        "midFill": {"type": "string"},
+        "midWidth": {"type": "number", "minimum": 0},
+        "midShape": {"enum": ["circle", "diamond", "square", "none", "dot"]},
+        "midPoint": {"$ref": "#/$defs/position"},
+        "midPosition": {"type": "number", "minimum": 0, "maximum": 1},
+        "layer": {"enum": ["underlay", "overlay", "foreground"]},
+        "points": {"type": "array", "minItems": 2, "items": {"$ref": "#/$defs/position"}},
+        "id": { "type": "string" },
+        "type": { "type": "string" },
+        "color": { "type": "string" },
+        "width": { "type": "number" },
+        "dash": { "type": "string" },
+        "opacity": { "type": "number" },
+        "cap": { "enum": ["butt", "round", "square"] },
+        "join": { "enum": ["arcs", "bevel", "miter", "miter-clip", "round"] },
+        "startShape": {"enum": ["circle", "diamond", "square", "none", "dot"]},
+        "endShape": {"enum": ["circle", "diamond", "square", "none", "dot"]},
+        "shapeRadius": { "type": "number" },
+        "shapeFill": { "type": "string" },
+        "shapeStroke": { "type": "string" },
+        "shapeWidth": { "type": "number" },
+        "cells": { "$ref": "#/$defs/cellList" }
+      }
+    },
+    "cage": {
+      "type": "object",
+      "required": ["id", "cells"],
+      "properties": {
+        "order": {"type": "number"},
+        "fillPaint": {"$ref": "#/$defs/paint"},
+        "fillOrder": {"type": "number"},
+        "fillInset": {"type": "number", "minimum": 0, "maximum": 49},
+        "layer": {"enum": ["underlay", "overlay", "foreground"]},
+        "labelBackground": {"type": "string"},
+        "id": { "type": "string" },
+        "sum": { "type": ["number", "string"] },
+        "label": { "type": ["number", "string"] },
+        "fill": { "type": "string" },
+        "fillOpacity": { "type": "number" },
+        "color": { "type": "string" },
+        "width": { "type": "number" },
+        "dash": { "type": "string" },
+        "inset": { "type": "number" },
+        "opacity": { "type": "number" },
+        "cap": { "enum": ["butt", "round", "square"] },
+        "labelCell": { "$ref": "#/$defs/cell" },
+        "labelOffset": { "$ref": "#/$defs/position" },
+        "labelSize": { "type": "number" },
+        "labelColor": { "type": "string" },
+        "labelWeight": { "type": ["number", "string"] },
+        "cells": { "$ref": "#/$defs/cellList" }
+      }
+    },
+    "dot": {
+      "type": "object",
+      "required": ["id", "kind", "between"],
+      "properties": {
+        "order": {"type": "number"},
+        "layer": {"enum": ["underlay", "overlay", "foreground"]},
+        "id": { "type": "string" },
+        "kind": { "enum": ["white", "black"] },
+        "color": { "type": "string" },
+        "fill": { "type": "string" },
+        "stroke": { "type": "string" },
+        "width": { "type": "number" },
+        "radius": { "type": "number" },
+        "opacity": { "type": "number" },
+        "between": { "type": "array", "items": { "$ref": "#/$defs/cell" }, "minItems": 2, "maxItems": 2 }
+      }
+    },
+    "border": {
+      "type": "object",
+      "required": ["id"],
+      "anyOf": [{ "required": ["between"] }, { "required": ["cell", "edge"] }],
+      "properties": {
+        "order": {"type": "number"},
+        "layer": {"enum": ["underlay", "overlay", "foreground"]},
+        "id": { "type": "string" },
+        "cell": { "$ref": "#/$defs/cell" },
+        "edge": { "$ref": "#/$defs/edge" },
+        "between": { "type": "array", "items": { "$ref": "#/$defs/cell" }, "minItems": 2, "maxItems": 2 },
+        "color": { "type": "string" },
+        "width": { "type": "number" },
+        "dash": { "type": "string" },
+        "trim": { "type": "number" },
+        "cap": { "enum": ["butt", "round", "square"] },
+        "opacity": { "type": "number" }
+      }
+    },
+    "bar": {
+      "type": "object",
+      "required": ["id", "between"],
+      "properties": {
+        "order": {"type": "number"},
+        "layer": {"enum": ["underlay", "overlay", "foreground"]},
+        "id": { "type": "string" },
+        "kind": { "type": "string" },
+        "color": { "type": "string" },
+        "width": { "type": "number" },
+        "length": { "type": "number" },
+        "dash": { "type": "string" },
+        "cap": { "enum": ["butt", "round", "square"] },
+        "opacity": { "type": "number" },
+        "between": { "type": "array", "items": { "$ref": "#/$defs/cell" }, "minItems": 2, "maxItems": 2 }
+      }
+    },
+    "quadruple": {
+      "type": "object",
+      "required": ["id", "values", "cells"],
+      "properties": {
+        "order": {"type": "number"},
+        "layer": {"enum": ["underlay", "overlay", "foreground"]},
+        "id": { "type": "string" },
+        "values": {
+          "oneOf": [
+            { "type": "string", "pattern": "^[1-9]{1,4}$" },
+            { "type": "array", "items": { "$ref": "#/$defs/digitValue" }, "minItems": 1, "maxItems": 4 }
+          ]
+        },
+        "cells": { "type": "array", "items": { "$ref": "#/$defs/cell" }, "minItems": 4, "maxItems": 4 },
+        "color": { "type": "string" },
+        "fill": { "type": "string" },
+        "radius": { "type": "number" },
+        "width": { "type": "number" },
+        "size": { "type": "number" }
+      }
+    },
+    "digitValue": {
+      "oneOf": [
+        { "type": "string", "pattern": "^[1-9]$" },
+        { "type": "integer", "minimum": 1, "maximum": 9 }
+      ]
+    },
+    "cellDigitMap": {
+      "type": "object",
+      "propertyNames": { "$ref": "#/$defs/cell" },
+      "additionalProperties": { "$ref": "#/$defs/digitValue" }
+    },
+    "cellNoteMap": {
+      "type": "object",
+      "propertyNames": { "$ref": "#/$defs/cell" },
+      "additionalProperties": {
+        "type": "array",
+        "items": { "$ref": "#/$defs/digitValue" },
+        "minItems": 1,
+        "maxItems": 9,
+        "uniqueItems": true
+      }
+    },
+    "cellColorMap": {
+      "type": "object",
+      "propertyNames": { "$ref": "#/$defs/cell" },
+      "additionalProperties": { "type": "string" }
+    },
+    "solveState": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "digits": { "$ref": "#/$defs/cellDigitMap" },
+        "centerNotes": { "$ref": "#/$defs/cellNoteMap" },
+        "cornerNotes": { "$ref": "#/$defs/cellNoteMap" },
+        "colors": { "$ref": "#/$defs/cellColorMap" }
+      }
+    },
+    "inequality": {
+      "type": "object",
+      "required": ["id", "greater", "lesser"],
+      "properties": {
+        "order": {"type": "number"},
+        "layer": {"enum": ["underlay", "overlay", "foreground"]},
+        "id": { "type": "string" },
+        "greater": { "$ref": "#/$defs/cell" },
+        "lesser": { "$ref": "#/$defs/cell" },
+        "color": { "type": "string" },
+        "width": { "type": "number" },
+        "size": { "type": "number" },
+        "spread": { "type": "number" },
+        "opacity": { "type": "number" },
+        "cap": { "enum": ["butt", "round", "square"] }
+      }
+    },
+    "arrow": {
+      "type": "object",
+      "required": ["id", "bulb"],
+      "anyOf": [{ "required": ["path"] }, { "required": ["points"] }],
+      "properties": {
+        "paint": {"$ref": "#/$defs/paint"},
+        "branches": {"type": "array", "maxItems": 30, "items": {"type": "array", "minItems": 2, "items": {"$ref": "#/$defs/cell"}}},
+        "order": {"type": "number"},
+        "layer": {"enum": ["underlay", "overlay", "foreground"]},
+        "points": {"type": "array", "minItems": 2, "items": {"$ref": "#/$defs/position"}},
+        "bulbCells": {"type": "array", "minItems": 1, "maxItems": 3, "uniqueItems": true, "items": {"$ref": "#/$defs/cell"}},
+        "headAngle": {"type": "number", "exclusiveMinimum": 0, "maximum": 170},
+        "join": {"enum": ["miter", "round", "bevel"]},
+        "id": { "type": "string" },
+        "bulb": { "$ref": "#/$defs/cell" },
+        "path": { "$ref": "#/$defs/cellList" },
+        "color": { "type": "string" },
+        "opacity": { "type": "number" },
+        "width": { "type": "number" },
+        "bulbRadius": { "type": "number" },
+        "bulbFill": { "type": "string" },
+        "bulbWidth": { "type": "number" },
+        "dash": { "type": "string" },
+        "cap": { "enum": ["butt", "round", "square"] },
+        "head": { "type": "boolean" },
+        "headSize": { "type": "number" }
+      }
+    },
+    "thermo": {
+      "type": "object",
+      "required": ["id", "cells"],
+      "properties": {
+        "paint": {"$ref": "#/$defs/paint"},
+        "branches": {"type": "array", "maxItems": 30, "items": {"type": "array", "minItems": 2, "items": {"$ref": "#/$defs/cell"}}},
+        "order": {"type": "number"},
+        "layer": {"enum": ["underlay", "overlay", "foreground"]},
+        "id": { "type": "string" },
+        "color": { "type": "string" },
+        "opacity": { "type": "number" },
+        "width": { "type": "number" },
+        "bulbRadius": { "type": "number" },
+        "bulbFill": { "type": "string" },
+        "bulbWidth": { "type": "number" },
+        "cells": { "$ref": "#/$defs/cellList" }
+      }
+    },
+    "marker": {
+      "type": "object",
+      "required": ["id", "between"],
+      "anyOf": [{ "required": ["kind"] }, { "required": ["label"] }],
+      "properties": {
+        "order": {"type": "number"},
+        "layer": {"enum": ["underlay", "overlay", "foreground"]},
+        "id": { "type": "string" },
+        "kind": { "type": "string" },
+        "label": { "type": "string" },
+        "color": { "type": "string" },
+        "stroke": { "type": "string" },
+        "fill": { "type": "string" },
+        "shape": { "enum": ["rect", "circle", "none"] },
+        "width": { "type": "number" },
+        "boxSize": { "type": "number" },
+        "radius": { "type": "number" },
+        "opacity": { "type": "number" },
+        "size": { "type": "number" },
+        "weight": { "type": ["number", "string"] },
+        "dx": { "type": "number" },
+        "dy": { "type": "number" },
+        "rotate": { "type": "number" },
+        "between": { "type": "array", "items": { "$ref": "#/$defs/cell" }, "minItems": 2, "maxItems": 2 }
+      }
+    },
+    "clue": {
+      "type": "object",
+      "required": ["id", "value"],
+      "anyOf": [{ "required": ["cell"] }, { "required": ["position"] }],
+      "properties": {
+        "order": {"type": "number"},
+        "layer": {"enum": ["underlay", "overlay", "foreground"]},
+        "id": { "type": "string" },
+        "value": { "type": ["string", "number"] },
+        "cell": { "$ref": "#/$defs/cell" },
+        "edge": { "enum": ["top", "bottom", "left", "right"] },
+        "offset": { "type": "number" },
+        "position": { "$ref": "#/$defs/position" },
+        "direction": { "$ref": "#/$defs/direction" },
+        "arrow": { "type": "boolean" },
+        "fill": { "type": "string" },
+        "stroke": { "type": "string" },
+        "boxWidth": { "type": "number" },
+        "boxHeight": { "type": "number" },
+        "boxStrokeWidth": { "type": "number" },
+        "radius": { "type": "number" },
+        "opacity": { "type": "number" },
+        "color": { "type": "string" },
+        "size": { "type": "number" },
+        "weight": { "type": ["number", "string"] },
+        "dx": { "type": "number" },
+        "dy": { "type": "number" },
+        "rotate": { "type": "number" },
+        "arrowLength": { "type": "number" },
+        "arrowWidth": { "type": "number" },
+        "arrowStart": { "type": "number" },
+        "arrowHead": { "type": "number" }
+      }
+    },
+    "diagonal": {
+      "type": "object",
+      "required": ["id", "direction"],
+      "properties": {
+        "order": {"type": "number"},
+        "extent": {"enum": ["cells", "grid"]},
+        "layer": {"enum": ["underlay", "overlay", "foreground"]},
+        "id": { "type": "string" },
+        "direction": { "enum": ["main", "anti"] },
+        "color": { "type": "string" },
+        "width": { "type": "number" },
+        "opacity": { "type": "number" },
+        "dash": { "type": "string" },
+        "cap": { "enum": ["butt", "round", "square"] },
+        "inset": { "type": "number" }
+      }
+    },
+    "globalConstraint": {
+      "type": "object",
+      "required": ["type"],
+      "properties": {
+        "type": { "enum": ["antiKnight", "antiKing", "antiQueen", "miracle", "nonConsecutive", "negativeKropki", "negativeXV"] },
+        "rule": { "type": "string" },
+        "tag": { "type": "string" }
+      }
+    },
+    "fog": {
+      "type": "object",
+      "required": ["id", "cells"],
+      "properties": {
+        "id": { "type": "string" },
+        "color": { "type": "string" },
+        "opacity": { "type": "number" },
+        "revealRadius": { "type": "integer", "minimum": 0, "maximum": 8 },
+        "cells": { "$ref": "#/$defs/cellList" }
+      }
+    },
+    "overlay": {
+      "type": "object",
+      "required": ["id", "type"],
+      "properties": {
+        "order": {"type": "number"},
+        "layer": {"enum": ["underlay", "overlay", "foreground"]},
+        "id": { "type": "string" },
+        "type": { "enum": ["circle", "rect", "text", "diamond", "triangle"] },
+        "cell": { "$ref": "#/$defs/cell" },
+        "position": { "$ref": "#/$defs/position" },
+        "value": { "type": ["string", "number"] },
+        "direction": { "$ref": "#/$defs/cardinalDirection" },
+        "radius": { "type": "number" },
+        "inset": { "type": "number" },
+        "fill": { "type": "string" },
+        "stroke": { "type": "string" },
+        "width": { "type": "number" },
+        "dash": { "type": "string" },
+        "cap": { "enum": ["butt", "round", "square"] },
+        "join": { "enum": ["arcs", "bevel", "miter", "miter-clip", "round"] },
+        "opacity": { "type": "number" },
+        "size": { "type": "number" },
+        "weight": { "type": ["number", "string"] },
+        "dx": { "type": "number" },
+        "dy": { "type": "number" },
+        "rotate": { "type": "number" },
+        "color": { "type": "string" }
+      }
+    },
+    "design": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "ink": {
+          "type": "string"
+        },
+        "paper": {
+          "type": "string"
+        },
+        "gridWidth": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 20
+        },
+        "boxWidth": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 30
+        },
+        "outerWidth": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 30
+        },
+        "digitSize": {
+          "type": "number",
+          "minimum": 1,
+          "maximum": 100
+        },
+        "digitWeight": {
+          "type": [
+            "number",
+            "string"
+          ]
+        },
+        "fontFamily": {
+          "type": "string"
+        },
+        "padding": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 900
+        }
+      }
+    },
+    "graphic": {
+      "type": "object",
+      "required": [
+        "id",
+        "type"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "order": {"type": "number"},
+        "id": {
+          "type": "string"
+        },
+        "type": {
+          "enum": [
+            "path",
+            "ellipse",
+            "rect",
+            "polygon",
+            "text"
+          ]
+        },
+        "layer": {
+          "enum": [
+            "underlay",
+            "overlay",
+            "foreground"
+          ]
+        },
+        "position": {
+          "$ref": "#/$defs/position"
+        },
+        "d": {
+          "type": "string",
+          "minLength": 1,
+          "pattern": "^[MmLlHhVvCcSsQqTtAaZz0-9eE+.,\\s-]+$"
+        },
+        "points": {
+          "type": "array",
+          "minItems": 3,
+          "items": {
+            "$ref": "#/$defs/position"
+          }
+        },
+        "rx": {
+          "type": "number",
+          "minimum": 0
+        },
+        "ry": {
+          "type": "number",
+          "minimum": 0
+        },
+        "w": {
+          "type": "number",
+          "minimum": 0
+        },
+        "h": {
+          "type": "number",
+          "minimum": 0
+        },
+        "radius": {
+          "type": "number",
+          "minimum": 0
+        },
+        "fill": {
+          "type": "string"
+        },
+        "stroke": {
+          "type": "string"
+        },
+        "width": {
+          "type": "number",
+          "minimum": 0
+        },
+        "dash": {
+          "type": "string"
+        },
+        "opacity": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 1
+        },
+        "cap": {
+          "enum": [
+            "butt",
+            "round",
+            "square"
+          ]
+        },
+        "join": {
+          "enum": [
+            "miter",
+            "round",
+            "bevel"
+          ]
+        },
+        "fillRule": {
+          "enum": [
+            "nonzero",
+            "evenodd"
+          ]
+        },
+        "rotate": {
+          "type": "number"
+        },
+        "scale": {
+          "type": "number",
+          "exclusiveMinimum": 0
+        },
+        "value": {
+          "type": [
+            "string",
+            "number"
+          ]
+        },
+        "fontFamily": {
+          "type": "string"
+        },
+        "size": {
+          "type": "number",
+          "minimum": 0
+        },
+        "weight": {
+          "type": [
+            "number",
+            "string"
+          ]
+        },
+        "anchor": {
+          "enum": [
+            "start",
+            "middle",
+            "end"
+          ]
+        }
+      },
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "type": {
+                "const": "path"
+              }
+            }
+          },
+          "then": {
+            "required": [
+              "d"
+            ]
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "type": {
+                "const": "ellipse"
+              }
+            }
+          },
+          "then": {
+            "required": [
+              "rx",
+              "ry"
+            ]
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "type": {
+                "const": "rect"
+              }
+            }
+          },
+          "then": {
+            "required": [
+              "w",
+              "h"
+            ]
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "type": {
+                "const": "polygon"
+              }
+            }
+          },
+          "then": {
+            "required": [
+              "points"
+            ]
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "type": {
+                "const": "text"
+              }
+            }
+          },
+          "then": {
+            "required": [
+              "value"
+            ]
+          }
+        }
+      ]
+    },
+    "paint": {
+      "type": "object",
+      "required": ["type", "colors"],
+      "additionalProperties": false,
+      "properties": {
+        "type": {"enum": ["camouflage", "stripes", "gradient"]},
+        "colors": {"type": "array", "minItems": 2, "maxItems": 8, "items": {"type": "string", "pattern": "^#[0-9a-fA-F]{6}$"}},
+        "scale": {"type": "number", "minimum": 0.1, "maximum": 10},
+        "angle": {"type": "number"},
+        "seed": {"type": "integer", "minimum": 0, "maximum": 4294967295}
+      }
+    }
+  }
+}
